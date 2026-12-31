@@ -4,29 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>FiscalPro — Jornada</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Tema aplicado antes da pintura para não piscar (claro / escuro / sistema) */
+(function(){
+  function efetivo(p){ if(p==='escuro')return 'escuro'; if(p==='claro')return 'claro'; return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'escuro':'claro'; }
+  var pref='claro'; try{ pref=localStorage.getItem('fp_tema')||'claro'; }catch(e){}
+  document.documentElement.setAttribute('data-theme',efetivo(pref));
+  window.__efetivoTema=efetivo;
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0f1318;--sur:#181e27;--sur2:#1e2736;--bdr:#2d3a4e;
-  --gold:#f5a623;--gglow:rgba(245,166,35,.13);
-  --grn:#22c55e;--red:#ef4444;--org:#f97316;--blu:#3b82f6;--pur:#a855f7;
-  --txt:#e2e8f0;--muted:#7a8fa6;--dim:#3d5068;
-  --rad:8px;--radl:14px;
+  --bg:#f4f4f5;--sur:#ffffff;--sur2:#f6f6f7;--sur3:#ececee;
+  --bdr:#e4e4e7;--bdr2:#d4d4d8;
+  --gold:#5f8a0f;--gdim:#4b6e0b;--gglow:rgba(111,154,18,.10);
+  --lime:#b9f04a;--limeh:#a7e035;--limetxt:#1a2e05;
+  --dk:#2d2f33;--dkh:#1f2124;
+  --grn:#15803d;--grndim:rgba(22,163,74,.12);
+  --blu:#2563eb;--bludim:rgba(37,99,235,.10);
+  --red:#dc2626;--reddim:rgba(220,38,38,.10);
+  --pur:#7c3aed;--purdim:rgba(124,58,237,.10);
+  --org:#ea580c;--orgdim:rgba(234,88,12,.10);
+  --cya:#0891b2;--cyadim:rgba(8,145,178,.10);
+  --txt:#18181b;--muted:#6b7280;--dim:#9ca3af;
+  --s1:var(--sur);--s2:var(--sur2);--fg:var(--txt);
+  --rad:10px;--radl:14px;--radx:18px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.05);
+  --ovbg:rgba(15,17,21,.5);
+  --f-t:'Barlow','Inter',system-ui,sans-serif;--f-b:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+html[data-theme="escuro"]{
+  --bg:#0f1115;--sur:#171a20;--sur2:#1e222a;--sur3:#272c36;
+  --bdr:#2a2f3a;--bdr2:#394050;
+  --gold:#a3d63c;--gdim:#8dbb2c;--gglow:rgba(163,214,60,.12);
+  --lime:#b9f04a;--limeh:#c8f56b;--limetxt:#16240a;
+  --dk:#e5e7eb;--dkh:#ffffff;
+  --grn:#4ade80;--grndim:rgba(74,222,128,.13);
+  --blu:#60a5fa;--bludim:rgba(96,165,250,.13);
+  --red:#f87171;--reddim:rgba(248,113,113,.13);
+  --pur:#a78bfa;--purdim:rgba(167,139,250,.14);
+  --org:#fb923c;--orgdim:rgba(251,146,60,.14);
+  --cya:#22d3ee;--cyadim:rgba(34,211,238,.13);
+  --txt:#e8eaee;--muted:#9aa3b2;--dim:#5d6676;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --ovbg:rgba(0,0,0,.65);
+  color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font-size:14px;min-height:100vh}
+body{font-family:var(--f-b);background:var(--bg);color:var(--txt);font-size:14px;min-height:100vh}
 .hdr{background:var(--sur);border-bottom:1px solid var(--bdr);padding:14px 28px;display:flex;align-items:center;gap:14px}
-.logo-ico{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),#c4851c);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
-.logo-txt{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--gold)}
-.pgt{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-left:8px}
-.back-btn{margin-left:auto;background:var(--sur2);border:1px solid var(--bdr);border-radius:var(--rad);padding:6px 14px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;display:flex;align-items:center;gap:6px}
+.logo-ico{width:28px;height:28px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.logo-txt{font-family:var(--f-t);font-size:15px;font-weight:800;color:var(--gold)}
+.pgt{font-family:var(--f-t);font-size:18px;font-weight:700;margin-left:8px}
+.back-btn{margin-left:auto;background:var(--sur2);border:1px solid var(--bdr);border-radius:var(--rad);padding:6px 14px;color:var(--muted);font-size:12px;cursor:pointer;font-family:var(--f-b);text-decoration:none;display:flex;align-items:center;gap:6px}
 .back-btn:hover{border-color:var(--gold);color:var(--gold)}
 .content{max-width:1200px;margin:0 auto;padding:24px 28px}
 .tabs{display:flex;gap:4px;background:var(--sur2);border-radius:10px;padding:4px;margin-bottom:20px;width:fit-content}
 .tab{padding:8px 18px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .15s}
 .tab.on{background:var(--sur);color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .card{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--radl);padding:18px 20px;margin-bottom:18px}
-.ctitle{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:14px}
+.ctitle{font-family:var(--f-t);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:14px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 
@@ -34,7 +73,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font
 .cal-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .cal-nav{background:var(--sur2);border:1px solid var(--bdr);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:14px}
 .cal-nav:hover{border-color:var(--gold);color:var(--gold)}
-.cal-month{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.cal-month{font-family:var(--f-t);font-size:15px;font-weight:700}
 .cal-stats{display:flex;gap:20px;font-size:11px;color:var(--muted);margin-left:auto}
 .cal-stats span strong{color:var(--txt)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
@@ -42,7 +81,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font
 .cal-day{border-radius:var(--rad);padding:7px 4px;text-align:center;cursor:default;transition:all .15s}
 .cal-day.empty{visibility:hidden}
 .cal-day.today{outline:2px solid var(--gold);outline-offset:1px}
-.cal-day-num{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:2px}
+.cal-day-num{font-family:var(--f-t);font-size:13px;font-weight:700;margin-bottom:2px}
 .cal-day-h{font-size:8px}
 /* Intensidades */
 .cal-day.none{background:var(--sur2);border:1px solid var(--bdr)}
@@ -82,7 +121,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font
 .stats-row{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .stat-item{background:var(--sur);border:1px solid var(--bdr);border-radius:var(--radl);padding:12px 16px;flex:1;min-width:140px}
 .stat-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;font-weight:600}
-.stat-v{font-family:'Syne',sans-serif;font-size:22px;font-weight:800}
+.stat-v{font-family:var(--f-t);font-size:22px;font-weight:800}
 
 .estrutura-table{width:100%;border-collapse:collapse}
 .estrutura-table th{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding:6px 10px;text-align:left;border-bottom:1px solid var(--bdr)}
@@ -200,8 +239,9 @@ auth.onAuthStateChanged(async (user) => {
   } catch(e) { console.error(e); }
 });
 
-function td(){return new Date().toISOString().split('T')[0];}
-function addD(d,n){const dt=new Date(d+'T12:00:00');dt.setDate(dt.getDate()+n);return dt.toISOString().split('T')[0];}
+function fmtD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function td(){return fmtD(new Date());}
+function addD(d,n){const dt=new Date(d+'T12:00:00');dt.setDate(dt.getDate()+n);return fmtD(dt);}
 function fmtHoras(h){const hrs=Math.floor(h),min=Math.round((h-hrs)*60);return `${String(hrs).padStart(2,'0')}h${String(min).padStart(2,'0')}m`;}
 
 function render() {
@@ -300,7 +340,7 @@ function renderHM() {
     for (let i=1; i<=metaAtual; i++) {
       const meta = metas[i];
       const qs = (S.qs||[]).filter(q=>q.meta===i);
-      const totQ=qs.length, totAc=qs.filter(q=>q.res==='acerto').length;
+      const totQ=qs.reduce((s,q)=>s+(q.tot||0),0), totAc=qs.reduce((s,q)=>s+(q.ac||0),0);
       const pct = totQ>0 ? Math.round(totAc/totQ*100) : null;
       const cls = pct===null?'hm-0':pct>=90?'hm-90':pct>=87?'hm-87':pct>=84?'hm-84':pct>=80?'hm-80':pct>=76?'hm-76':pct>=60?'hm-70':'hm-60';
       html += `<div class="hm-cell ${cls}" title="Meta ${i}: ${pct!==null?pct+'%':'sem questões'}">${i}</div>`;
