@@ -465,7 +465,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.3 — Dez 2026</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.4 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -489,7 +489,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.3 — Dez 2026</div>
+        <div class="sbver" id="sbver">v5.4 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -757,8 +757,10 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <div class="ov hidden" id="mod-bizu-gen">
   <div class="modal modal-lg">
     <div class="mtitle">⚡ Gerar Bizus</div>
-    <div class="frow"><div class="fg"><label class="flbl">① Nome deste PDF</label><input type="text" class="fi" id="bz-nm" placeholder="Ex: Tributário PDF 00"></div><div class="fg"><label class="flbl">Matéria</label><select class="fs" id="bz-mat"></select></div></div>
-    <div class="frow"><div class="fg"><label class="flbl">② Pág. inicial teoria</label><input type="number" class="fi" id="bz-pi" placeholder="Ex: 5"></div><div class="fg"><label class="flbl">Pág. final teoria</label><input type="number" class="fi" id="bz-pf" placeholder="Ex: 94"></div></div>
+    <div class="frow"><div class="fg"><label class="flbl">① Matéria</label><select class="fs" id="bz-mat" onchange="bzAtualizarPdfs()"></select></div><div class="fg"><label class="flbl">② Aula / PDF</label><select class="fs" id="bz-pdf" onchange="bzEscolherPdf()"></select></div></div>
+    <div class="fg" id="bz-nm-wrap" style="display:none"><label class="flbl">Nome deste PDF</label><input type="text" class="fi" id="bz-nm" placeholder="Ex: Tributário PDF 00"></div>
+    <div class="frow"><div class="fg"><label class="flbl">Pág. inicial teoria</label><input type="number" class="fi" id="bz-pi" placeholder="Ex: 5"></div><div class="fg"><label class="flbl">Pág. final teoria</label><input type="number" class="fi" id="bz-pf" placeholder="Ex: 94"></div></div>
+    <div id="bz-pg-hint" style="font-size:12px;color:var(--muted);margin:-4px 0 10px"></div>
     <div class="fg"><label class="flbl">③ Como fornecer o conteúdo?</label>
       <div class="modo-sel">
         <div class="modo-btn on" id="mbtn-upload" onclick="bzSetModo('upload')"><div class="mi">📄</div><div class="ml">Upload PDF</div><div class="ms">Enviar arquivo</div></div>
@@ -781,13 +783,14 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       <div id="bz-txt-cnt" style="font-size:7px;color:var(--muted);margin-top:2px">0 caracteres</div>
     </div>
     <div id="bz-modo-pronto" style="display:none">
-      <div class="ibox gold mb">⚡ Cole um bizu já pronto (Estratégia, ChatGPT, suas anotações). Use # para títulos.</div>
+      <div class="ibox gold mb">⚡ Cole um bizu já pronto (Estratégia, ChatGPT, suas anotações). Use # para títulos. Ele é só gravado, sem passar pela IA e sem gastar tokens.</div>
       <div class="fg"><label class="flbl">Título do bloco</label><input type="text" class="fi" id="bz-pronto-titulo" placeholder="Ex: Conceito de Tributo — Arts. 1-18 CTN"></div>
       <div class="fg"><label class="flbl">Assuntos (separados por vírgula)</label><input type="text" class="fi" id="bz-pronto-ass" placeholder="Ex: Fato Gerador, Obrigação Tributária"></div>
       <div class="fg"><label class="flbl">Conteúdo do Bizu</label><textarea class="fta" id="bz-pronto-cont" style="min-height:160px;font-size:10px" placeholder="# 1. TITULO&#10;## 1.1 Subtitulo&#10;- **Termo**: definição..."></textarea></div>
     </div>
     <div style="margin-top:9px">
       <button class="btn btn-g" id="btn-bz-gerar" onclick="bzGerarTodos()" style="width:100%">⚡ Gerar Bizus com IA</button>
+      <button class="btn btn-g" id="btn-bz-salvar" onclick="bzGerarTodos()" style="width:100%;display:none">💾 Salvar bizu</button>
       <div id="bz-prog" style="display:none;margin-top:8px">
         <div style="display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)"><div class="spin" style="width:14px;height:14px;border-width:2px"></div><span id="bz-prog-txt">Gerando...</span></div>
         <div class="pbar" style="margin-top:5px;height:4px"><div class="pfill g" id="bz-prog-bar" style="width:0%;transition:width 1s"></div></div>
@@ -818,7 +821,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js"></script>
 <script>
-const VERSAO='v5.3 — Dez 2026';
+const VERSAO='v5.4 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -1094,7 +1097,7 @@ function renderAvisos(av){
   });
   return h;
 }
-function cadastrarBizuPara(matId){P('bizu');abrirGeradorBizu(matId);}
+function cadastrarBizuPara(matId){P('bizu');const est=(S.estadoMat||{})[matId];abrirGeradorBizu(matId,est&&est.pdfAtual);}
 function cadastrarPdfPara(matId){
   P('pdfs');abrirPDF();
   const sel=document.getElementById('pdf-mat');if(sel)sel.value=String(matId);
@@ -1831,13 +1834,36 @@ function vincularPDF(id){
 }
 
 let bzModo='upload',bzPartes=[],bzBlocoAtual=null;
-function bzSetModo(m){bzModo=m;['upload','texto','pronto'].forEach(id=>{document.getElementById('mbtn-'+id)?.classList.toggle('on',m===id);document.getElementById('bz-modo-'+id).style.display=m===id?'block':'none';});document.getElementById('btn-bz-gerar').textContent=m==='pronto'?'💾 Salvar Bizu':'⚡ Gerar Bizus com IA';}
-function abrirGeradorBizu(preMatId){bzPartes=[];bzModo='upload';['bz-nm','bz-pi','bz-pf','bz-texto','bz-pronto-titulo','bz-pronto-ass'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});const pc=document.getElementById('bz-pronto-cont');if(pc)pc.value='';document.getElementById('bz-txt-cnt').textContent='0 caracteres';document.getElementById('bz-drop-txt').textContent='Clique para selecionar o(s) PDF(s)';document.getElementById('bz-drop').style.borderColor='var(--bdr2)';document.getElementById('bz-drop').style.background='var(--sur2)';document.getElementById('bz-files-lst').style.display='none';document.getElementById('bz-file').value='';document.getElementById('bz-prog').style.display='none';document.getElementById('btn-bz-gerar').style.display='block';document.getElementById('bz-mat').innerHTML=(S.mats||[]).map(m=>`<option value="${m.id}">${m.nome}</option>`).join('');if(preMatId){const sel=document.getElementById('bz-mat');for(let o of sel.options)if(parseInt(o.value)===parseInt(preMatId))o.selected=true;}bzSetModo('upload');document.getElementById('mod-bizu-gen').classList.remove('hidden');document.getElementById('bz-texto').oninput=function(){const n=this.value.length,tok=Math.round(n/4);document.getElementById('bz-txt-cnt').innerHTML=n.toLocaleString()+' chars (~'+tok.toLocaleString()+' tokens) '+(tok>150000?'<strong style="color:var(--red)">⚠️ Muito grande!</strong>':tok>80000?'<span style="color:var(--org)">Grande</span>':'<span style="color:var(--grn)">✓ OK</span>');};}
+function bzSetModo(m){bzModo=m;['upload','texto','pronto'].forEach(id=>{document.getElementById('mbtn-'+id)?.classList.toggle('on',m===id);document.getElementById('bz-modo-'+id).style.display=m===id?'block':'none';});const pr=m==='pronto';document.getElementById('btn-bz-gerar').style.display=pr?'none':'block';document.getElementById('btn-bz-salvar').style.display=pr?'block':'none';}
+function bzAtualizarPdfs(preId){
+  const matId=parseInt(document.getElementById('bz-mat').value);const sel=document.getElementById('bz-pdf');
+  const pdfs=(S.pdfs||[]).filter(p=>p.matId===matId).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  let h=pdfs.map(p=>{const tem=(S.bizuPDFs||[]).some(b=>b.matId===matId&&b.nome===p.nome);const r=bzPgsDoPdf(p);return `<option value="${p.id}">${esc(p.nome)}${r?' (págs. '+r.ini+'–'+r.fim+')':''}${tem?' ✓ bizu cadastrado':''}</option>`;}).join('');
+  h+='<option value="__outro">Outro (digitar manualmente)</option>';sel.innerHTML=h;
+  if(preId&&pdfs.some(p=>p.id===preId))sel.value=String(preId);else if(pdfs.length){const sug=pdfs.find(p=>!(S.bizuPDFs||[]).some(b=>b.matId===matId&&b.nome===p.nome));sel.value=String((sug||pdfs[0]).id);}else sel.value='__outro';
+  bzEscolherPdf();
+}
+function bzPgsDoPdf(p){
+  if(p.tipo==='videoaula'){return p.totalVideos?{ini:1,fim:p.totalVideos,video:true}:null;}
+  const bl=(p.blocosTeo||[]).filter(b=>b&&b.ini&&b.fim);
+  if(bl.length)return{ini:Math.min(...bl.map(b=>b.ini)),fim:Math.max(...bl.map(b=>b.fim)),blocos:bl};
+  if(p.pgInicio&&p.pgFimTeoria)return{ini:p.pgInicio,fim:p.pgFimTeoria};
+  return null;
+}
+function bzEscolherPdf(){
+  const v=document.getElementById('bz-pdf').value;const wrap=document.getElementById('bz-nm-wrap');const hint=document.getElementById('bz-pg-hint');
+  const pi=document.getElementById('bz-pi'),pf=document.getElementById('bz-pf'),nm=document.getElementById('bz-nm');
+  if(v==='__outro'){wrap.style.display='block';nm.value='';pi.value='';pf.value='';hint.textContent='';return;}
+  wrap.style.display='none';const p=(S.pdfs||[]).find(x=>String(x.id)===v);if(!p)return;
+  nm.value=p.nome;const r=bzPgsDoPdf(p);
+  if(r){pi.value=r.ini;pf.value=r.fim;hint.textContent=r.video?`📹 Módulo de videoaula: ${r.fim} vídeos (preenchido do cadastro).`:(r.blocos&&r.blocos.length>1?`📖 Lido do cadastro do PDF. Blocos de teoria: ${r.blocos.map(b=>b.ini+'–'+b.fim).join(', ')}.`:'📖 Páginas de teoria lidas do cadastro do PDF. Você pode ajustar se precisar.');}
+  else{pi.value='';pf.value='';hint.textContent='Este PDF não tem páginas de teoria cadastradas. Preencha manualmente.';}
+}
+function abrirGeradorBizu(preMatId,prePdfId){bzPartes=[];bzModo='upload';['bz-nm','bz-pi','bz-pf','bz-texto','bz-pronto-titulo','bz-pronto-ass'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});const pc=document.getElementById('bz-pronto-cont');if(pc)pc.value='';document.getElementById('bz-txt-cnt').textContent='0 caracteres';document.getElementById('bz-drop-txt').textContent='Clique para selecionar o(s) PDF(s)';document.getElementById('bz-drop').style.borderColor='var(--bdr2)';document.getElementById('bz-drop').style.background='var(--sur2)';document.getElementById('bz-files-lst').style.display='none';document.getElementById('bz-file').value='';document.getElementById('bz-prog').style.display='none';document.getElementById('bz-mat').innerHTML=(S.mats||[]).map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('');if(preMatId){const sel=document.getElementById('bz-mat');for(let o of sel.options)if(parseInt(o.value)===parseInt(preMatId))o.selected=true;}bzAtualizarPdfs(prePdfId);bzSetModo('upload');document.getElementById('mod-bizu-gen').classList.remove('hidden');document.getElementById('bz-texto').oninput=function(){const n=this.value.length,tok=Math.round(n/4);document.getElementById('bz-txt-cnt').innerHTML=n.toLocaleString()+' chars (~'+tok.toLocaleString()+' tokens) '+(tok>150000?'<strong style="color:var(--red)">⚠️ Muito grande!</strong>':tok>80000?'<span style="color:var(--org)">Grande</span>':'<span style="color:var(--grn)">✓ OK</span>');};}
 function bzCarregarPDF(event){const files=Array.from(event.target.files);if(!files.length)return;bzPartes=[];const lista=document.getElementById('bz-files-lst');lista.style.display='block';lista.innerHTML='<div style="font-size:8px;color:var(--muted)">Carregando...</div>';let carregados=0;const res=new Array(files.length);files.forEach((file,idx)=>{if(file.type!=='application/pdf'){showToast(`${file.name} não é PDF`,'err');return;}const reader=new FileReader();reader.onload=e=>{res[idx]={nome:file.name,bytes:e.target.result.split(',')[1],tamanho:file.size};carregados++;if(carregados===files.length){bzPartes=res.filter(Boolean);if(!document.getElementById('bz-nm').value)document.getElementById('bz-nm').value=bzPartes[0].nome.replace('.pdf','');document.getElementById('bz-drop-txt').textContent=`✅ ${bzPartes.length} arquivo(s) prontos`;document.getElementById('bz-drop').style.borderColor='var(--grn)';document.getElementById('bz-drop').style.background='var(--grndim)';lista.innerHTML=bzPartes.map(p=>`<div style="display:flex;align-items:center;gap:5px;padding:3px 7px;background:var(--sur2);border:1px solid var(--bdr);border-radius:5px;margin-top:3px;font-size:9px"><span>📄</span><span style="flex:1">${p.nome}</span><span style="color:var(--muted)">${(p.tamanho/1024/1024).toFixed(1)}MB</span></div>`).join('');showToast(`${bzPartes.length} arquivo(s) prontos!`,'ok');}};reader.readAsDataURL(file);});}
 async function bzGerarTodos(){
-  const lk=getKey();if(lk)S.apiKey=lk;if(!S.apiKey){showToast('Configure sua chave de IA em Configurações.','err');return;}
   const nome=document.getElementById('bz-nm').value.trim();const matId=parseInt(document.getElementById('bz-mat').value);const pgIni=parseInt(document.getElementById('bz-pi').value);const pgFim=parseInt(document.getElementById('bz-pf').value);
-  if(!nome){showToast('Informe o nome!','err');return;}if(!pgIni||!pgFim||pgFim<=pgIni){showToast('Páginas inválidas!','err');return;}
+  if(!nome){showToast('Informe o nome!','err');return;}if(!pgIni||!pgFim||pgFim<pgIni){showToast('Páginas inválidas!','err');return;}
   const mat=(S.mats||[]).find(m=>m.id===matId);if(!mat){showToast('Selecione matéria!','err');return;}
   if(bzModo==='pronto'){
     const titulo=document.getElementById('bz-pronto-titulo').value.trim()||nome;const cont=document.getElementById('bz-pronto-cont').value.trim();const ass=document.getElementById('bz-pronto-ass').value.trim();
@@ -1847,6 +1873,7 @@ async function bzGerarTodos(){
     else S.bizuPDFs.push({id:Date.now(),nome,matId,matNome:mat.nome,pgIni,pgFim,modo:'pronto',criadoEm:new Date().toISOString(),blocoAtual:0,blocos:[{idx:0,pgIni,pgFim,titulo,assuntos:ass?ass.split(',').map(s=>s.trim()):[],bizu:cont,concluido:false,concluidoEm:null}]});
     save();fecharMod('mod-bizu-gen');rBizu();showToast('✅ Bizu salvo!','ok');return;
   }
+  const lk=getKey();if(lk)S.apiKey=lk;if(!S.apiKey){showToast('Configure sua chave de IA em Configurações.','err');return;}
   if(bzModo==='texto'){const tx=document.getElementById('bz-texto').value.trim();if(!tx||tx.length<200){showToast('Cole o texto!','err');return;}}
   else{if(!bzPartes.length){showToast('Faça o upload!','err');return;}}
   const pgSessao=Motor.pgPorSessao(S);document.getElementById('btn-bz-gerar').style.display='none';document.getElementById('bz-prog').style.display='block';document.getElementById('bz-prog-bar').style.width='10%';let todosBlocos=[];
