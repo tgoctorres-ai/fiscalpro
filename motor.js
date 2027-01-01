@@ -1127,7 +1127,7 @@ function motorBackup(S, uid) {
   try {
     if (!uid) return false;
     const copia = Object.assign({}, S);
-    delete copia.apiKey;
+    delete copia.apiKey;delete copia.bizuPDFs;delete copia._semNuvem;delete copia._semBizus;delete copia._bizLegado; // bizus têm documentos próprios na nuvem
     const prefixo = `fp_backup_${uid}_`;
     localStorage.setItem(prefixo + motorHoje(), JSON.stringify(copia));
     // Manter apenas os últimos 7 backups deste usuário

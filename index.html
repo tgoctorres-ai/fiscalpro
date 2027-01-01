@@ -465,7 +465,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.5 — Jan 2027</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.6 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -489,7 +489,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.5 — Jan 2027</div>
+        <div class="sbver" id="sbver">v5.6 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -769,12 +769,13 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
     </div>
     <div id="bz-modo-upload">
-      <div class="ibox mb">📄 Máx. ~50 págs por upload. PDFs maiores: divida em <strong style="color:var(--gold)">ilovepdf.com</strong>.</div>
+      <div class="ibox mb">📄 Envie o PDF da aula. O sistema usa só as páginas de teoria indicadas acima e manda à IA aos poucos, um bloco por vez (tabelas e imagens são lidas).</div>
       <div id="bz-drop" onclick="document.getElementById('bz-file').click()" style="border:2px dashed var(--bdr2);border-radius:var(--rad);padding:14px;text-align:center;cursor:pointer;background:var(--sur2)">
         <div style="font-size:18px;margin-bottom:3px">📄</div>
         <div style="font-size:10px;color:var(--muted)" id="bz-drop-txt">Clique para selecionar o(s) PDF(s)</div>
       </div>
       <input type="file" id="bz-file" accept=".pdf" multiple style="display:none" onchange="bzCarregarPDF(event)">
+      <div class="fg" style="margin-top:8px"><label class="flbl">A 1ª página deste arquivo é a página nº (do PDF original)</label><input type="number" class="fi" id="bz-off" value="1" min="1"><div style="font-size:12px;color:var(--muted);margin-top:3px">Deixe 1 se o arquivo começa na página 1. Se você dividiu o PDF e este é o 2º pedaço (começando na pág. 49), digite 49.</div></div>
       <div id="bz-files-lst" style="margin-top:5px;display:none"></div>
     </div>
     <div id="bz-modo-texto" style="display:none">
@@ -821,7 +822,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js"></script>
 <script>
-const VERSAO='v5.5 — Jan 2027';
+const VERSAO='v5.6 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -924,6 +925,7 @@ function logout(){
 auth.onAuthStateChanged(async user=>{
   if(!user){
     clearTimeout(saveTimeout); // nenhuma gravação pendente sobrevive à troca de usuário
+    bizRemoto={};salvoPendente=false;saveErro=false;
     S=Motor.getDefaultState(); // limpa o estado em memória: nada de um usuário aparece para outro
     currentUser=null;
     fecharPagInterna();
@@ -948,12 +950,16 @@ auth.onAuthStateChanged(async user=>{
     const snap=await db.collection('usuarios').doc(meuUid).collection('dados').doc('estado').get();
     if(currentUser?.uid!==meuUid)return; // trocou de usuário durante a leitura
     clearTimeout(tid);carregou=true;
+    let legado=null;
     if(snap.exists){
       const data=snap.data();delete data._ts;
       const cloudKey=data.apiKey;delete data.apiKey; // cópias antigas na nuvem são removidas no próximo salvamento
+      legado=Array.isArray(data.bizuPDFs)?data.bizuPDFs:null;delete data.bizuPDFs;
       S={...Motor.getDefaultState(),...data};
       if(cloudKey&&!getKey())setKeyLocal(cloudKey);
     }else S=Motor.getDefaultState();
+    await carregarBizus(meuUid,legado);
+    if(currentUser?.uid!==meuUid)return;
     S.apiKey=getKey();
     Motor.validarEstado(S);
     const tp=S.tema||'claro';try{localStorage.setItem('fp_tema',tp);}catch(e){}
@@ -974,6 +980,51 @@ function finLogin(user){
   document.getElementById('app').classList.remove('hidden');
   P('dash');
 }
+/* ── Bizus: cada PDF de bizu fica num documento próprio (usuarios/{uid}/bizus/{id}).
+   O documento 'estado' tem limite de 1 MB no Firestore; bizus são textos longos e estouravam esse limite. ── */
+let bizRemoto={};          // id -> assinatura da última versão gravada/lida da nuvem
+let salvoPendente=false,saveErro=false,retryTimer=null;
+function canon(v){if(Array.isArray(v))return '['+v.map(canon).join(',')+']';if(v&&typeof v==='object'){return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}';}return JSON.stringify(v);}
+function assinatura(o){const t=canon(o);let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return t.length+':'+h;}
+function limpo(o){return JSON.parse(JSON.stringify(o));}  // remove undefined (o Firestore recusa)
+function tamBytes(o){return new Blob([JSON.stringify(o)]).size;}
+async function carregarBizus(uid,legado){
+  bizRemoto={};let lista=[];
+  try{
+    const qs=await db.collection('usuarios').doc(uid).collection('bizus').get();
+    qs.forEach(d=>{const v=d.data();if(v&&v.id==null)v.id=isNaN(d.id)?d.id:Number(d.id);lista.push(v);bizRemoto[String(d.id)]=assinatura(limpo(v));});
+  }catch(e){
+    console.error('Falha ao carregar bizus',e);S._semBizus=true;S.bizuPDFs=[];
+    showToast('Não consegui carregar seus bizus agora. Eles não serão alterados; recarregue a página.','err');return;
+  }
+  if(legado&&legado.length){ // migração: bizus que estavam dentro do documento principal
+    const ja=new Set(lista.map(p=>String(p.id)));
+    legado.forEach(p=>{if(p&&p.id!=null&&!ja.has(String(p.id)))lista.push(p);});
+    S._bizLegado=true;
+  }
+  S.bizuPDFs=lista;
+}
+async function sincBizus(uid){
+  if(S._semBizus)return;
+  const col=db.collection('usuarios').doc(uid).collection('bizus');
+  const atual={};(S.bizuPDFs||[]).forEach(p=>{if(p&&p.id!=null)atual[String(p.id)]=p;});
+  const ops=[];
+  Object.keys(atual).forEach(id=>{
+    const c=limpo(atual[id]);const h=assinatura(c);
+    if(bizRemoto[id]===h)return;
+    if(tamBytes(c)>1000000)throw new Error('O bizu "'+(atual[id].nome||id)+'" passou de 1 MB. Gere o bizu em partes menores (intervalo de páginas menor).');
+    ops.push(col.doc(id).set(c).then(()=>{if(currentUser?.uid===uid)bizRemoto[id]=h;}));
+  });
+  Object.keys(bizRemoto).forEach(id=>{if(!atual[id])ops.push(col.doc(id).delete().then(()=>{if(currentUser?.uid===uid)delete bizRemoto[id];}));});
+  await Promise.all(ops);
+}
+function erroSalvarMsg(e){
+  const c=(e&&e.code)||'',m=(e&&e.message)||String(e);
+  if(c==='permission-denied'||/permission/i.test(m))return 'Sem permissão no Firestore. Confira se as regras publicadas são as do arquivo firestore.rules.';
+  if(/exceeds the maximum allowed size|1 MiB|passou de 1 MB/i.test(m))return m.includes('passou')?m:'Seus dados passaram do limite de 1 MB por documento do Firestore.';
+  if(c==='unavailable'||/network|offline/i.test(m))return 'Sem conexão com o servidor. Vou tentar de novo.';
+  return m.slice(0,160);
+}
 async function saveToFirestore(uidSnapshot){
   const uid=uidSnapshot||currentUser?.uid;
   if(!uid||!S||!currentUser||currentUser.uid!==uid)return; // aborta se o usuário mudou
@@ -981,16 +1032,28 @@ async function saveToFirestore(uidSnapshot){
   Motor.validarEstado(S);
   const badge=document.getElementById('sync-badge');badge.textContent='↑ Salvando...';badge.className='sync-badge saving';badge.style.opacity='1';
   try{
-    // cadErros pertence ao Caderno de Erros (erros.html); apiKey NUNCA é enviada
-    const {cadErros:_c,apiKey:_k,_semNuvem:_s,...stateToSave}=S;
-    const payload={...stateToSave,_ts:Date.now(),apiKey:firebase.firestore.FieldValue.delete()};
-    await db.collection('usuarios').doc(uid).collection('dados').doc('estado').set(payload,{merge:true});
-    if(currentUser?.uid===uid){badge.textContent='✓ Salvo';badge.className='sync-badge';badge.style.opacity='1';setTimeout(()=>{badge.style.opacity='0';},2500);}
-  }catch(e){console.error('Erro ao salvar',e);badge.textContent='⚠ Erro ao salvar';badge.className='sync-badge saving';}
+    await sincBizus(uid);                       // 1) bizus, um documento por PDF
+    // cadErros pertence ao Caderno de Erros (erros.html); apiKey NUNCA é enviada; bizuPDFs vai na subcoleção
+    const {cadErros:_c,apiKey:_k,_semNuvem:_s,bizuPDFs:_b,_bizLegado:_bl,_semBizus:_sb,...stateToSave}=S;
+    const payload={...limpo(stateToSave),_ts:Date.now(),apiKey:firebase.firestore.FieldValue.delete()};
+    const limparLegado=!!S._bizLegado&&!S._semBizus;
+    if(limparLegado)payload.bizuPDFs=firebase.firestore.FieldValue.delete(); // só depois de gravar os bizus com sucesso
+    const kb=Math.round(tamBytes(stateToSave)/1024);
+    if(kb>900)showToast('Seus dados principais estão com '+kb+' KB (limite ~1024 KB). Considere limpar o histórico da IA Tutora ou dados antigos.','err');
+    await db.collection('usuarios').doc(uid).collection('dados').doc('estado').set(payload,{merge:true}); // 2) estado
+    if(limparLegado&&currentUser?.uid===uid)S._bizLegado=false;
+    if(currentUser?.uid===uid){saveErro=false;salvoPendente=false;clearTimeout(retryTimer);badge.textContent='✓ Salvo';badge.className='sync-badge';badge.style.opacity='1';setTimeout(()=>{badge.style.opacity='0';},2500);}
+  }catch(e){
+    console.error('Erro ao salvar',e);
+    if(currentUser?.uid!==uid)return;
+    saveErro=true;badge.textContent='⚠ Não salvo';badge.className='sync-badge saving';badge.style.opacity='1';
+    showToast('NÃO foi salvo: '+erroSalvarMsg(e),'err');
+    clearTimeout(retryTimer);retryTimer=setTimeout(()=>{if(saveErro&&currentUser?.uid===uid)saveToFirestore(uid);},20000);
+  }
 }
-function scheduleSave(){clearTimeout(saveTimeout);const uid=currentUser?.uid;if(!uid)return;saveTimeout=setTimeout(()=>saveToFirestore(uid),1500);}
+function scheduleSave(){clearTimeout(saveTimeout);const uid=currentUser?.uid;if(!uid)return;salvoPendente=true;saveTimeout=setTimeout(()=>saveToFirestore(uid),1500);}
 function save(){if(!currentUser)return;scheduleSave();}
-window.addEventListener('beforeunload',()=>{if(currentUser&&saveTimeout){clearTimeout(saveTimeout);saveToFirestore(currentUser.uid);}});
+window.addEventListener('beforeunload',e=>{if(!currentUser)return;if(salvoPendente||saveErro){try{clearTimeout(saveTimeout);saveToFirestore(currentUser.uid);}catch(x){}e.preventDefault();e.returnValue='Há alterações que ainda não foram salvas.';return e.returnValue;}});
 
 // ══════════════════════════════════════════
 // UTILS
@@ -1862,8 +1925,94 @@ function bzEscolherPdf(){
   if(r){pi.value=r.ini;pf.value=r.fim;hint.textContent=r.video?`📹 Módulo de videoaula: ${r.fim} vídeos (preenchido do cadastro).`:(r.blocos&&r.blocos.length>1?`📖 Lido do cadastro do PDF. Blocos de teoria: ${r.blocos.map(b=>b.ini+'–'+b.fim).join(', ')}.`:'📖 Páginas de teoria lidas do cadastro do PDF. Você pode ajustar se precisar.');}
   else{pi.value='';pf.value='';hint.textContent='Este PDF não tem páginas de teoria cadastradas. Preencha manualmente.';}
 }
-function abrirGeradorBizu(preMatId,prePdfId){bzPartes=[];bzModo='upload';['bz-nm','bz-pi','bz-pf','bz-texto','bz-pronto-titulo','bz-pronto-ass'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});const pc=document.getElementById('bz-pronto-cont');if(pc)pc.value='';document.getElementById('bz-txt-cnt').textContent='0 caracteres';document.getElementById('bz-drop-txt').textContent='Clique para selecionar o(s) PDF(s)';document.getElementById('bz-drop').style.borderColor='var(--bdr2)';document.getElementById('bz-drop').style.background='var(--sur2)';document.getElementById('bz-files-lst').style.display='none';document.getElementById('bz-file').value='';document.getElementById('bz-prog').style.display='none';document.getElementById('bz-mat').innerHTML=(S.mats||[]).map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('');if(preMatId){const sel=document.getElementById('bz-mat');for(let o of sel.options)if(parseInt(o.value)===parseInt(preMatId))o.selected=true;}bzAtualizarPdfs(prePdfId);bzSetModo('upload');document.getElementById('mod-bizu-gen').classList.remove('hidden');document.getElementById('bz-texto').oninput=function(){const n=this.value.length,tok=Math.round(n/4);document.getElementById('bz-txt-cnt').innerHTML=n.toLocaleString()+' chars (~'+tok.toLocaleString()+' tokens) '+(tok>150000?'<strong style="color:var(--red)">⚠️ Muito grande!</strong>':tok>80000?'<span style="color:var(--org)">Grande</span>':'<span style="color:var(--grn)">✓ OK</span>');};}
+function abrirGeradorBizu(preMatId,prePdfId){bzPartes=[];bzModo='upload';['bz-nm','bz-pi','bz-pf','bz-texto','bz-pronto-titulo','bz-pronto-ass'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});const pc=document.getElementById('bz-pronto-cont');if(pc)pc.value='';const of_=document.getElementById('bz-off');if(of_)of_.value='1';document.getElementById('bz-txt-cnt').textContent='0 caracteres';document.getElementById('bz-drop-txt').textContent='Clique para selecionar o(s) PDF(s)';document.getElementById('bz-drop').style.borderColor='var(--bdr2)';document.getElementById('bz-drop').style.background='var(--sur2)';document.getElementById('bz-files-lst').style.display='none';document.getElementById('bz-file').value='';document.getElementById('bz-prog').style.display='none';document.getElementById('bz-mat').innerHTML=(S.mats||[]).map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('');if(preMatId){const sel=document.getElementById('bz-mat');for(let o of sel.options)if(parseInt(o.value)===parseInt(preMatId))o.selected=true;}bzAtualizarPdfs(prePdfId);bzSetModo('upload');document.getElementById('mod-bizu-gen').classList.remove('hidden');document.getElementById('bz-texto').oninput=function(){const n=this.value.length,tok=Math.round(n/4);document.getElementById('bz-txt-cnt').innerHTML=n.toLocaleString()+' chars (~'+tok.toLocaleString()+' tokens) '+(tok>150000?'<strong style="color:var(--red)">⚠️ Muito grande!</strong>':tok>80000?'<span style="color:var(--org)">Grande</span>':'<span style="color:var(--grn)">✓ OK</span>');};}
 function bzCarregarPDF(event){const files=Array.from(event.target.files);if(!files.length)return;bzPartes=[];const lista=document.getElementById('bz-files-lst');lista.style.display='block';lista.innerHTML='<div style="font-size:8px;color:var(--muted)">Carregando...</div>';let carregados=0;const res=new Array(files.length);files.forEach((file,idx)=>{if(file.type!=='application/pdf'){showToast(`${file.name} não é PDF`,'err');return;}const reader=new FileReader();reader.onload=e=>{res[idx]={nome:file.name,bytes:e.target.result.split(',')[1],tamanho:file.size};carregados++;if(carregados===files.length){bzPartes=res.filter(Boolean);if(!document.getElementById('bz-nm').value)document.getElementById('bz-nm').value=bzPartes[0].nome.replace('.pdf','');document.getElementById('bz-drop-txt').textContent=`✅ ${bzPartes.length} arquivo(s) prontos`;document.getElementById('bz-drop').style.borderColor='var(--grn)';document.getElementById('bz-drop').style.background='var(--grndim)';lista.innerHTML=bzPartes.map(p=>`<div style="display:flex;align-items:center;gap:5px;padding:3px 7px;background:var(--sur2);border:1px solid var(--bdr);border-radius:5px;margin-top:3px;font-size:9px"><span>📄</span><span style="flex:1">${p.nome}</span><span style="color:var(--muted)">${(p.tamanho/1024/1024).toFixed(1)}MB</span></div>`).join('');showToast(`${bzPartes.length} arquivo(s) prontos!`,'ok');}};reader.readAsDataURL(file);});}
+/* ── Upload de PDF: separa as páginas de teoria em blocos e manda a cada pedido só um pedaço à IA ── */
+const PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+const PDFLIB_SRI='sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI';
+let _pdfLibP=null;
+function carregarPdfLib(){
+  if(window.PDFLib)return Promise.resolve(window.PDFLib);
+  if(_pdfLibP)return _pdfLibP;
+  _pdfLibP=new Promise(res=>{const el=document.createElement('script');el.src=PDFLIB_URL;el.integrity=PDFLIB_SRI;el.crossOrigin='anonymous';
+    el.onload=()=>res(window.PDFLib||null);el.onerror=()=>{_pdfLibP=null;res(null);};document.head.appendChild(el);});
+  return _pdfLibP;
+}
+function bzB64ToBytes(b){const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+function bzBytesToB64(u){let s='';const CH=0x8000;for(let i=0;i<u.length;i+=CH)s+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(s);}
+function bzChunks(ini,fim,sess){const tot=fim-ini+1;const n=Math.max(1,Math.round(tot/Math.max(1,sess)));const base=Math.floor(tot/n);const extra=tot-base*n;const out=[];let p=ini;for(let i=0;i<n;i++){const len=base+(i<extra?1:0);out.push({a:p,b:p+len-1});p+=len;}return out;}
+const bzEspera=ms=>new Promise(r=>setTimeout(r,ms));
+async function iaChamar(body){
+  for(let t=0;t<2;t++){
+    try{
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)});
+      const d=await r.json();
+      if(d.error){if(t===0&&/overloaded|rate_limit|timeout|api_error|internal/i.test((d.error.type||'')+' '+(d.error.message||''))){await bzEspera(6000);continue;}return{erro:d.error};}
+      return{data:d};
+    }catch(e){if(t===0){await bzEspera(4000);continue;}return{erro:{message:'falha de conexão ('+e.message+')'}};}
+  }
+  return{erro:{message:'sem resposta'}};
+}
+function bzParseBloco(txt,a,b,cortado){
+  const t=(txt||'').replace(/^```[a-z]*\s*$/gmi,'').trim();
+  const mT=t.match(/^\s*TITULO:\s*(.+)$/mi),mA=t.match(/^\s*ASSUNTOS:\s*(.+)$/mi);
+  const i=t.indexOf('===BIZU===');
+  let corpo=(i>=0?t.slice(i+10):t.replace(/^\s*(TITULO|ASSUNTOS):.*$/gmi,'')).trim();
+  if(cortado)corpo+='\n\n> ⚠️ Este bloco foi cortado pelo limite de tamanho da IA. Gere de novo um intervalo de páginas menor.';
+  return{pgIni:a,pgFim:b,titulo:(mT?mT[1].trim():'Páginas '+a+'–'+b).slice(0,160),assuntos:mA?mA[1].split(/[;,]/).map(x=>x.trim()).filter(Boolean).slice(0,12):[],bizu:corpo};
+}
+function bzAdicionarBloco(ctx,bl){
+  if(!S.bizuPDFs)S.bizuPDFs=[];
+  let pdf=S.bizuPDFs.find(p=>p.nome===ctx.nome&&p.matId===ctx.matId);
+  if(!pdf){pdf={id:Date.now(),nome:ctx.nome,matId:ctx.matId,matNome:ctx.mat.nome,pgIni:ctx.pgIni,pgFim:ctx.pgFim,modo:'upload',criadoEm:new Date().toISOString(),blocoAtual:0,blocos:[]};S.bizuPDFs.push(pdf);}
+  pdf.blocos=(pdf.blocos||[]).filter(b=>!(b.pgIni===bl.pgIni&&b.pgFim===bl.pgFim)); // gerar de novo o mesmo intervalo substitui
+  pdf.blocos.push({idx:0,pgIni:bl.pgIni,pgFim:bl.pgFim,titulo:bl.titulo,assuntos:bl.assuntos,bizu:bl.bizu,concluido:false,concluidoEm:null});
+  pdf.blocos.sort((x,y)=>x.pgIni-y.pgIni);pdf.blocos.forEach((b,i)=>{b.idx=i;});
+  pdf.pgIni=Math.min(...pdf.blocos.map(b=>b.pgIni));pdf.pgFim=Math.max(...pdf.blocos.map(b=>b.pgFim));
+  const k=pdf.blocos.findIndex(b=>!b.concluido);pdf.blocoAtual=k<0?pdf.blocos.length-1:k;
+}
+async function bzGerarUpload(nome,matId,mat,pgIni,pgFim,pgSessao){
+  const barra=document.getElementById('bz-prog-bar'),txt=document.getElementById('bz-prog-txt');
+  if(!bzPartes.length){showToast('Faça o upload!','err');return;}
+  txt.textContent='Preparando o PDF...';barra.style.width='5%';
+  const lib=await carregarPdfLib();
+  if(!lib){showToast('Não consegui carregar o separador de PDF (internet ou bloqueio de extensão). Tente de novo ou use "Colar Texto".','err');return;}
+  const off=Math.max(1,parseInt(document.getElementById('bz-off').value)||1);
+  // monta a lista de trabalho: cada pedaço (págs originais a..b) em um arquivo
+  const trabalho=[];let cursor=off;const cobertura=[];
+  for(const parte of bzPartes){
+    let doc;try{doc=await lib.PDFDocument.load(bzB64ToBytes(parte.bytes),{ignoreEncryption:true});}catch(e){showToast('Não consegui abrir "'+parte.nome+'": '+e.message,'err');return;}
+    const n=doc.getPageCount();const fi=cursor,ff=cursor+n-1;cobertura.push(fi+'–'+ff);
+    const a=Math.max(pgIni,fi),b=Math.min(pgFim,ff);
+    if(a<=b)bzChunks(a,b,pgSessao).forEach(c=>trabalho.push({doc,fileIni:fi,a:c.a,b:c.b}));
+    cursor=ff+1;
+  }
+  if(!trabalho.length){showToast('As páginas '+pgIni+'–'+pgFim+' não estão no arquivo (ele cobre as páginas '+cobertura.join(', ')+'). Ajuste o campo "1ª página deste arquivo".','err');return;}
+  if(trabalho.length>12&&!confirm('Vão ser gerados '+trabalho.length+' bizus (uma chamada de IA para cada). Continuar?'))return;
+  const ctx={nome,matId,mat,pgIni,pgFim};let feitos=0,falha=null;
+  for(let i=0;i<trabalho.length;i++){
+    const w=trabalho[i];
+    barra.style.width=Math.round(8+(i/trabalho.length)*88)+'%';
+    txt.textContent='Bloco '+(i+1)+' de '+trabalho.length+' (págs. '+w.a+'–'+w.b+')...';
+    let b64;
+    try{const sub=await lib.PDFDocument.create();const idx=[];for(let p=w.a;p<=w.b;p++)idx.push(p-w.fileIni);const pgs=await sub.copyPages(w.doc,idx);pgs.forEach(p=>sub.addPage(p));b64=bzBytesToB64(await sub.save());}
+    catch(e){falha={w,msg:'não consegui separar as páginas ('+e.message+')'};break;}
+    const npg=w.b-w.a+1;
+    const prompt='Matéria: '+mat.nome+'. Este PDF contém as páginas '+w.a+' a '+w.b+' ('+npg+' páginas) de uma aula. Use apenas a teoria; ignore capa, sumário e exercícios. O material tem tabelas, quadros e figuras importantes: reproduza as tabelas em formato de tabela markdown e descreva em texto os esquemas e figuras relevantes.\n'
+      +'Gere um bizu COMPLETO e hierárquico (# 1. TÍTULO, ## 1.1 Subtítulo, - **termo**: definição), com exemplos, macetes para provas CESPE/FCC, artigos de lei citados no texto e, no fim, um checklist de perguntas e respostas.\n'
+      +'Responda EXATAMENTE neste formato, sem JSON e sem cercas de código:\nTITULO: <título curto do bloco>\nASSUNTOS: <assunto 1>; <assunto 2>; <assunto 3>\n===BIZU===\n<bizu em markdown>';
+    const r=await iaChamar({model:IA_MODELO,max_tokens:12000,messages:[{role:'user',content:[{type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},{type:'text',text:prompt}]}]});
+    if(r.erro){falha={w,msg:iaErroMsg(r.erro)};break;}
+    const d=r.data;const texto=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');
+    const bl=bzParseBloco(texto,w.a,w.b,d.stop_reason==='max_tokens');
+    if(!bl.bizu||bl.bizu.length<80){falha={w,msg:'a IA devolveu uma resposta vazia'};break;}
+    bzAdicionarBloco(ctx,bl);feitos++;save();   // cada bloco já fica guardado, mesmo se o próximo falhar
+  }
+  barra.style.width='100%';
+  fecharMod('mod-bizu-gen');rBizu();
+  if(falha)showToast((feitos?feitos+' de '+trabalho.length+' bizus salvos. ':'Nenhum bizu salvo. ')+'Parou nas págs. '+falha.w.a+'–'+falha.w.b+': '+falha.msg+'. Gere de novo a partir da pág. '+falha.w.a+'.','err');
+  else showToast(feitos+' bizus salvos!','ok');
+}
 async function bzGerarTodos(){
   const nome=document.getElementById('bz-nm').value.trim();const matId=parseInt(document.getElementById('bz-mat').value);const pgIni=parseInt(document.getElementById('bz-pi').value);const pgFim=parseInt(document.getElementById('bz-pf').value);
   if(!nome){showToast('Informe o nome!','err');return;}if(!pgIni||!pgFim||pgFim<pgIni){showToast('Páginas inválidas!','err');return;}
@@ -1895,15 +2044,7 @@ async function bzGerarTodos(){
         try{const res=JSON.parse(txt);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(pe){const jm=txt.match(/\{[\s\S]*\}/);if(jm){try{const res=JSON.parse(jm[0]);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(e2){showToast('Erro JSON parte '+(pi+1)+'. Anteriores salvas.','err');falhouIA=true;break;}}else{showToast('Erro na parte '+(pi+1)+'.','err');falhouIA=true;break;}}
       }
     }else{
-      for(let i=0;i<bzPartes.length;i++){
-        const parte=bzPartes[i];const pct=Math.round((i/bzPartes.length)*70)+10;document.getElementById('bz-prog-bar').style.width=pct+'%';document.getElementById('bz-prog-txt').textContent=bzPartes.length>1?`Processando parte ${i+1} de ${bzPartes.length}...`:'Lendo PDF...';
-        if((parte.bytes.length*0.75)/(1024*1024)>15){showToast('Parte '+(i+1)+' muito grande.','err');return;}
-        const prompt='Materia: '+mat.nome+'. '+(bzPartes.length>1?'PARTE '+(i+1)+' de '+bzPartes.length:'PDF')+'. REGRA: cada bloco ~'+pgSessao+' paginas. Pags: '+pgIni+'-'+pgFim+'.'+(i>0?' Continue numeracao.':'')+' Considere apenas as paginas '+pgIni+' a '+pgFim+' do arquivo (ignore capa, sumario e exercicios). O PDF tem tabelas, quadros e figuras importantes: reproduza as tabelas em formato de tabela markdown e descreva em texto os esquemas/figuras relevantes. Bizu hierarquico completo com macetes CESPE/FCC, artigos CTN/CF88, checklist. JSON: {"blocos":[{"pgIni":'+pgIni+',"pgFim":'+(pgIni+pgSessao-1)+',"titulo":"T","assuntos":["A"],"bizu":"# 1. T\\n\\n## Checklist\\n1. P?\\nR: R"}]}';
-        const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:IA_MODELO,max_tokens:16000,messages:[{role:'user',content:[{type:'document',source:{type:'base64',media_type:'application/pdf',data:parte.bytes}},{type:'text',text:prompt}]}]})});
-        const data=await resp.json();if(data.error){showToast('Erro IA: '+iaErroMsg(data.error),'err');return;}
-        let txt=data.content[0].text.replace(/```json|```/g,'').trim();const jm=txt.match(/\{[\s\S]*\}/);if(jm)txt=jm[0];
-        try{const res=JSON.parse(txt);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(e){showToast('Erro JSON parte '+(i+1),'err');}
-      }
+      await bzGerarUpload(nome,matId,mat,pgIni,pgFim,pgSessao);return;
     }
     if(!todosBlocos.length){if(!falhouIA)showToast('Nenhum bloco gerado.','err');return;}
     document.getElementById('bz-prog-bar').style.width='90%';document.getElementById('bz-prog-txt').textContent=todosBlocos.length+' bizus! Salvando...';
@@ -2123,8 +2264,9 @@ function importarArq(e){
       if(!d||typeof d!=='object'||Array.isArray(d)||!Array.isArray(d.mats))throw new Error('formato');
       if(!confirm('Importar este backup? Ele substitui os dados atuais da sua conta (um backup local é feito antes).'))return;
       if(currentUser)Motor.backup(S,currentUser.uid);
-      delete d.apiKey;delete d._semNuvem;delete d._ts;
-      const chave=getKey();S={...Motor.getDefaultState(),...d};S.apiKey=chave;
+      delete d.apiKey;delete d._semNuvem;delete d._semBizus;delete d._bizLegado;delete d._ts;
+      const bizAtuais=S.bizuPDFs||[]; // backup sem bizus não apaga os que você já tem
+      const chave=getKey();S={...Motor.getDefaultState(),...d};S.apiKey=chave;if(!Array.isArray(d.bizuPDFs))S.bizuPDFs=bizAtuais;
       Motor.validarEstado(S);saveToFirestore();applyTheme(S.tema||'claro',true);P('dash');showToast('Backup importado!');
     }catch(err){showToast('Arquivo inválido.','err');}
     e.target.value='';
