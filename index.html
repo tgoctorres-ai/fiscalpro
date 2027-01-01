@@ -465,7 +465,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.4 — Jan 2027</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.5 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -489,7 +489,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.4 — Jan 2027</div>
+        <div class="sbver" id="sbver">v5.5 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -821,7 +821,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js"></script>
 <script>
-const VERSAO='v5.4 — Jan 2027';
+const VERSAO='v5.5 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -868,6 +868,9 @@ const ICONS={
 };
 function ico(n,s){const p=ICONS[n]||'';const z=s?` style="width:${s}px;height:${s}px"`:'';return `<svg class="ic" viewBox="0 0 24 24"${z} aria-hidden="true">${p}</svg>`;}
 function hydrateIcons(root){(root||document).querySelectorAll('i[data-ic]').forEach(el=>{const t=document.createElement('span');t.style.display='contents';t.innerHTML=ico(el.getAttribute('data-ic'),el.getAttribute('data-s'));el.replaceWith(t.firstChild);});}
+/* Modelo de IA usado em Bizus e IA Tutora. Se a Anthropic aposentar este modelo, troque só esta linha. */
+const IA_MODELO='claude-sonnet-5-6';
+function iaErroMsg(e){const m=(e&&e.message)||'erro desconhecido';if(/not found|retired|deprecat/i.test(m))return m+' — o modelo de IA foi aposentado; avise para atualizar o FiscalPro.';if(/credit|billing/i.test(m))return m+' — confira o saldo/crédito da sua conta Anthropic.';if(/invalid x-api-key|authentication/i.test(m))return 'chave de IA inválida. Refaça em Configurações.';return m;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
 // ══════════════════════════════════════════
@@ -1876,7 +1879,7 @@ async function bzGerarTodos(){
   const lk=getKey();if(lk)S.apiKey=lk;if(!S.apiKey){showToast('Configure sua chave de IA em Configurações.','err');return;}
   if(bzModo==='texto'){const tx=document.getElementById('bz-texto').value.trim();if(!tx||tx.length<200){showToast('Cole o texto!','err');return;}}
   else{if(!bzPartes.length){showToast('Faça o upload!','err');return;}}
-  const pgSessao=Motor.pgPorSessao(S);document.getElementById('btn-bz-gerar').style.display='none';document.getElementById('bz-prog').style.display='block';document.getElementById('bz-prog-bar').style.width='10%';let todosBlocos=[];
+  const pgSessao=Motor.pgPorSessao(S);document.getElementById('btn-bz-gerar').style.display='none';document.getElementById('bz-prog').style.display='block';document.getElementById('bz-prog-bar').style.width='10%';let todosBlocos=[],falhouIA=false;
   try{
     if(bzModo==='texto'){
       const texto=document.getElementById('bz-texto').value.trim();const totalPags=pgFim-pgIni+1;const PARTE_MAX=Math.min(60000,Math.max(20000,Math.round(texto.length/totalPags)*pgSessao));const partesTxt=[];
@@ -1886,28 +1889,28 @@ async function bzGerarTodos(){
         const pct=Math.round((pi/totP)*75)+10;document.getElementById('bz-prog-bar').style.width=pct+'%';document.getElementById('bz-prog-txt').textContent=totP>1?`Processando parte ${pi+1} de ${totP} (~${pgSessao} págs/parte)...`:'Analisando...';
         const pgP=Math.round(totalPags/totP);const pgIniP=pgIni+pi*pgP;const pgFimP=pi===totP-1?pgFim:pgIniP+pgP-1;
         const prompt='Materia: '+mat.nome+'. REGRA: cada bloco deve ter EXATAMENTE ~'+pgSessao+' paginas. NUNCA crie blocos menores que '+(Math.round(pgSessao*0.7))+' paginas. Paginas '+pgIniP+' a '+pgFimP+'.'+(totP>1?' Parte '+(pi+1)+' de '+totP+'.':'')+' Gere bizu COMPLETO hierarquico (# 1. TITULO, ## 1.1 Sub...) com exemplos, macetes CESPE/FCC, artigos CTN/CF88, checklist. JSON: {"blocos":[{"pgIni":'+pgIniP+',"pgFim":'+(pgIniP+pgSessao-1)+',"titulo":"T","assuntos":["A"],"bizu":"# 1. T\\n\\n## 1.1 S\\n- **termo**: def\\n\\n## Checklist\\n1. P?\\nR: R"}]}\n\nTEXTO:\n'+partesTxt[pi];
-        const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:16000,messages:[{role:'user',content:prompt}]})});
-        const data=await resp.json();if(data.error){showToast('Erro IA parte '+(pi+1)+': '+data.error.message,'err');break;}
+        const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:IA_MODELO,max_tokens:16000,messages:[{role:'user',content:prompt}]})});
+        const data=await resp.json();if(data.error){showToast('Erro IA parte '+(pi+1)+': '+iaErroMsg(data.error),'err');falhouIA=true;break;}
         let txt=data.content[0].text.replace(/```json|```/g,'').trim();const si=txt.indexOf('{"blocos"');if(si>=0)txt=txt.substring(si);
-        try{const res=JSON.parse(txt);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(pe){const jm=txt.match(/\{[\s\S]*\}/);if(jm){try{const res=JSON.parse(jm[0]);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(e2){showToast('Erro JSON parte '+(pi+1)+'. Anteriores salvas.','err');break;}}else{showToast('Erro na parte '+(pi+1)+'.','err');break;}}
+        try{const res=JSON.parse(txt);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(pe){const jm=txt.match(/\{[\s\S]*\}/);if(jm){try{const res=JSON.parse(jm[0]);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(e2){showToast('Erro JSON parte '+(pi+1)+'. Anteriores salvas.','err');falhouIA=true;break;}}else{showToast('Erro na parte '+(pi+1)+'.','err');falhouIA=true;break;}}
       }
     }else{
       for(let i=0;i<bzPartes.length;i++){
         const parte=bzPartes[i];const pct=Math.round((i/bzPartes.length)*70)+10;document.getElementById('bz-prog-bar').style.width=pct+'%';document.getElementById('bz-prog-txt').textContent=bzPartes.length>1?`Processando parte ${i+1} de ${bzPartes.length}...`:'Lendo PDF...';
         if((parte.bytes.length*0.75)/(1024*1024)>15){showToast('Parte '+(i+1)+' muito grande.','err');return;}
-        const prompt='Materia: '+mat.nome+'. '+(bzPartes.length>1?'PARTE '+(i+1)+' de '+bzPartes.length:'PDF')+'. REGRA: cada bloco ~'+pgSessao+' paginas. Pags: '+pgIni+'-'+pgFim+'.'+(i>0?' Continue numeracao.':'')+' Bizu hierarquico completo com macetes CESPE/FCC, artigos CTN/CF88, checklist. JSON: {"blocos":[{"pgIni":'+pgIni+',"pgFim":'+(pgIni+pgSessao-1)+',"titulo":"T","assuntos":["A"],"bizu":"# 1. T\\n\\n## Checklist\\n1. P?\\nR: R"}]}';
-        const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:16000,messages:[{role:'user',content:[{type:'document',source:{type:'base64',media_type:'application/pdf',data:parte.bytes}},{type:'text',text:prompt}]}]})});
-        const data=await resp.json();if(data.error){showToast('Erro IA: '+data.error.message,'err');return;}
+        const prompt='Materia: '+mat.nome+'. '+(bzPartes.length>1?'PARTE '+(i+1)+' de '+bzPartes.length:'PDF')+'. REGRA: cada bloco ~'+pgSessao+' paginas. Pags: '+pgIni+'-'+pgFim+'.'+(i>0?' Continue numeracao.':'')+' Considere apenas as paginas '+pgIni+' a '+pgFim+' do arquivo (ignore capa, sumario e exercicios). O PDF tem tabelas, quadros e figuras importantes: reproduza as tabelas em formato de tabela markdown e descreva em texto os esquemas/figuras relevantes. Bizu hierarquico completo com macetes CESPE/FCC, artigos CTN/CF88, checklist. JSON: {"blocos":[{"pgIni":'+pgIni+',"pgFim":'+(pgIni+pgSessao-1)+',"titulo":"T","assuntos":["A"],"bizu":"# 1. T\\n\\n## Checklist\\n1. P?\\nR: R"}]}';
+        const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:IA_MODELO,max_tokens:16000,messages:[{role:'user',content:[{type:'document',source:{type:'base64',media_type:'application/pdf',data:parte.bytes}},{type:'text',text:prompt}]}]})});
+        const data=await resp.json();if(data.error){showToast('Erro IA: '+iaErroMsg(data.error),'err');return;}
         let txt=data.content[0].text.replace(/```json|```/g,'').trim();const jm=txt.match(/\{[\s\S]*\}/);if(jm)txt=jm[0];
         try{const res=JSON.parse(txt);todosBlocos=todosBlocos.concat(res.blocos||[]);}catch(e){showToast('Erro JSON parte '+(i+1),'err');}
       }
     }
-    if(!todosBlocos.length){showToast('Nenhum bloco gerado.','err');return;}
+    if(!todosBlocos.length){if(!falhouIA)showToast('Nenhum bloco gerado.','err');return;}
     document.getElementById('bz-prog-bar').style.width='90%';document.getElementById('bz-prog-txt').textContent=todosBlocos.length+' bizus! Salvando...';
     if(!S.bizuPDFs)S.bizuPDFs=[];
     S.bizuPDFs.push({id:Date.now(),nome,matId,matNome:mat.nome,pgIni,pgFim,modo:bzModo,criadoEm:new Date().toISOString(),blocoAtual:0,blocos:todosBlocos.map((b,i)=>({idx:i,pgIni:b.pgIni,pgFim:b.pgFim,titulo:b.titulo,assuntos:b.assuntos||[],bizu:b.bizu,concluido:false,concluidoEm:null}))});
     save();document.getElementById('bz-prog-bar').style.width='100%';fecharMod('mod-bizu-gen');rBizu();showToast(todosBlocos.length+' bizus salvos!','ok');
-  }catch(e){console.error(e);showToast('Erro: '+e.message,'err');}
+  }catch(e){console.error(e);showToast('Erro: '+e.message,'err');}finally{const m=document.getElementById('mod-bizu-gen');if(m&&!m.classList.contains('hidden')){document.getElementById('bz-prog').style.display='none';document.getElementById('btn-bz-gerar').style.display=bzModo==='pronto'?'none':'block';}}
   document.getElementById('btn-bz-gerar').style.display='block';document.getElementById('bz-prog').style.display='none';
 }
 let bzMatAberta=null;
@@ -2005,7 +2008,7 @@ async function sendMsg(){
   const inp=document.getElementById('cin');const txt=inp.value.trim();if(!txt)return;addMsg('u',txt);inp.value='';inp.style.height='auto';if(!S.chatH)S.chatH=[];S.chatH.push({role:'user',content:txt});
   const btn=document.getElementById('btn-send');btn.disabled=true;const typ=addMsg('ai',null,true);
   const sys=`Você é tutora especializada em concursos fiscais (AFRFB, SEFAZ, ISS). Matérias: ${(S.mats||[]).map(m=>m.nome).join(', ')}.${ctxAtual?` Contexto: ${ctxAtual}.`:''} Seja didático, preciso, encorajador. Use **negrito** para termos importantes. Cite artigos (CTN, CF/88) quando aplicável.`;
-  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1000,system:sys,messages:S.chatH.slice(-12)})});const data=await r.json();typ.remove();if(data.error)addMsg('ai','❌ Erro: '+data.error.message);else{const rep=data.content[0].text;S.chatH.push({role:'assistant',content:rep});addMsg('ai',rep);save();}}catch(e){typ.remove();addMsg('ai','❌ Erro de conexão.');}
+  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:IA_MODELO,max_tokens:1000,system:sys,messages:S.chatH.slice(-12)})});const data=await r.json();typ.remove();if(data.error)addMsg('ai','❌ Erro: '+iaErroMsg(data.error));else{const rep=data.content[0].text;S.chatH.push({role:'assistant',content:rep});addMsg('ai',rep);save();}}catch(e){typ.remove();addMsg('ai','❌ Erro de conexão.');}
   btn.disabled=false;
 }
 function addMsg(role,txt,typing=false){const msgs=document.getElementById('cmsgs');const d=document.createElement('div');d.className='msg '+(role==='u'?'u':'ai');if(typing)d.innerHTML='<div class="mwho">IA Tutora</div><div class="typing"><div class="td-a"></div><div class="td-a"></div><div class="td-a"></div></div>';else{const lbl=role==='ai'?'<div class="mwho">IA Tutora</div>':'<div class="mwho" style="text-align:right;color:var(--muted)">Você</div>';const fm=esc(txt||'').replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');d.innerHTML=lbl+fm;}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
