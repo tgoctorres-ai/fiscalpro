@@ -465,7 +465,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.2 — Dez 2026</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.3 — Dez 2026</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -489,7 +489,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.2 — Dez 2026</div>
+        <div class="sbver" id="sbver">v5.3 — Dez 2026</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -818,7 +818,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js"></script>
 <script>
-const VERSAO='v5.2 — Dez 2026';
+const VERSAO='v5.3 — Dez 2026';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -1073,23 +1073,28 @@ function avisosPDF(){
     if(est.fase==='aguardando'){out.push({k:'aguard',t:'warn',m,txt:`<b>${esc(m.nome)}</b>: você concluiu todos os PDFs cadastrados. Cadastre o próximo para continuar avançando (as revisões seguem normalmente).`});return;}
     if(m.status!=='ativa')return;
     const prox=Motor.proximoPdf(S,m.id,est.pdfAtual);if(prox)return;
-    const resta=(est.pgTotal||0)-(est.pgAtual||0);
-    if(['mapeamento','teste','reforco'].includes(est.fase)||(est.fase==='teoria'&&resta<=2*Motor.pgPorSessao(S))){
-      out.push({k:'ultimo',t:'info',m,txt:`<b>${esc(m.nome)}</b>: "${esc(est.pdfNome||'PDF atual')}" é o último PDF cadastrado. Cadastre o próximo antes de passar no Teste.`});
+    const tot=est.pgTotal||0,at=est.pgAtual||0;
+    const passouTeoria=['mapeamento','teste','reforco'].includes(est.fase);
+    const metade=passouTeoria||(est.fase==='teoria'&&tot>0&&at/tot>=0.5);
+    if(metade){
+      const pdfCur=(S.pdfs||[]).find(p=>p.id===est.pdfAtual);const vid=pdfCur&&pdfCur.tipo==='videoaula';
+      const prog=passouTeoria?'você já terminou a teoria dele':`você está em ${vid?'vídeo':'pág.'} ${at} de ${tot}`;
+      out.push({k:'metade',t:'warn',m,txt:`<b>${esc(m.nome)}</b>: "${esc(est.pdfNome||'PDF atual')}" é o último PDF cadastrado e ${prog}. Cadastre o <b>próximo PDF</b> e o <b>bizu</b> dele para não ficar sem material.`});
     }
   });
   return out;
 }
 function renderAvisos(av){
-  const grupos=[['sem','está ativa, mas não tem nenhum PDF cadastrado. Sem PDF, ela não gera atividades.','warn','Cadastrar PDFs','matérias ativas estão sem PDF cadastrado e não geram atividades'],['aguard','concluiu todos os PDFs cadastrados. Cadastre o próximo para continuar avançando (as revisões seguem normalmente).','warn','Cadastrar PDFs','matérias concluíram todos os PDFs cadastrados; cadastre os próximos (as revisões seguem normalmente)'],['ultimo','','info','Cadastrar PDFs','matérias estão no último PDF cadastrado; cadastre o próximo antes de passar no Teste']];
+  const grupos=[['sem','','warn','','matérias ativas estão sem PDF cadastrado e não geram atividades'],['aguard','','warn','','matérias concluíram todos os PDFs cadastrados; cadastre os próximos (as revisões seguem normalmente)'],['metade','','warn','','matérias estão na metade (ou além) do último PDF cadastrado; cadastre o próximo PDF e o bizu']];
   let h='';const btn=(a)=>`<button class="btn btn-o btn-sm av-btn" onclick="${a}">Cadastrar PDF</button>`;
   grupos.forEach(([k,,t,,agr])=>{
     const l=av.filter(a=>a.k===k);if(!l.length)return;
     if(l.length>2){h+=`<div class="aviso ${t}">${ico(t==='warn'?'alert':'info')}<div><b>${l.length} ${agr}:</b> ${l.map(a=>esc(a.m.nome)).join(', ')}.</div><button class="btn btn-o btn-sm av-btn" onclick="P('pdfs')">Abrir PDFs</button></div>`;}
-    else l.forEach(a=>{h+=`<div class="aviso ${t}">${ico(t==='warn'?'alert':'info')}<div>${a.txt}</div>${btn('cadastrarPdfPara('+a.m.id+')')}</div>`;});
+    else l.forEach(a=>{const b2=a.k==='metade'?` <button class="btn btn-o btn-sm av-btn" onclick="cadastrarBizuPara(${a.m.id})">Cadastrar bizu</button>`:'';h+=`<div class="aviso ${t}">${ico(t==='warn'?'alert':'info')}<div>${a.txt}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${btn('cadastrarPdfPara('+a.m.id+')')}${b2}</div></div>`;});
   });
   return h;
 }
+function cadastrarBizuPara(matId){P('bizu');abrirGeradorBizu(matId);}
 function cadastrarPdfPara(matId){
   P('pdfs');abrirPDF();
   const sel=document.getElementById('pdf-mat');if(sel)sel.value=String(matId);
