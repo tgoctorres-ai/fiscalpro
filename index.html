@@ -831,7 +831,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script src="motor.js"></script>
+<script src="motor.js?v=5.7"></script>
 <script>
 const VERSAO='v5.7 — Jan 2027';
 // ══════════════════════════════════════════
@@ -1188,6 +1188,12 @@ function avisosPDF(){
   });
   return out;
 }
+const MOTOR_ESPERADO='5.7';
+function avisoMotor(){
+  const v=(window.Motor&&Motor.versao)||'antiga';
+  if(v===MOTOR_ESPERADO)return '';
+  return `<div class="aviso warn" style="border-color:var(--red,#dc2626)">${ico('alert')}<div><b>O arquivo motor.js está desatualizado</b> (versão ${esc(String(v))}; o site espera a ${MOTOR_ESPERADO}). Envie o <b>motor.js</b> novo para o GitHub junto com o index.html e recarregue a página com Ctrl+F5. Enquanto isso, o plano de metas segue as regras antigas.</div></div>`;
+}
 function renderAvisos(av){
   const grupos=[['sem','','warn','','matérias ativas estão sem PDF cadastrado e não geram atividades'],['aguard','','warn','','matérias concluíram todos os PDFs cadastrados; cadastre os próximos (as revisões seguem normalmente)'],['metade','','warn','','matérias estão na metade (ou além) do último PDF cadastrado; cadastre o próximo PDF e o bizu']];
   let h='';const btn=(a)=>`<button class="btn btn-o btn-sm av-btn" onclick="${a}">Cadastrar PDF</button>`;
@@ -1233,7 +1239,7 @@ function rDash(){
   rSequencia();
   // avisos
   const av=avisosPDF();
-  document.getElementById('dash-avisos').innerHTML=renderAvisos(av);
+  document.getElementById('dash-avisos').innerHTML=avisoMotor()+renderAvisos(av);
   const nb=document.getElementById('nv-dash-n');if(nb){nb.textContent=av.filter(a=>a.t==='warn').length;nb.classList.toggle('hidden',!av.some(a=>a.t==='warn'));}
   // chips
   const nA=ativs.filter(a=>!a.tipo.includes('Reforço')).length;

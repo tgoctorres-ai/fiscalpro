@@ -1375,6 +1375,7 @@ window.Motor = {
   // Funções
   getDefaultState:       motorGetDefaultState,
   estadoMateria:         motorEstadoMateria,
+  versao:                '5.7',   // precisa bater com MOTOR_ESPERADO do index.html
   gerarMeta:             motorGerarMeta,
   filaContagens:         motorFilaContagens,
   filaOrdem:             motorFilaOrdem,
