@@ -495,6 +495,48 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .ativ-fixed .tipo-pill,.ativ-fixed .dp{white-space:nowrap}
 @media(max-width:1320px){.ativ-fixed col.k-cod,.ativ-fixed th:nth-child(9),.ativ-fixed td:nth-child(9){display:none}.ativ-fixed{min-width:740px}}
 @media(max-width:700px){.met-row{grid-template-columns:1fr 1fr}.met-row .sc-val{font-size:24px}}
+/* flashcards */
+.fc-acoes{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fc-up{cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.fc-imp{margin-bottom:14px}.fc-imp-t{font-size:14px;margin-bottom:8px}.fc-err{color:var(--red);font-weight:600}
+.fc-bar{height:8px;border-radius:8px;background:var(--sur3);overflow:hidden}.fc-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#84cc16,var(--gold));transition:width .3s}
+.fc-bar.sm{height:4px;margin-top:8px}
+.fc-vazio{text-align:center;padding:38px 28px;max-width:640px;margin:10px auto}.fc-vazio p{color:var(--muted);line-height:1.6}.fc-vazio .cmd-ul{text-align:left;color:var(--muted);margin:10px auto 20px;max-width:520px}.fc-vazio-ic{color:var(--muted);margin-bottom:8px}.fc-vazio .et{font-size:18px;font-weight:700;margin-bottom:8px}
+.fc-stats .sc-val small{font-size:14px;font-weight:600;opacity:.85}
+.fc-topo{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}.fc-topo-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fc-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.fc-lim{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.fc-lim select{border:1px solid var(--bdr2);background:var(--sur);color:var(--txt);border-radius:8px;padding:5px 8px;font-size:13px}
+.fc-mat{padding:12px 0;border-bottom:1px solid var(--bdr)}.fc-mat:last-child{border-bottom:none}
+.fc-lin{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:32px}
+.fc-lin .fc-nm{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-cv{display:inline-flex;transition:transform .15s;color:var(--muted)}.fc-cv.on{transform:rotate(90deg)}
+.fc-tops{margin:8px 0 0 26px}.fc-lin.sub{padding:4px 0}.fc-lin.sub .fc-nm{font-weight:500}.fc-lin.sub2{padding:2px 0 2px 18px}.fc-lin.sub2 .fc-nm{font-weight:400;font-size:13px;color:var(--muted)}
+.fc-lin.sub:hover .fc-nm,.fc-lin.sub2:hover .fc-nm{color:var(--txt)}
+.fc-chips{display:inline-flex;gap:6px;flex-shrink:0}.fc-ch{font-size:11.5px;border:1px solid var(--bdr2);border-radius:999px;padding:2px 9px;color:var(--muted);white-space:nowrap}.fc-ch.v.on{color:#c2410c;border-color:#fdba74;background:rgba(251,146,60,.12);font-weight:700}
+.fc-rod{text-align:center;margin:18px 0}
+.fc-topbar{display:flex;align-items:center;gap:16px;margin-bottom:14px}.fc-prog{flex:1}
+.fc-card{max-width:860px;margin:0 auto;padding:24px 28px}
+.fc-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.fc-pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--sur3);color:var(--txt)}.fc-cam{font-size:12.5px;color:var(--muted)}
+.fc-html{line-height:1.65;font-size:15.5px;overflow-wrap:anywhere}.fc-html.fc-big{font-size:18px;line-height:1.7}
+.fc-html img{max-width:100%;height:auto;border-radius:8px;display:block;margin:8px 0}.fc-html img.fc-noimg{display:inline;opacity:.6;font-size:12px}
+.fc-html table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto;margin:8px 0}.fc-html td,.fc-html th{border:1px solid var(--bdr2);padding:6px 10px;vertical-align:top}.fc-html th{background:var(--sur3)}
+.fc-html p{margin:0 0 8px}.fc-html ul,.fc-html ol{margin:6px 0 8px 22px}.fc-html mark{background:rgba(250,204,21,.4);color:inherit;padding:0 2px;border-radius:3px}
+.cz-h{display:inline-block;min-width:54px;text-align:center;background:rgba(37,99,235,.16);color:#2563eb;font-weight:700;border-radius:6px;padding:0 8px}
+.cz-a{background:rgba(22,163,74,.18);color:#15803d;font-weight:700;border-radius:6px;padding:0 6px}
+[data-theme="escuro"] .cz-h{color:#93c5fd}[data-theme="escuro"] .cz-a{color:#86efac}
+.fc-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.fc-act kbd,.fc-g kbd{font:600 10.5px ui-monospace,monospace;border:1px solid currentColor;opacity:.55;border-radius:4px;padding:0 4px;margin-left:6px}
+.fc-ce{min-width:120px}
+.fc-back{margin-top:16px}.fc-sec{border-top:1px solid var(--bdr);padding:12px 0}.fc-sec-t{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fc-resp .fc-html{font-weight:600}
+.fc-res{border-radius:10px;padding:10px 14px;margin-bottom:4px;font-size:14.5px}.fc-res.ok{background:rgba(22,163,74,.14);color:#15803d}.fc-res.bad{background:rgba(220,38,38,.12);color:#b91c1c}.fc-res.neu{background:var(--sur3)}
+[data-theme="escuro"] .fc-res.ok{color:#86efac}[data-theme="escuro"] .fc-res.bad{color:#fca5a5}
+.fc-det{border:1px solid var(--bdr);border-radius:10px;padding:8px 12px;margin:8px 0}.fc-det>summary{cursor:pointer;font-weight:600;font-size:14px}.fc-det[open]>summary{margin-bottom:8px}.fc-det.ans{background:var(--sur2)}
+.fc-graus{display:flex;gap:10px;max-width:860px;margin:14px auto 0}
+.fc-g{flex:1;border:1px solid var(--bdr2);background:var(--sur);color:var(--txt);border-radius:12px;padding:12px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;font-size:14px}.fc-g span{font-size:12px;color:var(--muted)}
+.fc-g.err{border-color:#fca5a5}.fc-g.mid{border-color:#fcd34d}.fc-g.ok{border-color:#86efac}.fc-g:hover{background:var(--sur2)}.fc-g.sug{box-shadow:0 0 0 3px rgba(132,204,22,.45)}
+.fc-fim{text-align:center;max-width:520px;margin:40px auto;padding:34px}.fc-fim-ic{color:#16a34a;margin-bottom:6px}.fc-fim-n{display:flex;gap:18px;justify-content:center;margin:14px 0 22px}.fc-fim-n .err{color:#dc2626}.fc-fim-n .mid{color:#b45309}.fc-fim-n .ok{color:#16a34a}
+@media(max-width:700px){.fc-card{padding:16px}.fc-html.fc-big{font-size:16.5px}.fc-chips .fc-ch.n{display:none}.fc-topo{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -511,7 +553,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.8.2 — Jan 2027</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.9 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -535,7 +577,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.8.2 — Jan 2027</div>
+        <div class="sbver" id="sbver">v5.9 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -648,6 +690,9 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div></div>
 
       <!-- CHAT -->
+      <!-- FLASHCARDS -->
+      <div id="pg-flash" class="pg hidden"><div class="content" id="fc-root"></div></div>
+
       <div id="pg-chat" class="pg hidden" style="flex-direction:column;height:100%;min-height:0;flex:1;display:none">
         <div style="padding:22px 34px 6px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px"><div><div class="pg-t">IA Tutora</div><div class="pg-s">Tire dúvidas sobre qualquer matéria.</div></div><button class="btn btn-gh btn-sm" onclick="limparChat()"><i data-ic="trash"></i>Limpar</button></div>
         <div class="cwrap">
@@ -869,7 +914,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js?v=5.7"></script>
 <script>
-const VERSAO='v5.8.2 — Jan 2027';
+const VERSAO='v5.9 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -889,6 +934,8 @@ const ICONS={
   chevL:'<path d="M15 18l-6-6 6-6"/>', chevR:'<path d="M9 18l6-6-6-6"/>', chevD:'<path d="M6 9l6 6 6-6"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   check:'<path d="M20 6L9 17l-5-5"/>',
+  upload:'<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/>',
+  cards:'<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/>',
   star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
   lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.4 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
@@ -973,6 +1020,7 @@ auth.onAuthStateChanged(async user=>{
   if(!user){
     clearTimeout(saveTimeout); // nenhuma gravação pendente sobrevive à troca de usuário
     bizRemoto={};salvoPendente=false;saveErro=false;
+    try{fcReset();}catch(e){} // cartões e progresso em memória não passam para o próximo usuário
     S=Motor.getDefaultState(); // limpa o estado em memória: nada de um usuário aparece para outro
     currentUser=null;
     fecharPagInterna();
@@ -1142,7 +1190,7 @@ function applyTheme(pref,semSalvar){
 const NAV=[
   {id:'dash',ic:'target',t:'Meta'},{id:'arquivo',ic:'archive',t:'Arquivo'},{id:'desemp',ic:'chart',t:'Desempenho'},{id:'padrao',ic:'alert',t:'Padrão de erros'},
   {url:'jornada.html',tit:'Jornada',ic:'calendar',t:'Jornada'},{sep:1},
-  {id:'mats',ic:'book',t:'Matérias'},{id:'pdfs',ic:'file',t:'PDFs & Material'},{id:'bizu',ic:'zap',t:'Bizus'},{url:'erros.html',tit:'Caderno de Erros',ic:'notebook',t:'Caderno de Erros'},{id:'chat',ic:'bot',t:'IA Tutora'},{sep:1},
+  {id:'mats',ic:'book',t:'Matérias'},{id:'pdfs',ic:'file',t:'PDFs & Material'},{id:'bizu',ic:'zap',t:'Bizus'},{id:'flash',ic:'cards',t:'Flashcards'},{url:'erros.html',tit:'Caderno de Erros',ic:'notebook',t:'Caderno de Erros'},{id:'chat',ic:'bot',t:'IA Tutora'},{sep:1},
   {id:'cfg',ic:'settings',t:'Configurações'}
 ];
 function buildNav(){
@@ -1162,7 +1210,7 @@ function P(id){
   const ni=document.getElementById('nv-'+id);if(ni)ni.classList.add('on');
   if(id==='chat'){const c=document.getElementById('pg-chat');if(c){c.style.display='flex';c.classList.remove('hidden');}}
   else{const c=document.getElementById('pg-chat');if(c)c.style.display='none';}
-  const fn={dash:rDash,arquivo:rArquivo,desemp:rDesemp,padrao:rPadrao,mats:rMats,pdfs:rPDFs,bizu:rBizu,chat:rChat,cfg:rCfg};
+  const fn={dash:rDash,arquivo:rArquivo,desemp:rDesemp,padrao:rPadrao,mats:rMats,pdfs:rPDFs,bizu:rBizu,flash:rFlash,chat:rChat,cfg:rCfg};
   if(fn[id])fn[id]();
   const ct=document.querySelector('#pg-'+id+' .content');if(ct)ct.scrollTop=0;
 }
@@ -2307,6 +2355,592 @@ function bzDel(pdfId){if(!confirm('Excluir este PDF e todos os seus bizus?'))ret
 function bzRefazer(pdfId){const pdf=(S.bizuPDFs||[]).find(p=>String(p.id)===String(pdfId));if(!pdf)return;if(!confirm(`Apagar ${pdf.blocos.length} bizus de "${pdf.nome}" e gerar novamente?`))return;const nome=pdf.nome,matId=pdf.matId,pgIni=pdf.pgIni,pgFim=pdf.pgFim;S.bizuPDFs=(S.bizuPDFs||[]).filter(p=>String(p.id)!==String(pdfId));save();abrirGeradorBizu();setTimeout(()=>{document.getElementById('bz-nm').value=nome;const sel=document.getElementById('bz-mat');for(let o of sel.options)if(parseInt(o.value)===matId)o.selected=true;document.getElementById('bz-pi').value=pgIni;document.getElementById('bz-pf').value=pgFim;},100);showToast('Bizus removidos. Gere novamente.','ok');}
 function bzAddBloco(pdfId){const pdf=(S.bizuPDFs||[]).find(p=>String(p.id)===String(pdfId));if(!pdf)return;abrirGeradorBizu();setTimeout(()=>{document.getElementById('bz-nm').value=pdf.nome;const sel=document.getElementById('bz-mat');for(let o of sel.options)if(parseInt(o.value)===pdf.matId)o.selected=true;const ul=pdf.blocos[pdf.blocos.length-1];if(ul){document.getElementById('bz-pi').value=ul.pgFim+1;document.getElementById('bz-pf').value=pdf.pgFim;}bzSetModo('pronto');},100);}
 
+
+/* guids das notas que existem só no baralho de Auditor (o de Analista é um subconjunto) */
+const FC_SO_AUD=new Set(["rf000c23920bd3cb0806","rf002583caacc2cc3d3d","rf002df5e893ea762591","rf0037b0117eeadb9619","rf004afb24f6dc7fe632","rf0094ff641484323393","rf00b41fd3ae26351225","rf00b502da6b205fe723","rf00bafde5459537dbb7","rf00d9e16f783883e4f5","rf011748bc42bd5376a6","rf014e19392fd53e8013","rf015130a2c6517af2fc","rf015158758ec1a1774c","rf016980cfa646f54bc7","rf01698611095669dc26","rf01754e011794d8b19e","rf017a683f9611c1a9fc","rf0182e22e80680c6b46","rf01c38bdc7401322675","rf01dce59f73f3c2fc83","rf01ebb9339492c0aac0","rf025a4b3ab156da5547","rf028bf6814c4ef18901","rf029385305c90c0abbe","rf029ef393b3f44df686","rf02a569d1e5bcf8bd84","rf02bd8f9b3700c3533a","rf02da9b4adcb340dac5","rf02f9402646cc3a52ca","rf039041fa6489701a56","rf03a65d25fa734d41ac","rf03b0048ec8bf415e74","rf044b6d848b62e5b7b6","rf047748b893db88d109","rf047a994cab98c82d78","rf04800bdb6617040902","rf048454ec38e6955a09","rf0485e084c514df9345","rf048de086d1b15da52d","rf049b1d8305c4833e06","rf04bf0ba3c414103e74","rf04cefc8cd9353302ec","rf04d7474ac45ab634f9","rf04fd70ad29442ebac5","rf05036e6b7f3222861b","rf0537c49aabe3edca44","rf0541566ab399987a34","rf056bfa66c6e92699a1","rf058df185d3427f0c93","rf05a5f2ed11847a6211","rf05a9e1bab884fcc51f","rf05b1776606cfc8663f","rf05cfc7bac3d92ace6c","rf05dea5774c9a5a35d1","rf05f57ebfd72eb19939","rf0608c7dd8456faf282","rf0612b6013f5bb73a92","rf062ca2c5d73b1ee984","rf06355fcc8f8b31ad31","rf064506930be9406436","rf06757961b2323bd55f","rf067fe5ae97dfe2622d","rf069e3b451d3b3773d4","rf06a0220515976dc319","rf06a84c2151fb105b7f","rf06a8b1d3789cd24229","rf06b4ba2e7244eeddcd","rf06c8a2f2a58cc3ec81","rf06cbac85d1b5326fda","rf06cd49798b0ec14e5f","rf06da0ba4690fe019c8","rf06db0f60b3e94ab7c1","rf06ed518dd75b61a89c","rf06ee3ca7586c6951a1","rf06fde6fd2c7fce3f86","rf077ca6e25a5b93e6d4","rf07a36861923d97b10f","rf07bd918673fc3d2302","rf080d8549523706dd7d","rf080fbc9581fb9d220a","rf082bb3e38ce0d01f14","rf085576713dce1aab32","rf085ae3b6cec762ac18","rf0879b27c58990dcef4","rf087c3cdde0211f2bfc","rf0888a1a4c5e79ecfa5","rf089612dafc3ad924d9","rf0897ca29fdd2d2666b","rf08ab956e6d2a6c3715","rf08dd62db2ee5a00260","rf08e6437f7e63fc118b","rf090d458c27a9a6f49b","rf091c60beb3e00b0afc","rf0922f93516b1027f93","rf0935887a28ed944ed0","rf093d9181da751eb72b","rf0951c5cadf0da02549","rf09764bcb8fda309fa6","rf09964e959dd365b957","rf09b0453498de42028a","rf09b0eacd726842f98a","rf09da1c69e71b5c6558","rf09f1d07a3d37b6cfc4","rf0a6ab56f359c0c3416","rf0a7943448d1193be8f","rf0a808557fa4fe0bc37","rf0aa4b9eba3d758122f","rf0aa9dd375f3ad714a6","rf0accbe9a220fa9582c","rf0ada55ad5ceb2f82e2","rf0af6c3286a6e17fcce","rf0b35ab4a1710ab7a68","rf0b661e69e19095ad5f","rf0bc9fe400a56dd443b","rf0c08ee3a35fdff4672","rf0c50a55ce7dae965f6","rf0c713ecca5733d7b62","rf0d3da83cc960cf4e3d","rf0d8b91ae24c159be5c","rf0daa0f2e3584420470","rf0dc59ed4a228203148","rf0dcec29b82ea3c694b","rf0e028c62b8a0dbc1bf","rf0e315a3ba277b56d37","rf0e4ef60559317b83a9","rf0e6692d4d9c679e54c","rf0e79445eba9707fd70","rf0e799aaed13f4ad84d","rf0efd6b86c096708371","rf0f2afe698238e86cda","rf0f3b7d840de80f9e74","rf0f40e08e45bbc83e2e","rf0f6e187ed40a121c7d","rf0f8926b2f335aaccbb","rf0fc0eebc147818ed8a","rf0fceb7a504d4deeab6","rf0fe45b455305149b2e","rf0ffb0953a8c82fe3ae","rf1000924c07a8a1e229","rf101f3e8479e4b64815","rf1029e298aa64814fbf","rf102b2edb54c9644f63","rf10334010030c2efe0a","rf104f7dfb13e395c9ee","rf10801ed70fd4f05605","rf10868d5ec9d95c839e","rf1097d1c84c7c30a1d4","rf10a3cf17141c5e8ef2","rf10a5d83c08f7abe624","rf10c6a707d915f77564","rf10d60c281cd9dd8627","rf1122da9315a592c02d","rf112673556b94feec20","rf1126c71d42963ffef0","rf11298bb43d0d8e2654","rf1138566df9c41f89bf","rf1158218b30795ead74","rf115d51fba89ffa0e30","rf1194ee0dd367eeef73","rf119fc514f07ce10b6a","rf11a4f6e2983f8617eb","rf11cba561c3f655a261","rf11ddf42f190b7dbe2d","rf1213b9688e89f35c0a","rf1242021883479edbe5","rf1260ef8e49d130827b","rf12632ad5cc92753a48","rf12bb48c02f0d5b62a1","rf12bd772971121932c4","rf12d08b01348ffa7a61","rf12ee25aaf2c52e4098","rf1315a0de76d3b8fa53","rf1320e1d37d6e3addca","rf13809a090894fd48ab","rf1389e3c2655900e413","rf13af0a87b181f49e6a","rf1425f221e12a3ff81d","rf14446e67253c8491de","rf14669ba7e115007466","rf14c0f45b144a26296d","rf14ca8533975c792f14","rf14d7c25b8e590602a1","rf1521431dac64ae1a9f","rf15472bf3583dd15f7e","rf155eb531e27448572b","rf156217b29ac08cfa03","rf15a2210d166f779b16","rf15c0dadd0e9bfb88af","rf15e9aa1b6ee0ad0af5","rf16483c24b98106e569","rf1651eeb76815d0a595","rf1658fbcac18ec75ffc","rf16eaa89ef6db4c16a7","rf17143a9c4f24757e8b","rf1772dd1076a252d8b8","rf177f48a4ff2e4c55a0","rf178ca88232069645a6","rf1797bd5484643cea73","rf179a5ea19a6aaf068d","rf17b5ee3d5465b738a8","rf17b70b49329280acb6","rf17b89b374907e787a3","rf17eb5da2410eb79e6f","rf17f519d37eaa648088","rf1865a2b759797681e6","rf18a82c5de238d82cbd","rf18fc912014a6586e4c","rf190d14c2487af8253d","rf1924c2b7ca16ba1415","rf195fee777a72b4f61c","rf1972eb693f7669eb3c","rf19c01d0929fc999a96","rf19ffa74f7d1add4923","rf1a1a0260cb71a613d0","rf1aca959bea2678d005","rf1b09da5b7a309d6b1b","rf1b1996155d24d15a32","rf1b1c05d8218f6bc566","rf1b1ec616bcd3159a70","rf1b26c85d14606ae142","rf1b29a49b8b0bbb13e3","rf1b4f6a9afe63d1e9f2","rf1b56143f1a2e3540b9","rf1b70c7321a904feb7b","rf1b82c07511b0b84414","rf1b943e53759661d0c0","rf1bd925bdaa3c36218f","rf1c1eb99c05cf095f7e","rf1c35096d33399b8c39","rf1c40c84313178ef91a","rf1c583d3312abefe1c7","rf1c9001325ac05e65b9","rf1cc2896f3b6989bd9f","rf1ce5f702dd9d6dcc21","rf1cf1f25a899b36ad1a","rf1d2628c49ceeadbeb5","rf1d4da89424703da547","rf1d652d07f12025a2b3","rf1d683df7d64c7118f3","rf1db142faedcf0c52eb","rf1dc5bec8fc418f4b7e","rf1dd71f71cc693ee795","rf1de853d13baa8c7263","rf1dfc106c6486088f4d","rf1e3046743682d5447a","rf1e3dfe3880eb472a01","rf1e457251bf169244b7","rf1e51ed491c428af706","rf1e8c28e4904be395f4","rf1e9af9696cb360863c","rf1ea1c8861a00d2ec46","rf1ebd8178a2104c5941","rf1ec5b8e5ab15608afc","rf1efdabc66b9620a331","rf1f1e8c01d386f59b6c","rf1f39e5543eb1dfc1c2","rf1f5fe83ad07afef320","rf1f67311fcf4393e7d8","rf1f6d1ccc27e163ed42","rf1f75b2c10c42db6d87","rf1f9698ebe82dbd7bcd","rf1fa9f6ef0118b003b0","rf1fc50c46cf6fd1e717","rf1fcc381642e2ac3c97","rf203699fbbdbbea46a9","rf204b37dd9ee5fe535e","rf2070f60823ea045e6d","rf207446b2dc08ae0f00","rf209d6303534df7c2f8","rf209efcfb491febadac","rf20c654531302133d67","rf20ee2c3021e1a0adb4","rf213722692628ead640","rf2183ec16d36b156e59","rf2187363c29455d09fe","rf21a5703b5ad96097bb","rf21aa3f73dfb00247fe","rf21ed3b092be388f08b","rf22227dc9926d58595e","rf2229c0490780235ee0","rf223c8a97d9135571ee","rf225808d56ed705a76d","rf226dc7b3a59f763d61","rf229ad166d21101b889","rf22c8c1344e50a4f6fc","rf22f7fe8a781b41689f","rf22fc904df95cb38c0e","rf231764a14b82de57df","rf23307106e307367566","rf2331d3c138c1757b73","rf2342be4e762481837e","rf2379bbd3836f8194ce","rf23912333bc7728be0a","rf23970a9db3ec1f79bc","rf23c515fe90e2b000ce","rf23c8d341536d621a64","rf23f008cc5e323eedb2","rf241515d7b60aafbfec","rf244c4e4dc432ad05aa","rf244ce620eb3b661aee","rf247cfd2a7b5224b9bb","rf2481496b2be614032b","rf248dd67de20ab0b5a7","rf248f99f8cddb61d7cf","rf249202908d3f8fd3fd","rf24a3bda2e10acf5a03","rf24ae0c0c6e2e3f4b58","rf24d36d1f9cf67897d5","rf25019610717408a38e","rf2506039cc77fb95a83","rf250bc0fed4cff5e772","rf2533b1622e79ad60f6","rf256fc84ca3aa3112d1","rf25860e94d963bb2050","rf259a2c6f29f66fdad8","rf25ca9a174111f4a2f3","rf25fead6ccc7e1d5247","rf262018109eb463824f","rf262227d8ef93d8ca57","rf262b1cb6fecc5c4e17","rf26372e61a7bc2f0410","rf266770c36a353d478e","rf26724b993c677dc0c3","rf268f32a9e09059fb0c","rf269061c160f1ca8b82","rf26a49c4cd3cfcc2e28","rf26b1872ce7f38d873f","rf26eb908d771c4d7a7a","rf27071ac8864068610e","rf27080ce4df4fb0219c","rf2724788c8ae8534d8c","rf2733f64c9c02e7551e","rf2735d46e5797066ae3","rf27ad46973ff62ad737","rf27b945c1dab4ed2958","rf27bbf11c4dbd80453d","rf27fb6a92bb28b0d075","rf2801df8bb149d750cc","rf280852f815e489e104","rf2817cfbceab67d8683","rf287a2cff9661d1b392","rf288345446799aebc82","rf28a44bf6e31f3e930f","rf29036f149612b0090c","rf2907ac2a48e177d3bd","rf2922f586b2674d330b","rf29272bbef868539c3e","rf292731f74b6a9e1a10","rf2949b8da689c20a8db","rf296ba20e23a86749e8","rf296c248f09af18000f","rf29718d9a7bc078ef68","rf2993e6f79e3cca746d","rf2993ec4ece88624686","rf29a62d2a91bd34ccc5","rf2a1940ded2d4b2f8db","rf2a343ba87233c16ab8","rf2a39a3e62639c921ee","rf2a8a36f484c7d95701","rf2a92641986af0fd8af","rf2a9c92b30301762e0d","rf2aaa0ad1ae2d4e37ab","rf2ae3f30a92596b99a0","rf2af77e9645eadccce0","rf2b0e7b3520f5269e56","rf2b155f615ae190c1ff","rf2b30a9e428947e6339","rf2b62f69cfc84cd4b6b","rf2b8ef0099a382e83dc","rf2b9c39878f7a5a9c2b","rf2b9ec4dafa7b0c9408","rf2bb9e1677e10b5cec9","rf2bf63a89e039dd1116","rf2c41cf1c23d4459a02","rf2c624d3d058f106b38","rf2c83fde70141570cf7","rf2c9722781b4c8dd476","rf2ca80b18307789e783","rf2cd05907fc1271af6c","rf2cfadfccd4ac817afa","rf2d0a4a9ab8a9cf2611","rf2d0fc28a6d36afc80f","rf2d5001982f8ee09a37","rf2d9c8d8cf0e7c798e5","rf2da002fb7dd95cede2","rf2dc02088767723dadc","rf2ddc7d4406d22a6c81","rf2e1b31bf9c9998d099","rf2e25bf8c02afcaa944","rf2e664617e0de17bc58","rf2e7c94c98b3d87a2bf","rf2e83f1d9cfbd07c672","rf2eebed50f66e8965a9","rf2eef3b3cde455d1eb9","rf2f118b3b4191b09475","rf2f197caf996da62f4a","rf2f2cd68f6bb98fc4ba","rf2f59e0c50f0c808adb","rf2f5b8ec4c7d412891d","rf2f765bae2907cbf117","rf2f7db992bf94299d57","rf2fda43e5a54dbfad0b","rf2fff289cbd268eada7","rf3003ff0b310c5b91f7","rf30267f2d109ecb9c97","rf3058946fd3986f5bad","rf3060ef88646b6c6a2c","rf3093c5dcd6df839e44","rf30aacc584058cafaab","rf30b33ca28023cef2e0","rf30b38311409a9f116d","rf30b3c8e819c50ef469","rf30c99c29f33624e873","rf30d59ffc59e5161f9c","rf30e0bfa3d9ac30812b","rf31406656f4ee0effb7","rf31a8fb17963d9f3ac1","rf31ad874ea80c718275","rf31afec311e168e720f","rf31c090aa47c430534e","rf31d16ce920acb0ede7","rf31f8ac03ceae7af849","rf32052626d0caa92aa4","rf321278103d218cd336","rf322c21270501557470","rf325753992698353d7d","rf328897f752a6179201","rf32b5bc9a68808761e5","rf32c74620d3e8e1f4f9","rf33141f21b94ee3e459","rf331db092b03542b32b","rf33428de3757a91ab2e","rf3368b706c1bbe54a0a","rf33705915561c9b3327","rf337bce24aa51966afc","rf33820dac1734614a86","rf33b0ccb12fe6c42621","rf33c7000e25570672b4","rf33db79b4fec3bb8304","rf33e8e069d0bdadb209","rf33f1f37fa795b8b972","rf33f866ea426c73c453","rf3423650dbf9a81ed0a","rf3451a6ed33817737d2","rf348dcdabe99abcfc87","rf34c3734edab55b916b","rf34cd67eec28de22e28","rf34fbf11d65b6cddb54","rf351b4c02c6f9873231","rf355ece6381f7e91007","rf3562a099d24ff017fb","rf3570d88a6d48632291","rf35a7cf20fdcd6fdcef","rf35a8d76498d8832004","rf35c667b867c5ec7abe","rf35d9fddb1a5abb6d91","rf35da7a9b9d49c7edf4","rf35e78519232152abfc","rf35e9c9685adebf540b","rf35f3c429c624dc1a27","rf36004018805f81d636","rf36108e3296047f9342","rf3654fec622317fb229","rf369a7dba63156ae4b7","rf36f0bdbef886442962","rf374355a4e9c7729b3c","rf378ba686316b82c5b1","rf379ea4fe31e1fc8bbf","rf37aa02a7d87442bff9","rf37b36599d6d8affc2a","rf37db80ffac09a107a7","rf38017b33efc0b8a02d","rf3815f47b1e0a03d768","rf3819b1c819f7c02b6f","rf382b5dba9cc7dcc8a0","rf38656406233fc286c9","rf388c46816511f23a12","rf38d93fad48667188d1","rf38f6b4128f145a5ee5","rf391ad4d1df3a64d433","rf393e558c3e06dae3b8","rf395cdfc0044a77f88c","rf3969e3e740a2d71b9c","rf396b66430e486ac565","rf3978bb2d3b8962a672","rf39817b3ae808d37403","rf39a75af8477a2e983a","rf39ac8abf5aff99050a","rf39ec77e5ae6283e114","rf39f464fd0c27dd2e02","rf3a21985e483d21ba79","rf3a36ea500217307592","rf3a5cc94c2e876652a2","rf3a7a7693ca71b85379","rf3af12526e83cdd2dfe","rf3b315feb47a5717deb","rf3b5710f49386d35c9a","rf3b62396b9d7753c314","rf3b6f9a4e4dcbe61b12","rf3b7136767c9fde80a7","rf3b9d1c298627edbe07","rf3bbc5868c392de13f6","rf3c43fc70d4c4343505","rf3c4a5f8fcac8666336","rf3c506d3a2079315b6e","rf3ca9c0c91a45a2c345","rf3ccd5e66faece5156d","rf3ccdc2e2c9cb7f9fea","rf3cef2918da8464f8e0","rf3d2b37b3adf6f440db","rf3d462d3579ba8c788b","rf3d5358a5a7752e5f0c","rf3d5fe8abc2da95cdd4","rf3d97715901a357ca64","rf3dc212dc5e1884a296","rf3de021b4c8385c7269","rf3e007c30cf2daf2b25","rf3e060b632ced5ae39b","rf3e1233e6bd06b41475","rf3e1247bf2b367a3399","rf3e1793ef5eada7f9bd","rf3e2214fb7900d64f75","rf3e6f34c6b1d07d441f","rf3ec55166a1e7a87a43","rf3ec85c7effa7df8fec","rf3ece48832b04e74b56","rf3ed89c67cd22d839f5","rf3eda3f40ede813aa6a","rf3f20979baf3328e40d","rf3f2375f0dfb81d882e","rf3f333eac9046a7a082","rf3f87ddc13e0088bfb6","rf3fa31a98f9e06845c9","rf3facfc9d847b77ffbf","rf3fb2b213895b0ebd8e","rf3fd881e48c920042da","rf402565f11347436979","rf402c933515dc190136","rf4032b11d43b49d60e5","rf404d5272c7cf0f3c66","rf405ebf338dcb5bbd25","rf408b46ff6c9148fc17","rf40a3c72511e5ce007e","rf40be147d9d33b68b10","rf40bffb5b63fe577f9e","rf40ec77f46451b9cf22","rf40f0fa00e0f73e5c11","rf41048e800bcb83dc0b","rf413d94748fcaf8c563","rf4141553c556dd4863f","rf4145b403f79e32fde6","rf41524556bc7cd1aad8","rf418fb44dfa632a6db7","rf41b1d60c79c0473907","rf41cf28d9196572a774","rf41d5bed617b420fd59","rf420b9b031b74e05f07","rf4249b214eb18942c8f","rf42796a5395b6557535","rf42b1eaf738ac513c7f","rf43063c4b01237ee397","rf43555e3b80386f4952","rf4359f217c269280038","rf437eda3850cae4e296","rf43826f98a4497b4f94","rf4393832bbd4450cf3d","rf43e5fd80535347257a","rf43eb36d18b42b3e5ce","rf442b98948662c98c49","rf4442167d23758af41b","rf447c8f33e0bc6dfefc","rf44a2d1bf39f212b63a","rf44ef4fb3ab530b2c1d","rf44fb9ceb822b3e54c4","rf45490ef79285d9f2e4","rf454cf5ba5a48f0fee8","rf455288e3661e0f17ed","rf45822eab7deb053012","rf45a93f4becfdc6e15d","rf45d5c4e264b7f12418","rf45e9b0463e1433b581","rf465baf363e4a2148d8","rf46671f89f4e1d8af1a","rf46930d77c6aceb0f1c","rf469d2a57a5730b11bd","rf469d8ae7fdd2f0c827","rf47085e799c1eb1c12a","rf470ebbae144144e391","rf4726b8146baefe9452","rf474886e2eace406b14","rf475bba5645991ed8e7","rf479897308c1d2ba4ff","rf47af8ac2fe70ca4e8a","rf47b0120da1b3f2efe6","rf47b360e35e60612428","rf47c5d9526900e68791","rf47dfb19d7971e6efc1","rf47e6041d6939d2b1e7","rf482654b56cc5d471cb","rf482a148c6b318e99ce","rf4856e8e6b63a5bd3d2","rf488f6d70d2575a9570","rf48a10a07117b9336ff","rf48abdafd0f17bc7b5c","rf48b817b0b6ea29f1da","rf48c2ccf8b1525e40df","rf491c2b9b45ec0c2498","rf492ef464c99b34e4c2","rf495953476195251d91","rf4964883f0aac6124a9","rf49694c2e3dfa14de59","rf499f9496959d0b6b37","rf49b6829f60609a765d","rf49c3b58567790e51ae","rf4a237c4e13f30aa6ed","rf4a7edac4be6cafd71b","rf4a9b90607623666426","rf4ab0ab81f21956a675","rf4ab199d0a4ede55975","rf4abcfe923fb5d4d46b","rf4ae0f927792d3f2efb","rf4b7547a616759bcc94","rf4b75612a3327988b80","rf4b93fbd2ad2683c0c9","rf4be8755fd2a81b882a","rf4c0e1afd759c529663","rf4c94ac45478e000b9e","rf4c9a6a620b2256c0bb","rf4cb99955b62f448729","rf4cc293f8ff1c56d02f","rf4ce7648a49000d2b9d","rf4cff5769bfc168ce69","rf4d2b0f379aaf2ae82c","rf4d35239bfb89e40a28","rf4d5daaa7641855497a","rf4d84767160db9ac7a2","rf4d99965f3c86efa6e0","rf4d9b7ce6e9ffb9ae40","rf4db9324a77cabda451","rf4dd3d18dea13c225fd","rf4df47c7fb161dd39bb","rf4df53e8de7d2b3f050","rf4e177f061279f618ff","rf4e29fdc52ff27bb729","rf4e2a049aee17981d9e","rf4e2d3741df6d046f1f","rf4e38149034829fc5a5","rf4e97d4b7cdbfdb6435","rf4eb9d074e6d98ba592","rf4ebb3f523f0c5e3485","rf4ee3ef79124e3c46bb","rf4f0d1d43dc5e91bb9d","rf4f1b4fb58c16c0b5d3","rf4f1e4491ddded03d5d","rf4f2b68e286e9944151","rf4f3ee76f189bcf5da5","rf4f9b186ab2dd45479e","rf4fa7858ed7a4e10c07","rf4fa7f2dd432faebd8a","rf4feea7eee64c1aab4f","rf4ff765b3d129211096","rf4ffb0091bd34148db4","rf500bcaacbc3d4d2b28","rf504eb0044d2d4f67b1","rf507bda3cd0171e0933","rf5094367a99df8296cb","rf50c4824016f00db518","rf50d79ea595fe104dcd","rf50d7e36b855cd267a9","rf50e7f554143c55b665","rf51040277fbe261b19a","rf519825b4998abb94ec","rf5199e9fbdd92ec4a38","rf51c604743d5d52e221","rf51ea8a1852002bb674","rf51eb86bf53aa3ed789","rf52096faa0194f427d5","rf520d67061e5646d522","rf52507391660d077191","rf526458ddc6eefec37e","rf5268b152a5316a98c3","rf52694ce1d0dbf1bccb","rf526ea86cd83db40e3c","rf52963d90e1fad0103e","rf52e3ee909df41ad82f","rf52e593a733545202a2","rf52ebfec137ed1dd225","rf53631a6088f22d411e","rf536c87fe8dc21ca18a","rf53b439a512174bcd29","rf53c32793e23f32dfc7","rf53cfc1bd7a22669e73","rf53f6d57b72473791c1","rf53fb0d2a4cd6dafa0f","rf542638fb5c56a922e2","rf543426ceb150579795","rf5450eb16eb678922e2","rf54626024f2c5672749","rf548036b72bfa804bcb","rf54a4c9d4865e344385","rf54a9a217db5030335e","rf54bb476e670e3ee380","rf54bf911d5d9b738e2d","rf54c767790e37e054ca","rf54d88f4e64e8e5d49f","rf55014db1437ef77077","rf550d09ee39e52539bc","rf553bc2051e1df4112b","rf55415be320858b4656","rf555a01c45bad5b2eea","rf557514966bfebdcfbc","rf55c6a389cb2a0d216f","rf55f61fccc2a7b03c2b","rf56239a707df59ac303","rf56254061fafff18b32","rf5651fb12292ee2b7b6","rf5660a4263f562139b4","rf56628e88c18e097895","rf567040e5437d133319","rf567bbda90f6acb20de","rf569908f7882c6cab47","rf56ae57b46e0dc8a1fe","rf56d83e4e25c01e513a","rf56e81b5cd6a6a44b6d","rf56ed8df503eede96eb","rf56ee3e5bc0bb65f3a4","rf5708f6227120fe9972","rf573c1d66d5f918f07a","rf5760b68e14b12b3526","rf57de571a09058a4a72","rf5813e01881cb37bbe8","rf5825a6cf411df83fa1","rf585d9641a1f7d329d2","rf588d41da54f37a9135","rf589ef1cf2acb68eac5","rf589f1b4831c72efad6","rf58c070181d593ed974","rf593cceaf93da068fa3","rf5948e512c9cbe0b367","rf594e6ac5da0524f09f","rf59aba7c7cfe212e626","rf59ef9ff6b0cb194e45","rf5a0364884f1a546813","rf5a08edccd877acc544","rf5a20e8f5790b694655","rf5a36dbdce66510f348","rf5a4f0ebabdc849f464","rf5a7db6a053bee5820c","rf5aa84a30aa2e548062","rf5b086c7b6e93f90f92","rf5b47d1f492132d7bed","rf5b70b6e4f08be38f1f","rf5b81e5e55977c5c663","rf5b93b50e8e1382f1cf","rf5bb966059072e89775","rf5bb9ceaf1f7adacf9f","rf5bd87c2f4b12405e00","rf5bf9fcf4fd9a5fa5f3","rf5c1073e5b715dc74e5","rf5c16a8bf3357af576f","rf5c21247a7a91f7c369","rf5c4b53352b532a47f1","rf5c6ee8893654fe3bfe","rf5c83c15c67ffbec500","rf5c8621892a2d338e7f","rf5c9c6446481b2bb95c","rf5cc9de912deaf360b1","rf5ce32743672ed61de4","rf5d10204defab7db612","rf5d1e4a1899b16b39df","rf5d238dd9817f9a6d54","rf5d3f3d080ddb621837","rf5d4e1e733c941a2c16","rf5da20365f6b307a3a7","rf5da4b6830a0d068ae7","rf5da7fa1f5658ec35eb","rf5e3504b0bb8bd879e0","rf5ea3195a0e865bb9d2","rf5ec272dfd56199bda8","rf5ecee969aef5958406","rf5ef36b445668695d5a","rf5f0299e3cb6d91b6e3","rf5f0e6c0b427a569e86","rf5f1b4dcd7e186ff6ed","rf5f2d55c6d8f71c4e3a","rf5f6df1caeb9f3969da","rf5fbbaf1db2beb303e6","rf5fc1298a4dd26567a5","rf5ff457da8e87448321","rf60fc17aea9dc4fe4b3","rf610db0817626e5b468","rf6110c435b2437e572a","rf612c513d1baf8ba119","rf6136bd0572f3bad5ed","rf61b00c8b22549a3f0c","rf61d7adc05ae9a42e9c","rf61dd8ea5e3881be4c8","rf61e42f1b68244f1696","rf61fffe435d2e2b63d9","rf621c1d265592adefbc","rf6236a5a46569bad453","rf6274078e068d6d33c5","rf62a790e0f1efbf6d9e","rf62c8aefb477bb2e686","rf62ca277d1d4e634e1e","rf6309338c729f8cf7d5","rf6310d162c081d6af3a","rf63131b9dc6c808ec3d","rf631af9ac7784e3fd16","rf6337da42b8f20d22ea","rf637cbd585b9cc69b84","rf639205eee0e0ca1280","rf63e1cf57a478537d0f","rf63f422dffe08b21e2b","rf64448b839dbb95158c","rf64503b001522bcc157","rf6459ea4f1a86a694c8","rf648720d64d0153fa16","rf64b59e4cf6a6de833f","rf64c6ad381350967c7d","rf64dbd11c82c04f3868","rf6508a81ca076d2e2d5","rf6514cb931da0e48ba6","rf651757f6ff1fb93dba","rf65286d6211a51f9749","rf653408e7e4c656173b","rf6553f419fad131cfb9","rf657f0224db03c60225","rf65f236ebae232cf58c","rf65f627ea4246f14801","rf660e8b1619f911ada3","rf663aa72d155dc47833","rf66493cb55c71437c06","rf6668956031b7520a31","rf6679e39a5fbcaa23bc","rf6689bd13d0ed7ff040","rf6693010c450ca9489f","rf66991e1aef94bea348","rf66a67773e1c836fc78","rf66b183d8a61444db60","rf66bb2f1f53198b9bed","rf66e74c40171fa760f2","rf670e637c727e7b8db6","rf673ae45a93950d6fc4","rf676e03c39b7c39e32a","rf6794cf05deeff54dbe","rf679901e4a7ac9e1cda","rf679a72e1842b3a290a","rf67a3c81942a31dbbea","rf67a4a473b629019f49","rf67bff8b6fea9221e4e","rf67c82bdc06a2ac52d6","rf67d226381d7494dd38","rf67f15b5d5cd18a67a8","rf67f8d0838d234802b7","rf68376d903b57bb37a7","rf686d2e458f4faa4d84","rf687969ad396dd5336a","rf6894450c76b8b0b669","rf68a19d507f54e8ea00","rf68cd9b2beba9fda41b","rf68d8cdc387968751f6","rf69035b8a2f50c2d927","rf6927c1b4c045342d5d","rf696c27359fbd9ceea4","rf69c01d09d8c072beee","rf69d9a2b53510d50754","rf69db4cbbf5d2422ce1","rf6a2c5e3a7c7c84f26e","rf6a5939a0177ea3f867","rf6a5db1054aafd5bfba","rf6a651a4ebd44c45b5c","rf6a6605d7f9440e7582","rf6a7e14302bebdf61a6","rf6a8a321d45aa689171","rf6ab12e8ccfc45fd9f1","rf6aba88f6d55e8c07c3","rf6adecce41290923530","rf6af4c457f6ea093019","rf6b20f6b10eaa21799b","rf6b3cec2028e1b44697","rf6ba110fb8cb9bd7777","rf6bb957ded16ea150f5","rf6bc95cf776fe370def","rf6bcfe0dbbfa59e83ff","rf6bd28c793436dcdd5e","rf6bdf7e4436aa7295c7","rf6bfa962d0941262742","rf6c0f0067ff39fdc76a","rf6c2129fa9df82ac3cd","rf6c24a5b2fdf8ad83a5","rf6c43bd8b604613d2e7","rf6c52a40273fe9a0e99","rf6c5a647a8ee1ef2ffb","rf6ca4ed93f65c7c8abf","rf6cb1eada03fc228181","rf6cc20e44368b68dbfe","rf6ccdc61c32953827c9","rf6cd763d07db9964eb8","rf6d102f98ed2db88596","rf6d134b7cf11634dd62","rf6d23e4241e99b96dd2","rf6d305145f9de12ceb1","rf6d57ff139c974dbcd6","rf6d8c014d6801057844","rf6dbe9d21216d08df6d","rf6de39eddef19925484","rf6e2a174125c279a554","rf6e4cf0a90d0b77dcf6","rf6e51616147f75d343f","rf6e611c7ebfa6046ae2","rf6e6751d7401d398a8d","rf6e96b830ab995169dd","rf6ea775af54a7332c68","rf6ef9462b0f3b0b100f","rf6f1c42076eacdc754d","rf6f4a581bc1c3d8ab85","rf6f4dd923b363d85a07","rf6f57503a4c7d087d1e","rf6f6d25f1bbdc2268fe","rf6f81701884857b4dd6","rf6f94d29051af714e4c","rf6f99677e5cede37e32","rf6fc6e3b264fcbf931c","rf7006baee73d4bd7920","rf70078fd875facf4e35","rf701fd1cd0f8dd33081","rf7055200ccb673fc1f1","rf7091b38a7959f4e18f","rf70eb5772487023e35c","rf70ef8bbaf1eccb3740","rf7105101bb25c7e8553","rf7120ba7a48342e2edf","rf7174bc9a26682a2b6a","rf7188526213999bd117","rf718cab2bce898da659","rf71a02c35669f4c066b","rf71b42731f0c69508b1","rf71da6d2e14263b1a23","rf71ef048d5e36d02c32","rf71f3341bdd6c247f4c","rf71fa0d57caef756f8c","rf7231f9d50aeef98d4c","rf723fd179042b8eb225","rf7260f8ea210c840ffb","rf7265a0865716b10f09","rf7275ee5fe514186606","rf72764be591eccb0a7c","rf7276fd08e48ea3134d","rf7285d6fe9fdf0aecf0","rf729e185514a32c0de7","rf72e19bb877f26beea8","rf72f589d7b5366f6420","rf72fe7edbaec4e0ccab","rf73079afe98b3da3bc3","rf7321769129c5baa8f0","rf734cdf17187b67ebbb","rf73634c4c28385ae1c8","rf73714b9fa53d039f5f","rf738aa8e2713cabd08e","rf738c0de157582593ec","rf739b48617bf51d2fa8","rf73a1a5d701a9dde6b8","rf73e4cda812134ccf7a","rf7404521dd32ab920c7","rf74116c14a4c41cab66","rf745f8877891cbee86e","rf7472397bfab995bcfe","rf747da455f903d8d44a","rf748a56a15e3d8d21a6","rf74e868345b05e79830","rf7526708b0c1f685a3f","rf75510308c3199b3145","rf756586ec6acd0d9ddb","rf75d172cbe2252b83fc","rf75fde500091749c296","rf766deea3bfa3d5edbd","rf767c96a4a888358e56","rf7685930b16b8005bf6","rf76a7affaeb46824df2","rf76c6878482a70e8872","rf76efb8545190c8cbf3","rf76f42ba4c5e9dd5a2d","rf76f5dbcb4813be6dc5","rf76fcdda98a37521b21","rf7742ed55ac556e56da","rf77a9bfed07c2e6d6c1","rf77c3d612bd416c444f","rf77e06a43c90216d04e","rf781864c2d3f44afe56","rf781916c7b7049761f1","rf784ac2c5f694f69171","rf784d83353711e4c6e9","rf78961492cbe3b64009","rf78a662f88b84d18498","rf78ef1f8f8e81bac907","rf78f4dc633a723027af","rf79008ded4629ca8028","rf7924a2aff8367946a1","rf7940d649d235c99a88","rf7946f2237006c4f536","rf794caa2034ca1678d5","rf795eab9113e4015c0e","rf798166ea945c0d8abb","rf798f3dcdcb53148f50","rf79c68b5a75d695ba63","rf79d76c06d5989874d8","rf79f1e09bb9da027d92","rf7a0e93048ba02d1f93","rf7a394b18f9284e827c","rf7a4aaad6bc2a1416ad","rf7a8eb774df2b7dffed","rf7a950f8fcdeb7930cc","rf7ace16bbdaa1f7ae36","rf7b1693840c4555bf06","rf7b5b75ab7e4174146c","rf7b77132a8626f080ea","rf7ba4940a4774c22614","rf7be767b3db191f43b7","rf7c0a991221e7a71553","rf7c7abf39d13574c2c5","rf7cfb66d110d7885996","rf7d0e019c253a518cfc","rf7d32fe4a32c7963f8e","rf7d47cae7a08477705f","rf7d6cfc90a9debb4cdd","rf7d7b8e34bc5ff45984","rf7e308f96ea8327e958","rf7e592f27069e257755","rf7e719c3bcc62e63b88","rf7e8630dbdde4883e42","rf7ee841523dbb18d844","rf7f07ff3e54f643efc9","rf7f4611bf7fc966f655","rf7f4ebec3fe44772bb6","rf7f8184b166b28b2563","rf7fde241eb6d2fe0e51","rf7fed22928ceded4477","rf80078a78593cf36d8d","rf8013bbd37712d252df","rf80289da81798deb256","rf802e3273131153c724","rf803910473127fbb908","rf804d4521d9f9fe9ed7","rf80571510e711d6f3a0","rf8072a3cf4c854434ac","rf8088bcd843dfbec4db","rf808a45e377d317fab3","rf80ab0c3359895e56ed","rf80bb44c505ccd10476","rf80cb57684bcbfe8736","rf810038ffc0270c11cf","rf8102fe0cf8fa698e13","rf810433cffee669ad96","rf812507374f3e8923e3","rf8147e22ddeca60223d","rf8171c2b5fcb5e097a9","rf818e7a577fd9fb2a54","rf81912bad2683f942fe","rf819f2ce6a5dfa369a9","rf81b9a524dd9bfe177d","rf81e5bfc684b8eb839a","rf822e91432e2ff38e3a","rf826c112b5d8442a98b","rf827c4b9b2dca22eab7","rf82869d11a7c6a3da16","rf829f4c9541dcaf7952","rf82a1bd2189adfd9be2","rf831db704adb90c6003","rf833036d865360f6995","rf83467f528aae2cb642","rf834b36fb83c7f4c251","rf8381e79c3e4c7a8a23","rf83b5665505cddf8f92","rf83c006508680d9bfa9","rf83c8b439dcf4b817e6","rf83e7b62ce28781a0ad","rf83f3ab335083106b20","rf8425d2fa5a231c4132","rf8487219fd9b0e6ad09","rf84a1c909d6edacf8f0","rf84b1dfe7d0d2509374","rf84c6ad65ad36a202f0","rf85333d94dda60131c2","rf85591abbb57950e5b8","rf8579749ef03d9c49bb","rf858923531b18e7e598","rf858a3c628539b91dfe","rf85cf7405c3aa3a0fda","rf85e1924e1d2c8653ca","rf85fa045b951fc7a675","rf86042445ac31f5e7f8","rf862be13dd888039d39","rf8665d55d40e0fee8bc","rf868e13173df06156b1","rf86ba44ef176000201a","rf871b7db6d879bcf8b6","rf87427e6e69c7314012","rf874363eca6001d9ff0","rf8748e6b8b3244bac04","rf8755e14c752002f29b","rf876783c5f845b5a683","rf87cb352fed5a7555c6","rf87e1358d97db785bf2","rf87e9b1494969e284eb","rf8816a64530e9a1945c","rf8816c8c97d007ca668","rf8839a2d9744b2f7c94","rf8849da690b7d4d6278","rf88654393772da5236b","rf88c29361fa3795a006","rf88c4a8bdc7efc71cfa","rf88ddacf159e7210a15","rf8906052c2809c9a296","rf893407e657ad3b6f38","rf897e826e9dac55c369","rf8980f1c610f069fc24","rf898bacaa0ffb7ad041","rf89913e7a127edbd311","rf89bad74c7e56ff4158","rf89c88c85b354b604bf","rf8a15f6a09ffc2b37cb","rf8a2e71dfda4f96481b","rf8a371b231961fb8d71","rf8a4ff98361023d905a","rf8a7590bcb9c0a23dff","rf8a7ee8bd3fa94d76b5","rf8aa2d68dba82f7324b","rf8ae0f1c8826a31c3ff","rf8ae795c28183fbf1c2","rf8b6a835fd5fa80d43b","rf8b81b1baa42ad4617a","rf8bbb18d8d40921e1d1","rf8bd58bc64e63f56c37","rf8be7fa7d30f630f4dd","rf8c091477619936ed71","rf8c7da35f238f7c649c","rf8c81deeff92a9edae0","rf8cc37de4ab9b4862f0","rf8d3abc536856501abf","rf8d4e6112f5e0678ad4","rf8dd616ba644373003e","rf8de41ec6b4a6ccbdec","rf8df68eae08d1432b91","rf8e2a02d8491901aa0c","rf8e46c4157c126019fc","rf8e688e929fd1b42444","rf8e6b5d5b1f6b99f878","rf8e6b9ee46d62b3747d","rf8e849e7b64bb9b3e55","rf8ec62ebe7ac5461296","rf8ee383f01e92b44fe0","rf8f2588af1ce470f70a","rf8f29c5a447baff0045","rf8f47639c201a05ef30","rf8f78ab6950505a311b","rf8f9790e2334a3b2fc2","rf8fa6ae1ba1846ae87a","rf8faf236a65967f5e92","rf9014271d678d8b478b","rf901c9f36867b81bf73","rf9020ab672990739e3f","rf90323c70216baff4a6","rf905086a46a18b31a24","rf906dab5e570c36cc3e","rf907d0b69be1e6dcadf","rf90833b8bf5db4d8a56","rf90886982312f257279","rf909a87ec1b34445107","rf909e040d1b2a49b698","rf90ca9d4d59ec4e35a9","rf90e7bbe5ba7118132e","rf911b5ff30f894d6353","rf9167abb7bab09611eb","rf919229522065d7399b","rf919d6a45dc5db95443","rf91bd4ac55ce584a241","rf91d68af5d5072cd9a2","rf92000852f85aba9016","rf920a94f38eb551cb14","rf921208b5d260ebf863","rf9238da96bb3374f2d0","rf923eb88892a7c90acc","rf925ddb63710877f9e4","rf929e638cdfa49a4518","rf92a4c5762c7dd85205","rf92aee6ebca7c73fc46","rf92b387bde8030e1b34","rf92c6b8c2d71743c7b2","rf92f02c84664dcf17fd","rf93001e5ae370c7828a","rf9353592336e7a06252","rf935fd0496b2f29f7bf","rf937532248c752ffd20","rf93c1a1aa1c787d332d","rf93c1c7978637a5767e","rf93fdac1f1572d65806","rf9475b82a39e213f3a0","rf94aef301e24118c053","rf94c1922246d090087a","rf94d49e2600a3c45a71","rf94ffd9c3c3f9e6a2c9","rf9502c619a85be1a4ac","rf950a4b339d83564925","rf950f732855f0580950","rf9513214ee35668f564","rf958b7e7c4c10b0f54b","rf95bacc3b13a44bbbaa","rf95bbf4e666db02a934","rf95c228c3bec9438295","rf95c5aed08ba2d961ac","rf96769fc095a94ee945","rf96b23bb9f7bef63ec7","rf96ee2ddf491e954577","rf97085c2d2b4f8f0126","rf975ba1356c2f0f0a3c","rf976946fee5336d6ca7","rf976b09de2121091b6c","rf978ab726f6a3db093f","rf979e414d0af6807e6c","rf97ba5f88330cebaaa7","rf97ecd0489493ff988d","rf97ef1a54cdceceb25e","rf98157020e0849e1170","rf9855396e7518932a96","rf98590d3d7730b7fdac","rf986dd81d96c27013b2","rf98bed1363d9f09dd76","rf98d8d777384bac1606","rf98f3557977ca8b9e4f","rf998dbf0496b8fafd8b","rf998fe8dd6b8b9f1ac1","rf999b5692445a8b8348","rf99bb0ad400f9b3343a","rf99de6c18b629e5f280","rf99ec60f32c0af1143b","rf9a1da3c8af721d7686","rf9a32d71ac9ba5f8eb1","rf9a6d58e2c967a77344","rf9ac4eb4a8b952520f6","rf9b04a780b28fb356fa","rf9b074693a695165605","rf9b116cc2b72798d75b","rf9b1be581ae4bbb7903","rf9b1c1822170df860e0","rf9b693995f9acfdadba","rf9bb1142b9576382983","rf9be00424729689f2b9","rf9bf7ad87f757667b6a","rf9c0ea53212eb51869b","rf9c2adc6d03d1332834","rf9c3bfaf9a19bf0dd93","rf9c5d5a89e12dcef6a6","rf9c72d28cb3e09ad63b","rf9c755c1cb423f435b3","rf9c8463e6281e7f729b","rf9c9d56ddc1ba0d0ed5","rf9ca418b04aa2a05f58","rf9cdb8b4a25d87a2db5","rf9cf1a74df8d53b55a9","rf9d0d7d4ed6372658a1","rf9d23d08e3487394b02","rf9d2527d4ca79b9acb1","rf9d53f2ac4aef1a6ec4","rf9d868a6ddd134d7514","rf9d86b0a58582a5a24e","rf9dabbd67690ff99033","rf9db3af38cf66e6472a","rf9e302099c5f552a55d","rf9e33603d45a28a2ab0","rf9e943e793e8f89c9e7","rf9ea8df948284040db3","rf9ec413cecc13814e5a","rf9f1e6658e4c5bafa67","rf9f4cfd42b88f09a90b","rf9f56348df686c69ec3","rf9f5a471f9d285ba6ad","rf9f7af0359873de81b2","rf9f7ba40ce6bf39ca51","rf9fa93dd62a7d7d815a","rf9fc75425e9e0112c86","rf9fd6060dbcee84cf64","rf9fdab58c0eccacd352","rfa031a6c325b02fe213","rfa0386c6c51ca88f377","rfa0b1382f68bf9ac9f6","rfa0fa49bd6c73da0131","rfa10fe97f57df2d774f","rfa11dc278f6c121cbd0","rfa163e1340fbb0ff8fb","rfa17dbafc60bc9514d5","rfa18cf7eaaa79390a22","rfa1cdded4c8f66a9774","rfa1e288b950ec187c18","rfa1f29c0ebab7cdf39d","rfa21c41318a09d8151a","rfa251a69c50adbbce14","rfa2521101437fb2943d","rfa26f38aee0989ee788","rfa29270465096fadaca","rfa293feea2baad6231d","rfa29f84d4073ec170d2","rfa2ad6d258d7da20fcb","rfa2ae1311d54aecef78","rfa2ae87e77bc2e026ce","rfa2b8966cc74480d693","rfa2e0aeef7c61bada5e","rfa345090ebbe42a16ba","rfa36034cf85d34f9af8","rfa36b9eb9ecc575ea12","rfa371fc8d4c753af090","rfa3b7e4af90b7b0fc10","rfa3d0a7ef9e0782e078","rfa4311d15ba4bcbf7d9","rfa4453888f6f44cae19","rfa455647498dff49c8d","rfa4739c7a5d4c522b2e","rfa4767d0fc6ab93346d","rfa4a2d8def80798e7a6","rfa4ced958285e9115db","rfa4d0980ac6c77a5586","rfa4d9abe2eb5e4b11a2","rfa4ef5dd621800ed625","rfa5001f98182b923b32","rfa53bdd85a4aa5aa985","rfa5518ee80d1934e182","rfa563a4c652e5bc5560","rfa5b469fbc9b38bfed8","rfa5e146eedd924f6937","rfa5febc45ae6b1cfb39","rfa608102897568722d0","rfa6baf69e41b913862c","rfa6e296586fe5e9d394","rfa6f58bb7075266a18a","rfa7222618d1d2b5f62d","rfa737de4751f8d9610f","rfa739c5c24e862267a8","rfa74d1dadfed6910779","rfa77c08efec1451cf6e","rfa7ac0bbd828c3f1871","rfa7c60e69afe426ec2e","rfa802fc8fd13c5fec07","rfa8730bc3a8221d5991","rfa88fd0d6d1f7456827","rfa89e6ce1067106944a","rfa89e735eba8ab42bb0","rfa8c6cf092fa344d8f6","rfa90578097af2232855","rfa96aa139eaaf909151","rfa9774323a9e2a6f877","rfa9888aaef1768694f7","rfa9bf637679980d30dc","rfa9c0c4710f8c5b6e2e","rfa9f9bc0c3fefea6176","rfaa76aa68000137d873","rfaa792f27a444cbfe39","rfaac007c149179516b5","rfaada8bd6d3e6647bf6","rfaae0603a5efd30dcd0","rfab237fd12a94ee0c63","rfab268c2fa3b0e2be38","rfab41952fcef6f65380","rfab70449c53da725d87","rfab9f096055527fe055","rfabba47bcf84f25dfed","rfabccfd08ad31cefef4","rfabe626d1491ba56d70","rfabe89754a5e541a197","rfabeb988658e4a92097","rfabfdb4b0dee9d8e7c7","rfac301c847bd3d06609","rfac4c2a3f67ba020a96","rfac5744a2a51f9b57da","rfac5d83817736f722f0","rfac86765d9ff7200510","rfad65d8ffe9a99c89a1","rfad6f228ac97a641a9c","rfad7dad406cdb6ee9db","rfada96ce253123482e4","rfadbbe54c42c9a4e62f","rfadc4abaa0e451f05e6","rfae00c9fa3840862546","rfae06e2f44085c63141","rfae0c1a526277c1a241","rfae49c37f5eb7b36088","rfae538b357b4de8234b","rfae5c49b218ebd878c6","rfae66feae38f9ca1db4","rfaea1557427b3ef70d8","rfaf1e4fc3f5f6111070","rfaf9977ef379645e4b5","rfafa26c408ff30c8178","rfafe90189e2c65925ad","rfb008c71f7c56cbb3a3","rfb034812e94df70fd00","rfb036be25544bffb9df","rfb03bc1b42807d46da6","rfb042c74a431fa1ae46","rfb04f36a215e7e889ed","rfb07457fa3e84cc547f","rfb082fed3c4ea3d1e82","rfb0d62035fb15e83dc0","rfb0ec67330d2be57bde","rfb0ee23f5e0e5ed195b","rfb1106b7f35962fb79d","rfb12443b20c4f1349dd","rfb1662ef6349c9845b1","rfb169b5939eae9d82d5","rfb18df9febb931274f3","rfb1bc5713b36d6af090","rfb2312fe7f9c7149139","rfb25a94b677ef98c074","rfb25edd6bb3736fc132","rfb288189286bf1ad732","rfb294f9e1b8d76a73d3","rfb29c6236d74319485e","rfb2ae46ad3085be03e4","rfb2f0245ca15ce3e939","rfb2f77c4eec54a0fbb3","rfb351f62faad560da8c","rfb35781f4be34863167","rfb370295d67d2027c9f","rfb3802ba5c38fe0db07","rfb39d3ceca2c172fb5a","rfb3c23313ecf6059640","rfb425d5fc3079319810","rfb43decb8353692cee9","rfb4a36a105373b69725","rfb4ace14e4b053ab7b6","rfb4b1f63a448ecf94d1","rfb4d981e0c67d99972d","rfb5180d58db2c361ddb","rfb518f710247e74c6e8","rfb51966631e2da54fd3","rfb53853a019d84db7d7","rfb57cf5dc1943f9da23","rfb5b5107826362f2550","rfb604908dbcdb6e2242","rfb63c56bd99f549d8c7","rfb682f7b439a04a5172","rfb71256dd21541ac922","rfb72f51bae27a340631","rfb769c798c988726a68","rfb773de72e115b64d8e","rfb77f420f66d12aa61d","rfb7d4bb07e2f37b3b2a","rfb7eabc38b80f742dc4","rfb802a89c92cd4d7f41","rfb808e84bfca0d54c5e","rfb828150894a1b98616","rfb84d81cd6996aff95d","rfb8689889e6d5722f4c","rfb8be8384969ec3b58d","rfb8c5e45f47334de31e","rfb8de53aab780fb3578","rfb8de99261a1eac1334","rfb8f59ceccef17a3e99","rfb8f8d861da931bbd92","rfb9245f7960ebcd7064","rfb949cd59f435817b55","rfb96b2d4f9cf6d65ce9","rfb9a8b77755dae20f7d","rfb9a9f16bfb561a3352","rfb9d372828ab5af1304","rfb9e43f895ad718b323","rfba0dea653c3fb55445","rfba448556fa02e474e6","rfba4b9044f66217f300","rfba8e49917c8809de5c","rfba95d24322b10c4d50","rfbac31b6e1754564b52","rfbadee4ab89549fc755","rfbb14b5f707f8a06e47","rfbb26297cef3572287e","rfbb48c3590a21a3efc4","rfbb774067e9fbd77218","rfbba50feabcdb33f9af","rfbc013ff2c89297303d","rfbc0f8881c058f08b69","rfbc9f25f64af083f1e4","rfbc9f3854aaa1382f8a","rfbcb90fe30da599cf5a","rfbd38a9984bd4122b1d","rfbd3b0ea4900b6362c5","rfbd4e375ded41c60599","rfbd6c0e993cd3c9e70b","rfbd85cd6c40b2af6d0a","rfbd9322f35155dbed94","rfbdb05a9e6366429930","rfbdd3bc397fabc019d2","rfbdd7838a394e3df8f5","rfbe0f4b6d2aaf037da3","rfbe219cf8a19f1af39e","rfbe682e349ec4440cc0","rfbe7c572211b8271659","rfbf5192834dd8681fe7","rfbf634c8920a5db146a","rfbf678e9dfada9db85a","rfbf689e154d72b73f7f","rfbf7cb2cee18fe87f64","rfbf8f061d68b42d94e7","rfbf9bac84515dcbb845","rfbfa109fc3655675f4d","rfbfc249d68dcc0920ea","rfbfe133cda497967283","rfc055c4e209bd540f50","rfc070bfd3024c7edb05","rfc07b592dac8fe0d99f","rfc0a896de6c29f1ec8c","rfc0b0fcdb962afcca8e","rfc0bbec46e69031ec6f","rfc0eb8565b7b405290f","rfc0f43a952a83f1181e","rfc15010a2fc01ecadd3","rfc164fafac527b249d9","rfc1b9f1105733efd4e5","rfc22e62685c74935a48","rfc24c8eb539b46f327d","rfc2b36592c0319ba341","rfc2db214c0eeb8a849b","rfc3b55c111adac85426","rfc3dae5307087da7598","rfc3fa6e46561b5eefb6","rfc40ef3cceb9627bd0b","rfc43c668e4d54866634","rfc43cc63d3ea6e4ca03","rfc43e344ff6d81334fc","rfc47c8455956f5560e4","rfc487b331ad49b03049","rfc4af4d72b1251ca681","rfc4bb6495d9c1759cf0","rfc4bd650256e7e31cbd","rfc4d2a822b3e6dbb05a","rfc4f1b3a3261a7eb6f3","rfc524189133954a5272","rfc533eb70ea26a82535","rfc553fd4c66b9b60ce4","rfc581d71a766df3f7a2","rfc58f6f287db94dafa0","rfc59a3ff6fc57f6466e","rfc5b1de0df06f0af5b0","rfc5bbc47f5dea942318","rfc5c455488376242583","rfc5c6f1898529595b5b","rfc61576c7ca5ccb07f7","rfc63b230152774a96fd","rfc667203702d73c8b9d","rfc668c15e1437926101","rfc66faae3e8aa617cda","rfc686f11344ce8bfd83","rfc6b16d7c587568e60b","rfc6ff382d5d8ef2472a","rfc721ffdb158cfef48d","rfc797281a9f0de27df5","rfc79cf3c64c6eace282","rfc7abb9c061aed9d792","rfc7de6c32bb30134d4f","rfc7e2e5ef589594d24e","rfc8066afedb87b8867b","rfc81f5b04cb310d8cb5","rfc836c13b1859f0f385","rfc8543f287d37805601","rfc873573dc96e0a5d7e","rfc8c0157d3e316e5603","rfc8d27a96b49b02a6ae","rfc8ee0321b1ed594180","rfc8eefdef45aabf6bfc","rfc903ec50445964d449","rfc94bd2a29e52534609","rfc95308353e24bcae9d","rfc95d187ff9e29e7c5c","rfc9e89cb4da3678837e","rfca0cf54079fb816fb4","rfcab4427bf668cdd760","rfcad510191f237b90c5","rfcadd8cae74f446dd3f","rfcaedd830a1e1841050","rfcb62f9090b5e63e42d","rfcb6d6627158aedd8a2","rfcb92cc931a5c124dc4","rfcbbc5d64ee76f8e530","rfcc44841facf0be8243","rfcc476339098e731d7b","rfcc638f71c6fa10ac72","rfcc6c6cd0de3fea5909","rfcc6ee0bdf33a1f1fd7","rfcc7a7b278f8599622b","rfcc97bfe64fe452fd54","rfccc5ca949d29280abd","rfccf478eada4556661a","rfcd69093ee29a7420ac","rfcd7eec629ff2233c83","rfcd8d9afa764078ef58","rfcdba208aa80634e893","rfce2be8e1870b5b87fd","rfce39b3a8119fddc255","rfce50706a3e13f01c69","rfce627a3862a6675ee0","rfce6dd15edd4335458b","rfce71d9eec0b4236c05","rfce71e956902992d8de","rfce996b160e80642772","rfcec199fea4e7240d18","rfcede5e32d10cc0601b","rfcee745d9ccdb753c28","rfcf3aac8ff1543d52e1","rfcf57fb0b54855c5e65","rfcf597c05a4c5685899","rfcfb0d76e506585dc3a","rfcffce7a54025b4fd74","rfd05f79fdf442404292","rfd0a2366c62c21e8b59","rfd0a458092641c26208","rfd0b0202271c753d3aa","rfd1057d7712f63d5235","rfd1059f386839bec7f8","rfd168f47d55fccc5dd9","rfd170505bbeab496e28","rfd179dee73429de8938","rfd19824e9d037a61936","rfd1aab41c95edb69891","rfd1c1e0348e239bdb8a","rfd1d28a52da01f8537f","rfd1ff9f737cdbe64e4d","rfd229b91e5370b7b552","rfd237a00a94d7e1b271","rfd238d04edaab2f8cb9","rfd241564855a725e8f0","rfd25e50e278fe5cc939","rfd28dcbab93066eee0c","rfd2919fd74043eaecbd","rfd2b7a3f9402c90624b","rfd2be7bddb6a260a0ff","rfd2c76e7b7a58a6ab4b","rfd2f62c512efcfdb3d9","rfd30527469cc15ae76a","rfd305d98799c39f8163","rfd3149125d2ec9745ed","rfd32a8e5e5fe4a63276","rfd33000b82b4c6fcdfc","rfd330e5b93c9a21654e","rfd36dd21b82e339269e","rfd36fb7f9cc13f83ce5","rfd3a309b0e09d017ae4","rfd43f3cd1b45d100700","rfd48c744c2dce1a7590","rfd4c4451799a1192bb9","rfd4c978c6f64d41fd19","rfd4dd9db1c77451611c","rfd4f859d51a5aa73bdd","rfd506e2072ff4a71f1f","rfd541df760f20a5614c","rfd57b3685d65f67f4d3","rfd585f93a5a269de580","rfd5c0c8dd123188724c","rfd5e289e24c7cf187d0","rfd62d70b4fbbd98db90","rfd65aaf56ad67af0b68","rfd69079b80fd4ea2bf1","rfd6d1ed382f88b6fabe","rfd709ef1f97935f19b2","rfd70a254a8004cd32c1","rfd73f82185e30a12334","rfd77527001e3d78c1bd","rfd7a101fa90fe5c8aa3","rfd7b86eb048a10e8358","rfd7e73188adb713b9c9","rfd7eb251ad6e0eebc8f","rfd7f62833f0f07007f8","rfd813814f79614ad6ec","rfd83103c9730c04e0d0","rfd84c5cd74ebc492379","rfd86292b33406ff4f10","rfd884c2e49d619211c2","rfd88c3f29ada331d2f1","rfd89ee224d5687da7fe","rfd8d7c536282a1a6585","rfd8def25ba4f3d548d9","rfd8e02719128911ab62","rfd8f2507cab7c688943","rfd915ec859a79090869","rfd92e70f41b14544203","rfd94765b759eb709737","rfd95d8a3f10cf5c4dba","rfd9aac5f4614432fc2d","rfd9b2e4d2dfbafcf047","rfd9d2cae3cb75bb6cf6","rfd9f5971733640dbe3f","rfda65338837b4bb7746","rfda82611a408ac162cd","rfdabe099de0cb9801ba","rfdad62139acf31ad928","rfdaf4debe171b41b636","rfdb099f8a8c17ebef5d","rfdb1b3dd9097691e97c","rfdb276ec3523892b3f3","rfdb2f9e6f0196c7f5b5","rfdb77e19656c5ada867","rfdba8e1be86aea311d3","rfdbb6cbdb368c2d4a55","rfdbe172544db8f80745","rfdc0db90fa076463f04","rfdc11a1f035bc2ff8f5","rfdc4f5ee4aaa07505b1","rfdc5b865cc5cd2f3194","rfdcc5345fe07a3d290a","rfdce0a792e5b83a8959","rfdcf03ada79fbcb5b42","rfdcf6297d1391dc5c23","rfdcfb91066c77950e16","rfdd0afb0f7a5858025d","rfdd28fbe7d187164aec","rfdd73e9181c23f23710","rfdda058e2eb12169b05","rfddb5cd97bd10cf765b","rfddcec245f287637c2f","rfddcef5c2e9eb2e3349","rfdde023d42184e3df77","rfdde9b66ad4650e7dfe","rfde1e18d10b4b0b69df","rfde22c0ccbc931d35c3","rfde57533353289ab801","rfde805f251c2d707ab9","rfde9892de237f60819a","rfdeb0a0af19e825aeee","rfdec6224ae3293efd90","rfdf0056f93c7daaf5ad","rfdf0aab8efdced0d83b","rfdf0c04271f371495ea","rfdf290f251408cdb331","rfdf38a6d6f7924e5c34","rfdf451940d5d8d019c1","rfdf46717b3cb210b6b3","rfdf9e0dc9156a7c11fa","rfe00246977d739fc0d5","rfe00b94e1f63d6a14b5","rfe0179935d58446adec","rfe021d09350f05f1ebe","rfe05d324f50657f95aa","rfe06fba149c4332cfc6","rfe09ec05041577aa9d2","rfe0b64434b061d3f874","rfe0bfb92100aef95a61","rfe0cb157b31a7d46deb","rfe0dbb06f0b53701ffb","rfe10b23f1f796a076d8","rfe11c729dabc20ce9fd","rfe150ed18e2ac2c05ee","rfe1687bd21afa62a348","rfe17c0ec5570c5d7efa","rfe1dd6bad8e925611bd","rfe1e25b2151f94e914c","rfe1e42fddfc71927fd8","rfe1ec41faf57b8938de","rfe1ff850b3655abfd4c","rfe208afbb6ab72159f5","rfe20c5548e9da8d0881","rfe21bdd137f997c4550","rfe250c9d62f385da83b","rfe2539ba44fe3c0fa12","rfe26132fcbfabcc1983","rfe2710d38d364433498","rfe28228929c0ae917df","rfe28921b0144d6c05e3","rfe29228b69f056f18e7","rfe2ae26eaf9f0226ee0","rfe2ba03707a0b49d7c6","rfe2e0289bfb6c63f421","rfe2eacc7e8e105519c2","rfe33d797444c2508b62","rfe3988955c1e3c65df8","rfe3baffef3746363cd4","rfe3e5dbb886e2371d7c","rfe3eaaa95770a8df19c","rfe421af78fa6b29b078","rfe4281e204ebd1eb368","rfe44ae1a46e5a4c0532","rfe460b0c2f131e50468","rfe4c67b104a49eecc20","rfe4cfee38a2c377d7df","rfe4f2f8239ece29ed3e","rfe529f6abb54f6d1e69","rfe5555dea8272f86c6c","rfe577e439afa9e0f14c","rfe594e346c6a0895394","rfe5c9b6fac6502812b7","rfe61c0f9d62a32562c9","rfe66e75bdd4b7cb7553","rfe67381ebbf56818783","rfe69922a96abd5b4119","rfe6aa5c795dd41eeb1b","rfe6aebd46cca5eb2a87","rfe6c0075a495c65b643","rfe6ed36948b34e8479e","rfe72e81278bb0bc18ee","rfe7303215fd0d0ea32b","rfe78803d42cd591f871","rfe7c4e078b3262bb5ae","rfe7ca7a23ce811adf99","rfe7e98d09eb667ae2f6","rfe7f68946fa177c64c9","rfe81a58df3efa63bc8b","rfe88a47831843eb6db6","rfe8b20e2efa697b0744","rfe8c8a66d2336a2c33d","rfe90402496db1fa91c4","rfe943d9465d4ba942c2","rfe9476e1b02ec379c02","rfe94a9e962e176e9338","rfe95c38f91c58e45d84","rfe97fe613c06889939b","rfe99607ad0da9b8e338","rfe99aadc40f37c77579","rfe9bfb9dab7dfef5962","rfe9da66c381f19218e6","rfea56fbff5b611f446c","rfea7238f87dc3acadf9","rfea957e2cd0fdfd2a90","rfea9f345553ddc104f9","rfeaba3afa1dd731b09b","rfeacfb9f2058ad32236","rfeaf1d699d057f3ae2b","rfeaf689e1e304ef8bd7","rfeafac07adc82ff70f5","rfeb4620d5e0362265dc","rfeb4eb282571d8eba08","rfeb57e7dbcda024ad95","rfeb8bcdc67dc20e3cb4","rfeb8e69d9a3b006cb90","rfeb90abe1f8504699b4","rfebc06b8a02e8689056","rfebea56e932045bad1e","rfebed7e32c6e336b46b","rfec24677b19bc375f0d","rfec27c2518f34653d38","rfec5385ff826a3482fb","rfec6f23fbcb0819bf32","rfec845d1eb7e01535d1","rfec85271136e14b444d","rfecbfb47ca64770a6d4","rfecc7047a5abb390b0f","rfecc88744b9561fd56b","rfecd0d288d309447004","rfecd759ba0a008e8200","rfed393279c7b3beaa16","rfed67a2d83f6b1232ba","rfeda91c003a6fa7aee6","rfee01fd4ef97c143438","rfee15b8772a8b1cfe26","rfee51a98b5fd7e6b0fb","rfee6e0a032f3ac0ebb5","rfee6fbf586ce9230274","rfeed4f5a6840329424f","rfeedf4b6af4e72180e4","rfeee3ef2424721594d7","rfef3aae649d92ad487e","rfef600a4526d17f8c95","rfef613aa5fbc1c3b125","rff01ff485d439a0630e","rff02d38daeb3a90a534","rff03e9d6a31291855a8","rff05021e5c88d0cb14b","rff0687af32467823c74","rff07d4583230948f574","rff0932ff17d17f6425e","rff09a2f25367a33a354","rff0a9ad77f253187052","rff0b3de165ff8b547b2","rff0bfe4f816df7b7169","rff0d222f4de977a5d03","rff0e8e059957788b984","rff0f4780dd91fd51062","rff126781fd87e0e17f0","rff1937e8222d750d435","rff19b2f93fbb8d4a0f6","rff1ade4eeea04010b03","rff1c02012ea1146bc0e","rff1c25b620af5abaad8","rff1cc0880c5f1b2357e","rff1e2973320d5ded7e3","rff2087e05d56aecc442","rff21d1d1097737eea33","rff226a57d9d46b1c8fc","rff230b2943402bef700","rff27def93efd7eba5b1","rff2907337b6cb105733","rff2b9ea793d25effb63","rff2e1da51101893bbff","rff317e9113af4772fce","rff33bccf13eeee483f5","rff376be27b51aa53ddf","rff39cf2d5ddea9edd9c","rff3c5fd3dfa97937535","rff3d50f226a1c856a20","rff419730e31c80cf38f","rff42a15e2497f09716d","rff42fc32b4e551ab4f9","rff43020712612b4c840","rff468a71b9895fd8d4b","rff482ebd7db1fac3a4c","rff49403e4d126db440f","rff4a2375b03e9094718","rff4b0d31c87ad52feac","rff4c38347226b0051e0","rff4cccfd70234c7ffa5","rff4d4670fe165800b27","rff4f2b94eaa3ba32ea2","rff52089d816a0ff5828","rff537b56665dce4cfa1","rff58eef83e0a964e78b","rff590146b7557488953","rff5c199f5ed69b42941","rff5c6d5cb9da43840d5","rff5dc7bae6f5c46d364","rff5dcf630c006a300d8","rff5e731336d89f7be78","rff61345713447cd40ca","rff6275f72f62a54e8b1","rff67c560c456bd44100","rff69535af2412fd4e9c","rff69fb97ebf76283984","rff6beb9420006e161b1","rff6da1a65848f24d57b","rff6ff7df1ca862a3f0b","rff72a37bc2947a1d54f","rff736e4d790b26a6b85","rff758b3c2d959d4ef8a","rff760de984496048ceb","rff7851268c673197cdd","rff788583e3947c2b304","rff7912dc0efcb82e462","rff7aceb1ab98004ea8a","rff7c12a052967637205","rff7e1d4e40726ea6b5e","rff7e23693e1412fe5dd","rff8092cd60d714983eb","rff810cfdeaae5b0b45a","rff812d73250d42b5a7b","rff821ee60a81356794c","rff88a69f0a6600105b6","rff895c1483194a44c12","rff8b406321355a48bb6","rff8c056737f372675be","rff8c3cd2eee5f572e31","rff8e81a872bf77bd5ec","rff8ef32002a0379d61a","rff8f2ce10a74771c4a1","rff91cc3346daf8da6d0","rff93b58cc8ab216fdd9","rff9a28aa6e1e990ac09","rff9d62990b774b30759","rff9d70c594305c4becb","rff9e4ac44bc2064aaa0","rff9fffa5b39018e6f26","rffa112fbc28262fb06e","rffa24f65e4ba0830868","rffa377221f5f2766e2d","rffa989b6804e9611795","rffaa008f3d50146e688","rffab29c2ff7beea3520","rffade465f22b67e6165","rffae3b960b48d7a5e35","rffae470bea4bfaacb7d","rffb1a73985333a7284b","rffb4b3d77edc6ce2b0e","rffb4fdb3242ccc80ed1","rffb6cb6501f90ce5553","rffb6f0c664a0e7bf4cf","rffb97bf4c6bdf565d3f","rffbc779ecffdfdf5e59","rffbd70df0b1dac5667a","rffbdf91b4238e86fe32","rffbf524fcc092623064","rffbf7a687615ac2e8cf","rffbf9fc5d99e9bf37ce","rffc0acc45e0e84c0928","rffc0fb794cf525fa566","rffc194edaaa565d0580","rffc285c5de5408f05d6","rffc3455936cdea18296","rffc586c5ada2e8a703d","rffc8723fd8214f6e244","rffc9b64732756ad6dd8","rffcd9761d1d6713af88","rffcf32db88012e2debc","rffd051c4bed38de3f27","rffd22c81fca2d1644b6","rffd4d4416f211cee0dc","rffd4fb722f20bdfd3d3","rffd5fc21ee926231562","rffd6eefa29e7041db17","rffda38ea3089aa056a5","rffdb8d4551664f69f74","rffdeec8e299846bce02","rffdf3ba4ce78ad05256","rffe5782768988db003f","rffe82c70144658d0cec","rffe84ad29b9dd4ceef8","rffe8cfc03667fc14029","rffead39e4baa7999b82","rffec98cee0fd6c667b4","rffed2f4931d7966148f","rffede50d33d47d01afa","rfff0b4840718fd4efb8","rfff22ecb478978f5dac","rfff230116a9b6578686","rfff8b9d6dafb9f347b1","rfffa16fb0f299396141","rfffbc47e5de6104d3a5","rfffffda6b9ffd84d88b"]);
+
+/* ═══════════════════════════════════════════════════════════════════
+   FLASHCARDS — baralho do Anki (.apkg) importado no próprio navegador
+   • Os cartões ficam só neste navegador (IndexedDB, separado por usuário); nada vai para o GitHub nem para o Firestore.
+   • O progresso (o que você acertou e quando revisar) vai para usuarios/{uid}/dados/flashcards, coberto pelas regras.
+   • Bibliotecas (JSZip, fzstd, sql.js) só são baixadas quando você importa, com verificação de integridade (SRI).
+   ═══════════════════════════════════════════════════════════════════ */
+const FC_CDN={
+  jszip:{u:'https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js',h:'sha384-DdGlNq+wVXAn83gXqwyeFHB7iyXy6L0rLrNzgDmhKWPjiJLg9vj6qosYmZmkMfQ+'},
+  fzstd:{u:'https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js',h:'sha384-j11FJIL1HatEZOwEloCeZcNzDESMGs1ncTc2Kt0LgG0QpBU7lZHgyGU0Mif1OHeH'},
+  sql:{u:'https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js',h:'sha384-o9sSRwR4Uvda2Zu4YdRBgsSybZmTPOsq8vagmU5DPs+UOjuqhOnaUwUfH0sTimHM'},
+  wasm:{u:'https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.wasm',h:'sha384-b2P1OTthx4V8B5/OadI7Wk+QdOLiRywJNk5VedSNeaBpiJXpD9iYRLyagv3EKH8i'}
+};
+function fcNovoEstado(){return {meta:null,units:[],prog:{},cfg:{cargo:'aud',novos:20},nh:{d:0,n:0},log:{},carregado:false,semNuvem:false,sess:null,abertas:{},pend:false,erro:false,importando:false,_dbP:null,_dbUid:null,_t:null,_rt:null,notas:new Map(),urls:new Map()};}
+let FC=fcNovoEstado();
+function fcReset(){
+  clearTimeout(FC._t);clearTimeout(FC._rt);
+  try{FC.urls.forEach(u=>URL.revokeObjectURL(u));}catch(e){}
+  try{if(FC._dbP)FC._dbP.then(d=>d.close()).catch(()=>{});}catch(e){}
+  FC=fcNovoEstado();
+  const r=document.getElementById('fc-root');if(r)r.innerHTML='';
+}
+const fcHoje=()=>Math.floor(Date.parse(Motor.hoje()+'T00:00:00Z')/864e5);
+
+/* ── bibliotecas externas (com SRI) ── */
+const _fcLibP={};
+function fcLib(k){
+  if(_fcLibP[k])return _fcLibP[k];
+  const c=FC_CDN[k];
+  return _fcLibP[k]=new Promise((res,rej)=>{
+    const el=document.createElement('script');el.src=c.u;el.integrity=c.h;el.crossOrigin='anonymous';
+    el.onload=()=>res();el.onerror=()=>{delete _fcLibP[k];rej(new Error('Não consegui carregar a biblioteca "'+k+'". Confira a internet e tente de novo.'));};
+    document.head.appendChild(el);
+  });
+}
+async function fcWasm(){
+  const c=FC_CDN.wasm;let r;
+  try{r=await fetch(c.u,{cache:'force-cache'});}catch(e){throw new Error('Não consegui baixar a biblioteca do banco de dados. Confira a internet.');}
+  if(!r.ok)throw new Error('Não consegui baixar a biblioteca do banco de dados (erro '+r.status+').');
+  const buf=await r.arrayBuffer();
+  const dig=new Uint8Array(await crypto.subtle.digest('SHA-384',buf));let s='';for(const b of dig)s+=String.fromCharCode(b);
+  if('sha384-'+btoa(s)!==c.h)throw new Error('A biblioteca do banco de dados não passou na verificação de integridade. Nada foi importado.');
+  return buf;
+}
+
+/* ── IndexedDB (um banco por usuário) ── */
+function fcDB(){
+  const uid=currentUser&&currentUser.uid;if(!uid)return Promise.reject(new Error('Você não está logado.'));
+  if(FC._dbP&&FC._dbUid===uid)return FC._dbP;
+  FC._dbUid=uid;
+  return FC._dbP=new Promise((res,rej)=>{
+    if(!window.indexedDB){rej(new Error('Este navegador não permite guardar os cartões (IndexedDB indisponível). Evite a aba anônima.'));return;}
+    const q=indexedDB.open('fp_flash_'+uid,1);
+    q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('notes',{keyPath:'g'});d.createObjectStore('media',{keyPath:'n'});d.createObjectStore('meta');};
+    q.onsuccess=()=>res(q.result);q.onerror=()=>{FC._dbP=null;rej(q.error||new Error('Falha ao abrir o armazenamento local.'));};
+  });
+}
+const fcReq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const fcTxDone=tx=>new Promise((res,rej)=>{tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('Gravação cancelada (falta de espaço?).'));});
+async function fcGet(store,key){const db=await fcDB();return fcReq(db.transaction(store).objectStore(store).get(key));}
+
+/* ── limpeza do HTML dos cartões (o arquivo é de terceiros: nada executa, nada externo carrega) ── */
+const FC_TAGS=new Set(['B','STRONG','I','EM','U','S','STRIKE','BR','P','DIV','SPAN','UL','OL','LI','TABLE','THEAD','TBODY','TFOOT','TR','TD','TH','IMG','SUB','SUP','CODE','PRE','H1','H2','H3','H4','H5','H6','HR','MARK','FONT','BLOCKQUOTE','SMALL','CAPTION','COLGROUP','COL']);
+const FC_DROP=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','LINK','META','SVG','MATH','FORM','INPUT','TEXTAREA','BUTTON','SELECT','NOSCRIPT','TEMPLATE','AUDIO','VIDEO','SOURCE','TITLE','HEAD','BASE','FRAME','FRAMESET','APPLET','CANVAS','DIALOG']);
+const FC_CLASSES=new Set(['cz-h','cz-a']);
+const FC_CORES=new Set(['red','blue','green','orange','purple','crimson','darkred','darkblue','darkgreen','teal','navy','maroon','magenta','brown','chocolate','firebrick','goldenrod','seagreen','royalblue','tomato','orangered','fuchsia','indigo','darkorange']);
+function fcCor(v){
+  v=String(v||'').trim().toLowerCase();let r,g,b,m;
+  if(FC_CORES.has(v))return v;
+  if((m=v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/))){let h=m[1];if(h.length===3)h=h.split('').map(c=>c+c).join('');r=parseInt(h.slice(0,2),16);g=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16);}
+  else if((m=v.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*[\d.]+\s*)?\)$/))){r=+m[1];g=+m[2];b=+m[3];}
+  else return '';
+  if(r>255||g>255||b>255)return '';
+  if(Math.max(r,g,b)-Math.min(r,g,b)<40)return ''; // preto, branco e cinza herdam a cor do tema (claro/escuro)
+  return 'rgb('+r+','+g+','+b+')';
+}
+function fcEstilo(st){
+  const out=[];
+  String(st||'').split(';').forEach(d=>{
+    const i=d.indexOf(':');if(i<0)return;
+    const p=d.slice(0,i).trim().toLowerCase(),v=d.slice(i+1).trim();
+    if(p==='color'){const c=fcCor(v);if(c)out.push('color:'+c);}
+    else if(p==='font-weight'&&/^(bold|bolder|[5-9]00)$/i.test(v))out.push('font-weight:700');
+    else if(p==='font-style'&&/^italic$/i.test(v))out.push('font-style:italic');
+    else if(p==='text-decoration'||p==='text-decoration-line'){const w=v.split(/\s+/)[0].toLowerCase();if(w==='underline'||w==='line-through')out.push('text-decoration:'+w);}
+    else if(p==='text-align'&&/^(left|right|center|justify)$/i.test(v))out.push('text-align:'+v.toLowerCase());
+  });
+  return out.join(';');
+}
+const FC_IMG_RE=/^[^\/\\:?#"'<>]{1,200}\.(jpe?g|png|gif|webp|svg)$/i;
+function fcDecNome(s){try{return decodeURIComponent(s);}catch(e){return s;}}
+function fcLimpar(html){
+  if(html==null||html==='')return '';
+  const doc=new DOMParser().parseFromString('<!doctype html><body>'+String(html),'text/html');
+  const out=document.createElement('div');
+  const walk=(src,dst)=>{
+    for(const nd of Array.from(src.childNodes)){
+      if(nd.nodeType===3){dst.appendChild(document.createTextNode(nd.nodeValue));continue;}
+      if(nd.nodeType!==1)continue;
+      const tg=nd.tagName;
+      if(FC_DROP.has(tg))continue;
+      if(!FC_TAGS.has(tg)){walk(nd,dst);continue;}
+      if(tg==='IMG'){
+        const s=nd.getAttribute('src')||nd.getAttribute('data-m')||'';
+        if(FC_IMG_RE.test(s)){const im=document.createElement('img');im.setAttribute('data-m',nd.hasAttribute('data-m')?s:fcDecNome(s));im.setAttribute('alt','');dst.appendChild(im);}
+        continue;
+      }
+      const el=document.createElement(tg.toLowerCase());
+      let st=fcEstilo(nd.getAttribute('style'));
+      if(tg==='FONT'){const c=fcCor(nd.getAttribute('color'));if(c)st+=(st?';':'')+'color:'+c;}
+      if(st)el.setAttribute('style',st);
+      if(tg==='TD'||tg==='TH'){['colspan','rowspan'].forEach(a=>{const v=nd.getAttribute(a);if(v&&/^\d{1,2}$/.test(v))el.setAttribute(a,v);});}
+      const cl=(nd.getAttribute('class')||'').split(/\s+/).filter(c=>FC_CLASSES.has(c));
+      if(cl.length)el.setAttribute('class',cl.join(' '));
+      walk(nd,el);dst.appendChild(el);
+    }
+  };
+  walk(doc.body,out);
+  return out.innerHTML;
+}
+const fcVazio=s=>s==null||(!/<img/i.test(s)&&!/\S/.test(String(s).replace(/<[^>]*>/g,'').replace(/&nbsp;|\u00a0/g,' ')));
+function fcCloze(h,n,rev){
+  const r=String(h).replace(/\{\{c(\d+)::([\s\S]*?)\}\}/g,(m,k,body)=>{
+    let ans=body,hint='';const ix=body.indexOf('::');if(ix>=0){ans=body.slice(0,ix);hint=body.slice(ix+2);}
+    if(+k!==n)return ans;
+    return rev?'<span class="cz-a">'+ans+'</span>':'<span class="cz-h">'+(hint?'['+hint+']':'[…]')+'</span>';
+  });
+  return fcLimpar(r);
+}
+
+/* ── imagens: o cartão traz só o nome; o arquivo sai do IndexedDB ── */
+async function fcHidratar(el){
+  const imgs=Array.from(el.querySelectorAll('img[data-m]'));
+  for(const im of imgs){
+    const n=im.getAttribute('data-m');let u=FC.urls.get(n);
+    if(!u){try{const r=await fcGet('media',n);if(r&&r.b){u=URL.createObjectURL(r.b);FC.urls.set(n,u);}}catch(e){}}
+    if(u)im.src=u;else{im.alt='[imagem não importada]';im.classList.add('fc-noimg');}
+  }
+}
+
+/* ── importação do .apkg ── */
+function fcCampo(nome){
+  const n=String(nome).toLowerCase();let m;
+  if(n==='frente'||n==='texto'||n==='front')return 'fr';
+  if(n==='verso'||n==='back')return 'back';
+  if(n.indexOf('certo ou errado')===0)return 'ce';
+  if(n.indexOf('dica')===0)return 'dica';
+  if(n.indexOf('opç')===0||n.indexOf('opc')===0)return 'op';
+  if(n.indexOf('justificativa')===0)return 'just';
+  if(n.indexOf('fundamenta')===0)return 'fund';
+  if(n.indexOf('comentários')===0||n.indexOf('comentarios')===0)return 'com';
+  if(n==='resumo')return 'res';
+  if((m=n.match(/quest(?:ão|ao)\s*(\d)/))){return /resposta/.test(n)?'a'+m[1]:'q'+m[1];}
+  return null;
+}
+function fcTipo(nome,campos){
+  const n=String(nome).toLowerCase();
+  if(n.indexOf('certo')>=0)return 'ce';
+  if(n.indexOf('omiss')>=0||n.indexOf('cloze')>=0||n.indexOf('lacuna')>=0)return 'om';
+  return 'pr';
+}
+function fcMediaLista(u8,fz){
+  const m=fz.decompress(u8);const out=[];let i=0;
+  const vi=()=>{let r=0,s=0;for(;;){const c=m[i++];r+=(c&0x7f)*Math.pow(2,s);s+=7;if(!(c&0x80))return r;}};
+  while(i<m.length){
+    const tag=vi(),ln=vi(),end=i+ln;
+    if((tag&7)!==2){i=end;continue;}
+    let nome='';
+    while(i<end){const t=vi(),w=t&7,f=t>>3;
+      if(w===2){const l=vi();if(f===1)nome=new TextDecoder().decode(m.subarray(i,i+l));i+=l;}
+      else if(w===0){vi();}
+      else if(w===5){i+=4;}else if(w===1){i+=8;}else{i=end;}
+    }
+    out.push(nome);i=end;
+  }
+  return out;
+}
+async function fcImportarUm(file,say){
+  say('Carregando as bibliotecas…');
+  await fcLib('jszip');await fcLib('fzstd');await fcLib('sql');
+  const wasm=await fcWasm();
+  const SQL=await initSqlJs({wasmBinary:wasm});
+  say('Abrindo '+file.name+'…');
+  let zip;try{zip=await JSZip.loadAsync(file);}catch(e){throw new Error('Este arquivo não parece ser um .apkg válido.');}
+  const zf=zip.file('collection.anki21b');
+  if(!zf)throw new Error('Este .apkg está no formato antigo do Anki. Exporte de novo pelo Anki atual (Exportar → Pacote de baralho .apkg), sem marcar "compatível com versões antigas".');
+  say('Descompactando o baralho…');
+  let dbu8=fzstd.decompress(await zf.async('uint8array'));
+  // o Anki usa uma regra de ordenação própria ("unicase"); trocamos por NOCASE (mesmo tamanho) só para poder ler as tabelas
+  const A=[117,110,105,99,97,115,101],B=[78,79,67,65,83,69,32];
+  for(let i=0;i<dbu8.length-7;i++){
+    if(dbu8[i]!==117)continue;let ok=true;for(let k=1;k<7;k++)if(dbu8[i+k]!==A[k]){ok=false;break;}
+    if(ok){for(let k=0;k<7;k++)dbu8[i+k]=B[k];i+=6;}
+  }
+  await new Promise(r=>setTimeout(r));
+  const db=new SQL.Database(dbu8);dbu8=null;
+  const q=sql=>{const r=db.exec(sql);return r.length?r[0].values:[];};
+  say('Lendo os cartões…');
+  const tipos={};
+  q('select id,name from notetypes').forEach(([id,n])=>{tipos[id]={n,f:[]};});
+  q('select ntid,ord,name from fields order by ntid,ord').forEach(([t,o,n])=>{if(tipos[t])tipos[t].f.push(fcCampo(n));});
+  const decks={};q('select id,name from decks').forEach(([id,n])=>{decks[id]=n;});
+  const cartoes={};
+  q('select nid,ord,did from cards order by nid,ord').forEach(([nid,o,did])=>{(cartoes[nid]||(cartoes[nid]={ords:[],did})).ords.push(o);});
+  const notas=[],ents=[];
+  const mats=new Map(),topsPorMat=[];
+  const lerMat=n=>{if(!mats.has(n)){mats.set(n,mats.size);topsPorMat.push(new Map());}return mats.get(n);};
+  const rows=q('select id,guid,mid,flds from notes');
+  for(const [id,guid,mid,flds] of rows){
+    const t=tipos[mid];const c=cartoes[id];if(!t||!c)continue;
+    const vals=String(flds).split('\x1f');const o={g:guid,k:fcTipo(t.n)};const qs={},as={};
+    t.f.forEach((k,i)=>{const v=vals[i];if(!k||fcVazio(v))return;if(/^q\d$/.test(k))qs[k[1]]=v;else if(/^a\d$/.test(k))as[k[1]]=v;else o[k]=v;});
+    const lista=[];Object.keys(qs).sort().forEach(n=>lista.push([qs[n],as[n]||'']));if(lista.length)o.qs=lista;
+    if(o.fr==null&&o.back==null)continue;
+    const comps=String(decks[c.did]||'').split('\x1f');
+    const mat=(comps[1]||'(Sem matéria)'),top=comps.slice(2).join('\x1f');
+    const mi=lerMat(mat);const tm=topsPorMat[mi];if(!tm.has(top))tm.set(top,tm.size);
+    notas.push(o);ents.push([guid,o.k,mi,tm.get(top),c.ords,FC_SO_AUD.has(guid)?1:0]);
+  }
+  // mídia (somente imagens)
+  say('Lendo as imagens…');
+  const midias=[];
+  const mf=zip.file('media');
+  if(mf){
+    const nomes=fcMediaLista(await mf.async('uint8array'),fzstd);
+    const tipoMime={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml'};
+    for(let i=0;i<nomes.length;i++){
+      const ext=(nomes[i].split('.').pop()||'').toLowerCase();if(!tipoMime[ext]||!FC_IMG_RE.test(nomes[i]))continue;
+      const ef=zip.file(String(i));if(!ef)continue;
+      let b=await ef.async('uint8array');
+      if(b[0]===0x28&&b[1]===0xb5&&b[2]===0x2f&&b[3]===0xfd)b=fzstd.decompress(b);
+      midias.push({n:nomes[i],b:new Blob([b],{type:tipoMime[ext]})});
+    }
+  }
+  db.close();
+  // mescla com o que já estava importado (pelo guid)
+  say('Gravando no navegador…');
+  const dbi=await fcDB();
+  const antigo=(await fcReq(dbi.transaction('meta').objectStore('meta').get('idx')))||{mats:[],tops:[],ents:[]};
+  const M=antigo.mats.slice(),T=antigo.tops.map(a=>a.slice());
+  const mapaM=[...mats.keys()].map(n=>{let i=M.indexOf(n);if(i<0){i=M.length;M.push(n);T.push([]);}return i;});
+  const mapaT=topsPorMat.map((tm,mi)=>{const arr=[...tm.keys()];return arr.map(n=>{let i=T[mapaM[mi]].indexOf(n);if(i<0){i=T[mapaM[mi]].length;T[mapaM[mi]].push(n);}return i;});});
+  const porG=new Map(antigo.ents.map(e=>[e[0],e]));
+  ents.forEach(e=>{porG.set(e[0],[e[0],e[1],mapaM[e[2]],mapaT[e[2]][e[3]],e[4],e[5]]);});
+  const CH=300;
+  for(let i=0;i<notas.length;i+=CH){
+    const tx=dbi.transaction('notes','readwrite');const st=tx.objectStore('notes');
+    for(const n of notas.slice(i,i+CH))st.put(n);
+    await fcTxDone(tx);say('Gravando cartões… '+Math.min(i+CH,notas.length)+' de '+notas.length,Math.min(i+CH,notas.length)/notas.length);
+  }
+  for(let i=0;i<midias.length;i+=40){
+    const tx=dbi.transaction('media','readwrite');const st=tx.objectStore('media');
+    for(const m of midias.slice(i,i+40))st.put(m);
+    await fcTxDone(tx);
+  }
+  const meta={mats:M,tops:T,ents:[...porG.values()],ver:1};
+  const tx=dbi.transaction('meta','readwrite');tx.objectStore('meta').put(meta,'idx');await fcTxDone(tx);
+  FC.meta=meta;FC.notas.clear();
+  return {notas:notas.length,imagens:midias.length};
+}
+async function fcImportar(files){
+  if(FC.importando||!files||!files.length)return;
+  FC.importando=true;
+  const box=document.getElementById('fc-imp');
+  const say=(t,p)=>{if(!box)return;box.classList.remove('hidden');box.innerHTML='<div class="fc-imp-t">'+esc(t)+'</div><div class="fc-bar"><i style="width:'+Math.round((p||0)*100)+'%"></i></div>';};
+  let tot=0,img=0;
+  try{
+    for(const f of files){const r=await fcImportarUm(f,say);tot+=r.notas;img+=r.imagens;}
+    fcMontar();
+    showToast('Baralho importado: '+FC.units.length+' cartões prontos.','ok');
+  }catch(e){
+    console.error('Importação do .apkg',e);
+    if(box){box.classList.remove('hidden');box.innerHTML='<div class="fc-imp-t fc-err">Não foi possível importar: '+esc(e&&e.message||String(e))+'</div>';}
+    FC.importando=false;return;
+  }
+  FC.importando=false;
+  rFlash();
+}
+
+/* ── índice em memória ── */
+function fcMontar(){
+  const u=[];
+  (FC.meta&&FC.meta.ents||[]).forEach(e=>{e[4].forEach(o=>u.push({g:e[0],o:o,k:e[1],mi:e[2],ti:e[3],so:e[5],key:e[0]+'|'+o}));});
+  // ordem dos cartões: matéria, tópico, ordem original de cada deck
+  FC.units=u;
+  const M=FC.meta?FC.meta.mats:[];
+  FC.ordMat=M.map((n,i)=>i).sort((a,b)=>M[a].localeCompare(M[b],'pt',{numeric:true}));
+  FC.grp=M.map((n,mi)=>{
+    const grupos=new Map();
+    (FC.meta.tops[mi]||[]).forEach((t,ti)=>{const p=t.split('\x1f');const g=p[0]||'';if(!grupos.has(g))grupos.set(g,[]);grupos.get(g).push({ti:ti,sub:p.slice(1).join(' › ')});});
+    return [...grupos.entries()].sort((a,b)=>a[0].localeCompare(b[0],'pt',{numeric:true})).map(([n,l])=>({n:n,subs:l.sort((a,b)=>a.sub.localeCompare(b.sub,'pt',{numeric:true}))}));
+  });
+  const rank={};let r=0;
+  FC.ordMat.forEach(mi=>{FC.grp[mi].forEach(g=>g.subs.forEach(x=>{rank[mi+'|'+x.ti]=r++;}));});
+  const om={};FC.ordMat.forEach((mi,i)=>{om[mi]=i;});
+  u.sort((a,b)=>(om[a.mi]-om[b.mi])||((rank[a.mi+'|'+a.ti]||0)-(rank[b.mi+'|'+b.ti]||0)));
+}
+const fcNoCargo=u=>!(FC.cfg.cargo==='ana'&&u.so);
+const fcNome=s=>String(s||'').replace(/^\s*\d+\.\s*/,'')||'(geral)';
+
+/* ── progresso (Firestore privado) ── */
+async function fcCarregarProg(){
+  const uid=currentUser&&currentUser.uid;if(!uid)return;
+  try{
+    const s=await db.collection('usuarios').doc(uid).collection('dados').doc('flashcards').get();
+    if(!currentUser||currentUser.uid!==uid)return;
+    if(s.exists){
+      const d=s.data();
+      FC.prog=JSON.parse(d.p||'{}');
+      FC.cfg=Object.assign({cargo:'aud',novos:20},d.cfg||{});FC.nh=d.nh||{d:0,n:0};FC.log=d.log||{};
+    }
+    FC.semNuvem=false;
+  }catch(e){
+    console.error('Flashcards: leitura do progresso',e);
+    FC.semNuvem=true;FC.erroNuvem=erroSalvarMsg(e);
+  }
+}
+function fcAgendar(){
+  clearTimeout(FC._t);const uid=currentUser&&currentUser.uid;if(!uid||FC.semNuvem)return;
+  FC.pend=true;FC._t=setTimeout(()=>fcSalvar(uid),2000);
+}
+async function fcSalvar(uid){
+  if(!currentUser||currentUser.uid!==uid||FC.semNuvem)return;
+  const p=JSON.stringify(FC.prog);
+  if(p.length>900000){showToast('O progresso dos flashcards está perto do limite de 1 MB do Firestore.','err');return;}
+  try{
+    await db.collection('usuarios').doc(uid).collection('dados').doc('flashcards').set({p:p,cfg:FC.cfg,nh:FC.nh,log:FC.log,v:1,_ts:Date.now()});
+    if(currentUser&&currentUser.uid===uid){FC.pend=false;FC.erro=false;clearTimeout(FC._rt);}
+  }catch(e){
+    console.error('Flashcards: gravação do progresso',e);
+    if(!currentUser||currentUser.uid!==uid)return;
+    FC.erro=true;showToast('O progresso dos flashcards NÃO foi salvo: '+erroSalvarMsg(e),'err');
+    clearTimeout(FC._rt);FC._rt=setTimeout(()=>{if(FC.erro&&currentUser&&currentUser.uid===uid)fcSalvar(uid);},20000);
+  }
+}
+window.addEventListener('beforeunload',()=>{try{if(FC.pend&&currentUser){clearTimeout(FC._t);fcSalvar(currentUser.uid);}}catch(e){}});
+
+/* ── agendador (repetição espaçada simples: Errei / Quase / Lembrei) ── */
+function fcProx(p,g){
+  const h=fcHoje();let ivl=p?p[1]:0,ease=p?p[2]:250,reps=p?p[3]:0,laps=p?p[4]:0;
+  if(g===0)return [h,0,Math.max(130,ease-20),0,laps+1];
+  if(g===1){ivl=reps===0?1:Math.max(1,Math.round(ivl*1.2));return [h+ivl,ivl,Math.max(130,ease-15),reps+1,laps];}
+  ivl=reps===0?2:reps===1?5:Math.max(ivl+1,Math.round(ivl*ease/100));
+  return [h+ivl,ivl,ease,reps+1,laps];
+}
+function fcRotulo(p,g){
+  if(g===0)return '&lt; 10 min';
+  const d=fcProx(p,g)[1];
+  if(d<30)return d+(d===1?' dia':' dias');
+  if(d<365){const m=Math.round(d/30);return m+(m===1?' mês':' meses');}
+  return (Math.round(d/36.5)/10)+' anos';
+}
+function fcFila(filtro){
+  const h=fcHoje();const lim=FC.cfg.novos===0?1e9:(FC.cfg.novos||20);
+  const jaHoje=FC.nh.d===h?FC.nh.n:0;const livres=Math.max(0,lim-jaHoje);
+  const due=[],nov=[];
+  for(const u of FC.units){
+    if(!fcNoCargo(u)||(filtro&&!filtro(u)))continue;
+    const p=FC.prog[u.key];
+    if(p){if(p[0]<=h)due.push(u);}else nov.push(u);
+  }
+  due.sort((a,b)=>FC.prog[a.key][0]-FC.prog[b.key][0]);
+  return {fila:due.concat(nov.slice(0,livres)).slice(0,100),due:due.length,nov:Math.min(nov.length,livres)};
+}
+
+/* ── página ── */
+async function fcInit(){
+  try{
+    const db=await fcDB();
+    FC.meta=await fcReq(db.transaction('meta').objectStore('meta').get('idx'))||null;
+    FC.erroLocal=null;
+  }catch(e){FC.erroLocal=(e&&e.message)||String(e);FC.meta=null;}
+  await fcCarregarProg();
+  fcMontar();FC.carregado=true;
+}
+async function rFlash(){
+  const root=document.getElementById('fc-root');if(!root||!currentUser)return;
+  if(FC.sess){fcMostrar();return;}
+  if(!FC.carregado){root.innerHTML='<div class="empty"><div class="et">Carregando seus flashcards…</div></div>';const uid=currentUser.uid;await fcInit();if(!currentUser||currentUser.uid!==uid)return;}
+  fcHome(root);
+}
+function fcCargo(c){FC.cfg.cargo=c;fcAgendar();fcHome(document.getElementById('fc-root'));}
+function fcLimite(v){FC.cfg.novos=parseInt(v)||0;fcAgendar();fcHome(document.getElementById('fc-root'));}
+function fcAbrir(k){FC.abertas[k]=!FC.abertas[k];fcHome(document.getElementById('fc-root'));}
+function fcRemover(){
+  if(!confirm('Remover os cartões importados deste navegador?\n\nSeu progresso continua salvo na sua conta; basta importar o .apkg de novo para voltar a estudar.'))return;
+  (async()=>{
+    try{const d=await fcDB();const tx=d.transaction(['notes','media','meta'],'readwrite');['notes','media','meta'].forEach(s=>tx.objectStore(s).clear());await fcTxDone(tx);}catch(e){showToast('Não consegui remover: '+e.message,'err');return;}
+    FC.urls.forEach(u=>URL.revokeObjectURL(u));FC.urls.clear();FC.notas.clear();FC.meta=null;fcMontar();fcHome(document.getElementById('fc-root'));
+  })();
+}
+function fcBarra(vistos,tot){const p=tot?Math.round(vistos/tot*100):0;return '<div class="fc-bar sm"><i style="width:'+p+'%"></i></div>';}
+function fcHome(root){
+  if(!root)return;
+  const cargoNome={aud:'Auditor Fiscal',ana:'Analista Tributário'};
+  let h='<div class="pg-h"><div><div class="pg-t">Flashcards</div><div class="pg-s">Revise o baralho "Memorize à Força" por matéria e tópico, com repetição espaçada.</div></div>';
+  h+='<div class="fc-acoes"><div class="tabs"><button class="tab'+(FC.cfg.cargo==='aud'?' on':'')+'" onclick="fcCargo(\'aud\')">Auditor Fiscal</button><button class="tab'+(FC.cfg.cargo==='ana'?' on':'')+'" onclick="fcCargo(\'ana\')">Analista Tributário</button></div>';
+  h+='<label class="btn btn-o btn-sm fc-up">'+ico('upload')+'<span>Importar .apkg</span><input type="file" id="fc-file" accept=".apkg" multiple hidden onchange="fcImportar(Array.from(this.files));this.value=\'\'"></label></div></div>';
+  h+='<div id="fc-imp" class="card fc-imp hidden"></div>';
+  if(FC.semNuvem)h+='<div class="aviso warn">'+ico('alert')+'<div><b>Seu progresso não foi carregado</b> ('+esc(FC.erroNuvem||'erro de conexão')+'). Para não apagar nada por engano, o progresso desta sessão não será salvo. Recarregue a página para tentar de novo.</div></div>';
+  if(FC.erroLocal)h+='<div class="aviso warn">'+ico('alert')+'<div><b>Armazenamento local indisponível:</b> '+esc(FC.erroLocal)+'</div></div>';
+  if(!FC.meta||!FC.units.length){
+    h+='<div class="card fc-vazio"><div class="fc-vazio-ic">'+ico('cards',40)+'</div><div class="et">Nenhum baralho importado ainda</div>'+
+      '<p>Escolha o arquivo <b>.apkg</b> do Auditor Fiscal (ele já contém tudo o que o de Analista Tributário tem). A importação acontece aqui no seu navegador:</p>'+
+      '<ul class="cmd-ul"><li>os cartões ficam só neste aparelho, não vão para o GitHub nem para o banco de dados;</li><li>seu progresso (o que você acertou e quando revisar) fica salvo na sua conta e acompanha você em qualquer aparelho;</li><li>em outro aparelho, importe o mesmo arquivo uma vez.</li></ul>'+
+      '<label class="btn btn-dk fc-up">'+ico('upload')+'<span>Importar baralho (.apkg)</span><input type="file" accept=".apkg" multiple hidden onchange="fcImportar(Array.from(this.files));this.value=\'\'"></label></div>';
+    root.innerHTML=h;hydrateIcons(root);return;
+  }
+  // estatísticas por matéria e tópico em uma passada só
+  const hoje=fcHoje();const porM=new Map(),porT=new Map();
+  const novo=()=>({tot:0,nov:0,venc:0,vis:0});let G=novo();
+  for(const u of FC.units){
+    if(!fcNoCargo(u))continue;
+    const p=FC.prog[u.key];const ks=[G,porM.get(u.mi)||(porM.set(u.mi,novo()),porM.get(u.mi)),porT.get(u.mi+'|'+u.ti)||(porT.set(u.mi+'|'+u.ti,novo()),porT.get(u.mi+'|'+u.ti))];
+    ks.forEach(s=>{s.tot++;if(!p)s.nov++;else{s.vis++;if(p[0]<=hoje)s.venc++;}});
+  }
+  const lim=FC.cfg.novos===0?1e9:(FC.cfg.novos||20);const jaHoje=FC.nh.d===hoje?FC.nh.n:0;const livres=Math.max(0,lim-jaHoje);
+  const novosHoje=Math.min(G.nov,livres);
+  h+='<div class="g4 fc-stats"><div class="sc sc-orange"><div class="sc-label">Para revisar hoje</div><div class="sc-val">'+G.venc+'</div></div>'+
+     '<div class="sc sc-blue"><div class="sc-label">Novos hoje</div><div class="sc-val">'+novosHoje+'</div></div>'+
+     '<div class="sc sc-green"><div class="sc-label">Cartões vistos</div><div class="sc-val">'+G.vis+'<small> / '+G.tot+'</small></div></div>'+
+     '<div class="sc sc-yellow"><div class="sc-label">'+cargoNome[FC.cfg.cargo]+'</div><div class="sc-val">'+G.tot+'<small> cartões</small></div></div></div>';
+  const totHoje=G.venc+novosHoje;
+  h+='<div class="card fc-topo"><div><b>'+(totHoje?('Hoje: '+G.venc+' para revisar e '+novosHoje+' novos'):'Nada pendente por hoje')+'</b><div class="fc-sub">'+(totHoje?'Uma sessão tem no máximo 100 cartões; depois você pode continuar.':'Você pode estudar um tópico específico abaixo ou aumentar o limite de novos.')+'</div></div>'+
+     '<div class="fc-topo-r"><label class="fc-lim">Novos por dia <select onchange="fcLimite(this.value)">'+[10,20,30,50,100,0].map(n=>'<option value="'+n+'"'+((FC.cfg.novos||0)===n?' selected':'')+'>'+(n?n:'sem limite')+'</option>').join('')+'</select></label>'+
+     '<button class="btn btn-dk" '+(totHoje?'':'disabled ')+'onclick="fcEstudar(-1)">Estudar agora</button></div></div>';
+  h+='<div class="card fc-arv"><div class="card-t">Matérias</div>';
+  for(const mi of FC.ordMat){
+    const s=porM.get(mi);if(!s)continue;
+    const aberta=!!FC.abertas['m'+mi];
+    h+='<div class="fc-mat"><div class="fc-lin" onclick="fcAbrir(\'m'+mi+'\')"><span class="fc-cv'+(aberta?' on':'')+'">'+ico('chevR',16)+'</span><span class="fc-nm">'+esc(fcNome(FC.meta.mats[mi]))+'</span>'+fcChips(s)+'<button class="btn btn-o btn-xs" onclick="event.stopPropagation();fcEstudar('+mi+')"'+(s.venc+Math.min(s.nov,livres)?'':' disabled')+'>Estudar</button></div>'+fcBarra(s.vis,s.tot);
+    if(aberta){
+      h+='<div class="fc-tops">';
+      FC.grp[mi].forEach((g,gi)=>{
+        const ts=g.subs.map(x=>porT.get(mi+'|'+x.ti)).filter(Boolean);if(!ts.length)return;
+        const gs=ts.reduce((a,b)=>({tot:a.tot+b.tot,nov:a.nov+b.nov,venc:a.venc+b.venc,vis:a.vis+b.vis}),novo());
+        h+='<div class="fc-lin sub" onclick="fcEstudar('+mi+','+gi+')" title="Estudar este tópico"><span class="fc-nm">'+esc(fcNome(g.n))+'</span>'+fcChips(gs)+'<button class="btn btn-gh btn-xs" onclick="event.stopPropagation();fcEstudar('+mi+','+gi+')"'+(gs.venc+Math.min(gs.nov,livres)?'':' disabled')+'>Estudar</button></div>';
+        if(g.subs.length>1||g.subs[0].sub){g.subs.forEach(x=>{const st=porT.get(mi+'|'+x.ti);if(!st)return;h+='<div class="fc-lin sub2" onclick="fcEstudar('+mi+','+gi+','+x.ti+')"><span class="fc-nm">'+esc(x.sub?x.sub.split(' › ').map(fcNome).join(' › '):'(geral)')+'</span>'+fcChips(st)+'<button class="btn btn-gh btn-xs" onclick="event.stopPropagation();fcEstudar('+mi+','+gi+','+x.ti+')"'+(st.venc+Math.min(st.nov,livres)?'':' disabled')+'>Estudar</button></div>';});}
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+  }
+  h+='</div><div class="fc-rod"><button class="btn btn-gh btn-xs" onclick="fcRemover()">Remover cartões deste navegador</button></div>';
+  root.innerHTML=h;hydrateIcons(root);
+}
+function fcChips(s){return '<span class="fc-chips"><span class="fc-ch n" title="Novos">'+s.nov+' novos</span><span class="fc-ch v'+(s.venc?' on':'')+'" title="Para revisar hoje">'+s.venc+' p/ revisar</span><span class="fc-ch t">'+s.tot+'</span></span>';}
+
+/* ── sessão de estudo ── */
+function fcEstudar(mi,gi,ti){
+  let filtro=null,rot='Todas as matérias';
+  if(mi>=0){
+    let tis=null;
+    if(gi!=null&&gi>=0){tis=ti!=null&&ti>=0?[ti]:FC.grp[mi][gi].subs.map(x=>x.ti);}
+    filtro=u=>u.mi===mi&&(!tis||tis.indexOf(u.ti)>=0);
+    rot=fcNome(FC.meta.mats[mi]);if(gi!=null&&gi>=0)rot+=' › '+fcNome(FC.grp[mi][gi].n);
+  }
+  const f=fcFila(filtro);
+  if(!f.fila.length){showToast('Nada para estudar agora neste escopo.','warn');return;}
+  FC.sess={fila:f.fila.slice(),i:0,rot:rot,n:{0:0,1:0,2:0},tok:Date.now(),cur:null,ini:fcHoje()};
+  fcMostrar();
+}
+async function fcNota(g){
+  if(FC.notas.has(g))return FC.notas.get(g);
+  const n=await fcGet('notes',g);if(n){FC.notas.set(g,n);if(FC.notas.size>400)FC.notas.delete(FC.notas.keys().next().value);}
+  return n;
+}
+const fcSec=(t,h,cl)=>fcVazio(h)?'':'<div class="fc-sec'+(cl?' '+cl:'')+'"><div class="fc-sec-t">'+t+'</div><div class="fc-html">'+fcLimpar(h)+'</div></div>';
+function fcExtras(n,k){
+  let h='';
+  if(k!=='pr')h+=fcSec('Justificativa',n.just);
+  h+=fcSec('Fundamentação',n.fund)+fcSec('Comentários e exemplos',n.com);
+  if(!fcVazio(n.res))h+='<details class="fc-det"><summary>Resumo</summary><div class="fc-html">'+fcLimpar(n.res)+'</div></details>';
+  if(n.qs&&n.qs.length){
+    h+='<div class="fc-sec"><div class="fc-sec-t">Questões de prova sobre este ponto ('+n.qs.length+')</div>';
+    n.qs.forEach((q,i)=>{h+='<details class="fc-det fc-qa"><summary>Questão '+(i+1)+'</summary><div class="fc-html">'+fcLimpar(q[0])+'</div>'+(fcVazio(q[1])?'':'<details class="fc-det ans"><summary>Ver resposta</summary><div class="fc-html">'+fcLimpar(q[1])+'</div></details>')+'</details>';});
+    h+='</div>';
+  }
+  return h;
+}
+async function fcMostrar(){
+  const s=FC.sess;const root=document.getElementById('fc-root');if(!s||!root)return;
+  const u=s.fila[s.i];if(!u){fcFim();return;}
+  const tok=s.tok,idx=s.i;
+  const n=await fcNota(u.g);
+  if(!FC.sess||FC.sess.tok!==tok||FC.sess.i!==idx)return;
+  if(!n){s.fila.splice(s.i,1);fcMostrar();return;}
+  s.cur={u:u,n:n,rev:false,pick:null};
+  const total=s.fila.length;
+  const nomeK={ce:'Certo ou Errado',om:'Omissão de palavras',pr:'Pergunta e resposta'}[u.k]||'Cartão';
+  const caminho=fcNome(FC.meta.mats[u.mi])+((FC.meta.tops[u.mi][u.ti]||'')?' › '+FC.meta.tops[u.mi][u.ti].split('\x1f').map(fcNome).join(' › '):'');
+  let h='<div class="fc-topbar"><button class="btn btn-gh btn-sm" onclick="fcSair()">'+ico('chevL')+'<span>Sair</span></button><div class="fc-prog"><div class="fc-sub">'+esc(s.rot)+' · '+(idx+1)+' de '+total+'</div><div class="fc-bar"><i style="width:'+Math.round(idx/total*100)+'%"></i></div></div></div>';
+  h+='<div class="card fc-card"><div class="fc-meta"><span class="fc-pill">'+nomeK+'</span><span class="fc-cam">'+esc(caminho)+'</span></div><div id="fc-front" class="fc-html fc-big"></div><div id="fc-acoes" class="fc-act"></div><div id="fc-back" class="fc-back"></div></div><div id="fc-graus" class="fc-graus"></div>';
+  root.innerHTML=h;hydrateIcons(root);
+  const front=document.getElementById('fc-front'),ac=document.getElementById('fc-acoes');
+  if(u.k==='om'){
+    front.innerHTML=fcCloze(fcLimpar(n.fr||''),u.o+1,false);
+    const dica=[n.dica,n.op].filter(x=>!fcVazio(x));
+    ac.innerHTML=(dica.length?'<button class="btn btn-gh btn-sm" id="fc-btn-dica" onclick="fcDica()">Ver dica</button>':'')+'<button class="btn btn-dk" id="fc-btn-rev" onclick="fcRevelar()">Mostrar resposta <kbd>Espaço</kbd></button>';
+  }else if(u.k==='ce'){
+    front.innerHTML=fcLimpar(n.fr||'');
+    ac.innerHTML='<button class="btn btn-o fc-ce" onclick="fcCE(true)">Certo <kbd>C</kbd></button><button class="btn btn-o fc-ce" onclick="fcCE(false)">Errado <kbd>E</kbd></button><button class="btn btn-gh btn-sm" onclick="fcRevelar()">Mostrar resposta</button>';
+  }else{
+    front.innerHTML=fcLimpar(n.fr||'');
+    ac.innerHTML=(fcVazio(n.dica)?'':'<button class="btn btn-gh btn-sm" id="fc-btn-dica" onclick="fcDica()">Ver dica</button>')+'<button class="btn btn-dk" id="fc-btn-rev" onclick="fcRevelar()">Mostrar resposta <kbd>Espaço</kbd></button>';
+  }
+  fcHidratar(front);
+  const c=document.querySelector('#fc-root .fc-card');if(c)c.scrollIntoView({block:'nearest'});
+}
+function fcDica(){
+  const s=FC.sess;if(!s||!s.cur)return;const n=s.cur.n;
+  const d=[n.dica,n.op].filter(x=>!fcVazio(x)).map(x=>fcLimpar(x)).join('<br>');
+  const b=document.getElementById('fc-back');if(b&&!s.cur.rev)b.innerHTML='<div class="fc-sec fc-dica"><div class="fc-sec-t">Dica</div><div class="fc-html">'+d+'</div></div>';
+  const bt=document.getElementById('fc-btn-dica');if(bt)bt.remove();
+}
+function fcCE(v){
+  const s=FC.sess;if(!s||!s.cur||s.cur.rev)return;
+  s.cur.pick=v;fcRevelar();
+}
+function fcGab(n){
+  const t=String(n.ce||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim().toLowerCase();
+  if(t.indexOf('certo')===0)return true;if(t.indexOf('errado')===0)return false;return null;
+}
+function fcRevelar(){
+  const s=FC.sess;if(!s||!s.cur||s.cur.rev)return;
+  const {u,n}=s.cur;s.cur.rev=true;
+  const front=document.getElementById('fc-front'),ac=document.getElementById('fc-acoes'),back=document.getElementById('fc-back'),gr=document.getElementById('fc-graus');
+  let sugestao=null,h='';
+  if(u.k==='om'){front.innerHTML=fcCloze(fcLimpar(n.fr||''),u.o+1,true);
+    const op=[n.dica,n.op].filter(x=>!fcVazio(x));if(op.length)h+='<div class="fc-sec fc-dica"><div class="fc-sec-t">Dica</div><div class="fc-html">'+op.map(x=>fcLimpar(x)).join('<br>')+'</div></div>';}
+  else if(u.k==='ce'){
+    const gab=fcGab(n);
+    if(gab!==null){const pick=s.cur.pick;
+      h+='<div class="fc-res '+(pick===null?'neu':pick===gab?'ok':'bad')+'"><b>Gabarito: '+(gab?'Certo':'Errado')+'</b>'+(pick===null?'':' · Você marcou '+(pick?'Certo':'Errado')+(pick===gab?' ✓':' ✗'))+'</div>';
+      sugestao=pick===null?null:(pick===gab?2:0);
+    }
+  }else{
+    h+=fcSec('Resposta',n.just||n.back,'fc-resp');
+    if(fcVazio(n.just)&&!fcVazio(n.back)){}
+  }
+  h+=fcExtras(n,u.k);
+  back.innerHTML=h;ac.innerHTML='';
+  const p=FC.prog[u.key];
+  gr.innerHTML=[['Errei',0,'err'],['Quase',1,'mid'],['Lembrei',2,'ok']].map(([t,g,c],i)=>'<button class="fc-g '+c+(sugestao===g?' sug':'')+'" onclick="fcNota_('+g+')"><b>'+t+' <kbd>'+(i+1)+'</kbd></b><span>'+fcRotulo(p,g)+'</span></button>').join('');
+  fcHidratar(front);fcHidratar(back);
+}
+function fcNota_(g){
+  const s=FC.sess;if(!s||!s.cur||!s.cur.rev)return;
+  const u=s.cur.u,h=fcHoje();
+  if(!FC.prog[u.key]){if(FC.nh.d!==h)FC.nh={d:h,n:0};FC.nh.n++;}
+  FC.prog[u.key]=fcProx(FC.prog[u.key],g);
+  const dia=Motor.hoje();const L=FC.log[dia]||(FC.log[dia]={n:0,e:0,q:0,l:0});L.n++;if(g===0)L.e++;else if(g===1)L.q++;else L.l++;
+  const cortar=Object.keys(FC.log).sort().slice(0,-90);cortar.forEach(k=>delete FC.log[k]);
+  s.n[g]++;
+  if(g===0){ // volta a aparecer em poucos cartões
+    const pos=Math.min(s.fila.length,s.i+1+4);s.fila.splice(pos,0,u);
+  }
+  fcAgendar();
+  s.i++;s.cur=null;fcMostrar();
+}
+function fcSair(){
+  if(FC.sess&&FC.sess.i>0&&FC.sess.i<FC.sess.fila.length&&!confirm('Sair da sessão? O que você já respondeu está salvo.'))return;
+  FC.sess=null;fcHome(document.getElementById('fc-root'));
+}
+function fcFim(){
+  const s=FC.sess;const root=document.getElementById('fc-root');if(!s||!root)return;
+  const tot=s.n[0]+s.n[1]+s.n[2];
+  root.innerHTML='<div class="card fc-fim"><div class="fc-fim-ic">'+ico('check',44)+'</div><div class="pg-t">Sessão concluída</div><p>'+tot+' respostas em <b>'+esc(s.rot)+'</b>.</p>'+
+    '<div class="fc-fim-n"><span class="err"><b>'+s.n[0]+'</b> Errei</span><span class="mid"><b>'+s.n[1]+'</b> Quase</span><span class="ok"><b>'+s.n[2]+'</b> Lembrei</span></div>'+
+    '<button class="btn btn-dk" onclick="FC.sess=null;fcHome(document.getElementById(\'fc-root\'))">Voltar aos flashcards</button></div>';
+  hydrateIcons(root);FC.sess=null;fcAgendar();
+}
+document.addEventListener('keydown',e=>{
+  const s=FC.sess;if(!s||!s.cur||paginaAtual!=='flash')return;
+  if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(!s.cur.rev){
+    if(s.cur.u.k==='ce'&&k==='c'){fcCE(true);e.preventDefault();}
+    else if(s.cur.u.k==='ce'&&k==='e'){fcCE(false);e.preventDefault();}
+    else if(k===' '||k==='enter'){fcRevelar();e.preventDefault();}
+  }else if(k==='1'||k==='2'||k==='3'){fcNota_(+k-1);e.preventDefault();}
+});
 
 let ctxAtual='';
 function rChat(){const ok=!!S.apiKey;document.getElementById('chint').textContent=ok?'IA ativa — pode perguntar!':'Configure sua chave de IA em Configurações';document.getElementById('chint').style.color=ok?'var(--grn)':'var(--dim)';document.getElementById('ctx-chips').innerHTML='<div style="font-size:12.5px;color:var(--muted);padding:1px 3px;align-self:center">Matéria:</div>'+(S.mats||[]).map(m=>`<div class="chip" onclick="setCtx(this.dataset.n,this)" data-n="${esc(m.nome)}">${esc(m.nome)}</div>`).join('')+'<div class="chip on" onclick="setCtx(\'\',this)">Geral</div>';}
