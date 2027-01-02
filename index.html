@@ -491,7 +491,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.8 — Jan 2027</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.8.1 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -515,7 +515,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.8 — Jan 2027</div>
+        <div class="sbver" id="sbver">v5.8.1 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -849,7 +849,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js?v=5.7"></script>
 <script>
-const VERSAO='v5.8 — Jan 2027';
+const VERSAO='v5.8.1 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -1367,7 +1367,7 @@ function excluirAprof(id){if(!confirm('Excluir este aprofundamento?'))return;S.a
 // ══════════════════════════════════════════
 // POPUP DA ATIVIDADE
 // ══════════════════════════════════════════
-let paMetaNum=1,paIdx=1,paTab='ass';
+let paMetaNum=1,paIdx=1,paTab='cmd';
 const PA_ROTULO={ref:'Reforço',ass:'Assuntos abordados',mat:'Material',cmd:'Comandos',qst:'Questões',bizu:'Bizu'};
 // Abas de cada tipo de atividade (como no Guruja)
 function paTabsDe(a){
@@ -1378,7 +1378,7 @@ function paTabsDe(a){
   if(t==='Revisão 3'||t==='Manutenção'||t==='Questões')return ['ass','mat','cmd','qst','bizu'];
   return ['ass','mat','cmd','bizu']; // Teoria, Videoaula, Revisão 1 e 2
 }
-function paTabInicial(a){return paTabsDe(a)[0];}
+function paTabInicial(a){const t=paTabsDe(a);return t.includes('ref')?'ref':'cmd';}
 function paAtiv(){const meta=S.metas&&S.metas[paMetaNum];return meta?(meta.atividades||[]).find(x=>x.idx===paIdx):null;}
 function abrirPopup(metaNum,idx,tab){
   const aberto=!document.getElementById('popup-ov').classList.contains('hidden');
@@ -1392,7 +1392,7 @@ function renderPopup(){
   const a=paAtiv();if(!a)return;
   setText('pa-mat',a.matNome);setText('pa-titulo',a.titulo);
   document.getElementById('pa-fav').classList.toggle('on',!!a.fav);
-  const tabs=paTabsDe(a);if(!tabs.includes(paTab))paTab=tabs[0];
+  const tabs=paTabsDe(a);if(!tabs.includes(paTab))paTab=paTabInicial(a);
   document.getElementById('pa-tabs').innerHTML=tabs.map(k=>`<button class="pp-tab${paTab===k?' on':''}" onclick="paSetTab('${k}')">${PA_ROTULO[k]}</button>`).join('');
   document.getElementById('pa-tipo-pill').innerHTML=tipoPill(a.tipo);setText('pa-num','#'+a.idx);setText('pa-cod',a.codigo||'');
   const st=document.getElementById('pa-st');const conc=a.status==='concluida',ign=a.status==='ignorada';
