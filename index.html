@@ -459,6 +459,22 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 }
 @media(max-width:420px){.g4{grid-template-columns:1fr 1fr}.sc-val{font-size:26px}}
 @media(max-width:900px){.sync-wrap{left:12px!important;bottom:74px!important}}
+/* popup: comandos no formato do Guruja, reforço e questões */
+.cmd-txt p{margin:0 0 12px}
+.cmd-h{background:rgba(245,166,35,.22);font-weight:700;padding:3px 8px;border-radius:4px;margin:16px 0 8px;display:block;line-height:1.55}
+.cmd-h.red{background:rgba(239,68,68,.17)}
+.cmd-h .opc{color:#dc2626;font-weight:800}
+.cmd-ul{margin:0 0 6px 22px;padding:0}.cmd-ul li{margin-bottom:5px}
+.cmd-red{color:#c0392b}
+.cmd-sub{color:var(--muted);font-size:13px}
+.ref-box{border-left:3px solid var(--gold);background:rgba(245,166,35,.13);border-radius:0 12px 12px 0;padding:14px 18px}
+.ref-ol{list-style:none;counter-reset:r;margin:0 0 10px;padding:0}
+.ref-ol li{counter-increment:r;display:flex;gap:12px;margin-bottom:12px}
+.ref-ol li:before{content:counter(r);min-width:24px;height:24px;border-radius:50%;background:rgba(245,166,35,.35);color:var(--txt);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;margin-top:1px}
+.q-head{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.q-chip{border:1px solid var(--bdr2);border-radius:10px;padding:7px 12px;font-size:13px;background:var(--sur)}
+.q-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.q-btns a.btn{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -475,7 +491,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.7 — Jan 2027</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.8 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -499,7 +515,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.7 — Jan 2027</div>
+        <div class="sbver" id="sbver">v5.8 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -833,7 +849,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js?v=5.7"></script>
 <script>
-const VERSAO='v5.7 — Jan 2027';
+const VERSAO='v5.8 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -1352,12 +1368,23 @@ function excluirAprof(id){if(!confirm('Excluir este aprofundamento?'))return;S.a
 // POPUP DA ATIVIDADE
 // ══════════════════════════════════════════
 let paMetaNum=1,paIdx=1,paTab='ass';
-const PA_TABS=[['ass','Assuntos abordados'],['mat','Material'],['cmd','Comandos'],['qst','Questões'],['bizu','Bizu']];
+const PA_ROTULO={ref:'Reforço',ass:'Assuntos abordados',mat:'Material',cmd:'Comandos',qst:'Questões',bizu:'Bizu'};
+// Abas de cada tipo de atividade (como no Guruja)
+function paTabsDe(a){
+  const t=(a&&a.tipo)||'';
+  if(t.indexOf('Reforço')===0)return ['ref','ass','mat','cmd','qst'];
+  if(t==='Teste')return ['ass','mat','cmd','qst'];
+  if(t==='Mapeamento')return ['ass','mat','cmd'];
+  if(t==='Revisão 3'||t==='Manutenção'||t==='Questões')return ['ass','mat','cmd','qst','bizu'];
+  return ['ass','mat','cmd','bizu']; // Teoria, Videoaula, Revisão 1 e 2
+}
+function paTabInicial(a){return paTabsDe(a)[0];}
 function paAtiv(){const meta=S.metas&&S.metas[paMetaNum];return meta?(meta.atividades||[]).find(x=>x.idx===paIdx):null;}
 function abrirPopup(metaNum,idx,tab){
   const aberto=!document.getElementById('popup-ov').classList.contains('hidden');
-  paMetaNum=metaNum;paIdx=idx;if(tab)paTab=tab;else if(!aberto)paTab='ass';
+  paMetaNum=metaNum;paIdx=idx;
   if(!paAtiv())return;
+  if(tab)paTab=tab;else if(!aberto)paTab=paTabInicial(paAtiv());
   renderPopup();document.getElementById('popup-ov').classList.remove('hidden');
 }
 function paSetTab(t){paTab=t;renderPopup();}
@@ -1365,7 +1392,8 @@ function renderPopup(){
   const a=paAtiv();if(!a)return;
   setText('pa-mat',a.matNome);setText('pa-titulo',a.titulo);
   document.getElementById('pa-fav').classList.toggle('on',!!a.fav);
-  document.getElementById('pa-tabs').innerHTML=PA_TABS.map(([k,l])=>`<button class="pp-tab${paTab===k?' on':''}" onclick="paSetTab('${k}')">${l}</button>`).join('');
+  const tabs=paTabsDe(a);if(!tabs.includes(paTab))paTab=tabs[0];
+  document.getElementById('pa-tabs').innerHTML=tabs.map(k=>`<button class="pp-tab${paTab===k?' on':''}" onclick="paSetTab('${k}')">${PA_ROTULO[k]}</button>`).join('');
   document.getElementById('pa-tipo-pill').innerHTML=tipoPill(a.tipo);setText('pa-num','#'+a.idx);setText('pa-cod',a.codigo||'');
   const st=document.getElementById('pa-st');const conc=a.status==='concluida',ign=a.status==='ignorada';
   st.textContent=conc?'Concluída':ign?'Ignorada':'Pendente';st.className='st-pill '+(conc?'st-conc':ign?'st-ign':'st-pend');
@@ -1379,8 +1407,7 @@ function renderPopup(){
 function paCorpo(a){
   const bizu=buscarBizuBloco(a);const mat=(S.mats||[]).find(m=>m.id===a.matId)||{};
   if(paTab==='ass'){
-    let ass=(bizu&&bizu.assuntos)||[];
-    if(!ass.length&&mat.topicos)ass=String(mat.topicos).split(',').map(s=>s.trim()).filter(Boolean);
+    let ass=assuntosDe(a);
     return ass.length?`<h4>Assuntos abordados</h4><ul class="ul-ass">${ass.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div class="empty"><div class="et">Sem assuntos cadastrados para esta atividade.</div><div class="es">Eles aparecem quando existe um bizu da página correspondente, ou pelos tópicos da matéria.</div></div>';
   }
   if(paTab==='mat'){
@@ -1396,6 +1423,7 @@ function paCorpo(a){
     if(a.semPDF)h+='<div class="aviso warn" style="margin-top:12px">Esta matéria está sem PDF cadastrado. Use o botão abaixo para cadastrar.</div>';
     return h;
   }
+  if(paTab==='ref')return buildReforco(a);
   if(paTab==='cmd')return buildComandos(a);
   if(paTab==='qst')return buildQuestoes(a);
   if(paTab==='bizu'){
@@ -1411,39 +1439,73 @@ function buscarBizuBloco(a){
   }
   return null;
 }
+// ── Conteúdo do popup: assuntos, comandos, reforço e questões ──
+function assuntosDoPdf(a){
+  const out=[];
+  (S.bizuPDFs||[]).filter(p=>p.matId===a.matId&&(!a.pdfNome||p.nome===a.pdfNome)).forEach(p=>(p.blocos||[]).forEach(b=>(b.assuntos||[]).forEach(x=>{if(x&&!out.includes(x))out.push(x);})));
+  return out;
+}
+function assuntosDe(a){
+  const bz=buscarBizuBloco(a);let ass=(bz&&bz.assuntos)||[];
+  if(!ass.length&&a.tipo!=='Teoria'&&a.tipo!=='Videoaula')ass=assuntosDoPdf(a);
+  if(!ass.length){const mat=(S.mats||[]).find(m=>m.id===a.matId)||{};if(mat.topicos)ass=String(mat.topicos).split(',').map(s=>s.trim()).filter(Boolean);}
+  return ass;
+}
+const cmdH=(n,txt,o)=>`<div class="cmd-h${o&&o.red?' red':''}">${n}) ${o&&o.opt?'<span class="opc">(OPCIONAL)</span> ':''}${txt}</div>`;
+const cmdUl=(l)=>`<ul class="cmd-ul">${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 function buildComandos(a){
-  const nome=a.pdfNome||a.matNome;const qn=S.qtecMeta||20;const passos=[];
-  const P_=(t,opt)=>passos.push({t,opt});
-  switch(a.tipo){
-    case 'Teoria':
-      P_(`<span class="tag">Teoria</span>Estude da pág. <b>${a.pgIni||'?'}</b> até a pág. <b>${a.pgFim||'?'}</b> do PDF <em>${esc(nome)}</em>.`);
-      P_('Marque os pontos que mais caem em prova e anote as dúvidas no próprio material.');
-      P_('Se sobrar tempo, resolva algumas questões sobre o trecho lido no TEC.',true);break;
-    case 'Videoaula':
-      P_(`<span class="tag">Videoaula</span>Assista ao <b>${esc(a.titulo)}</b>${mat_plat(a)}.`);
-      P_('Anote os pontos principais e as dúvidas; revise as anotações ao terminar.');
-      {const u=S.estadoMat&&S.estadoMat[a.matId]&&S.estadoMat[a.matId].ultimoVideo;if(u)P_(`Último vídeo registrado por você: <em>${esc(u)}</em>.`,true);}break;
-    case 'Mapeamento':
-      P_(`<span class="tag">Mapeamento</span>Percorra, por cerca de <b>1 hora</b>, a parte do PDF <em>${esc(nome)}</em> que fica depois da teoria (sem estudar a fundo).`);
-      P_('Anote os assuntos que aparecem e quais você ainda não domina.');
-      P_('Ao concluir, a próxima etapa é o Teste deste PDF.',true);break;
-    case 'Teste':
-      P_(`<span class="tag">Teste</span>Crie um caderno no TEC com até <b>${qn}</b> questões dos assuntos do PDF <em>${esc(nome)}</em> (veja a aba Questões).`);
-      P_('Resolva <b>sem consultar</b> o material.');
-      P_('Registre o resultado ao finalizar. Com <b>70% ou mais</b>, o próximo PDF é liberado e as revisões entram no plano; abaixo disso, vem um reforço.');break;
-    case 'Reforço Leve':case 'Reforço Médio':case 'Reforço Intenso':
-      P_(`<span class="tag">${esc(a.tipo)}</span>${esc(a.sub||'Revise os pontos fracos do PDF '+nome+'.')}`);
-      P_(`Revise o Caderno de Erros desta matéria e releia os bizus do PDF <em>${esc(nome)}</em>.`);
-      P_('Resolva um novo caderno de questões e registre o resultado. Com 70% ou mais, você volta ao Teste.');break;
-    case 'Revisão 1':case 'Revisão 2':case 'Revisão 3':
-      P_(`<span class="tag">${esc(a.tipo)}</span>Releia os bizus e as anotações do PDF <em>${esc(nome)}</em>.`);
-      P_('Revise o Caderno de Erros desta matéria.');
-      P_(a.tipo==='Revisão 3'?'Refaça o caderno do TEC usado no Teste (veja a aba Questões).':'Resolva algumas questões do PDF no TEC.',a.tipo!=='Revisão 3');break;
-    case 'Manutenção':
-      P_('<span class="tag">Manutenção</span>Resolva questões do TEC desta matéria.');P_('Releia os bizus e revise o Caderno de Erros.');break;
-    default:P_(esc(a.sub||a.titulo));
+  const nome=esc(a.pdfNome||a.matNome);const qn=S.qtecMeta||20;const mat=(S.mats||[]).find(m=>m.id===a.matId)||{};
+  const bz=buscarBizuBloco(a);const ass=assuntosDe(a);const tipo=a.tipo||'';
+  const assUl=ass.length?cmdUl(ass.slice(0,12).map(esc)):'';
+  const P=(t)=>`<p>${t}</p>`;let h='';
+  if(tipo==='Teoria'){
+    h+=P(`Olá, aluno! Na atividade de hoje você estuda <b>${esc(a.matNome)}</b>, no material <em>${nome}</em>.`)+P('Vamos nessa! 💪');
+    h+=cmdH(1,'TEORIA – estude o trecho indicado a seguir:')+cmdUl([`${nome}: da pág. <b>${a.pgIni||'?'}</b> até a pág. <b>${a.pgFim||'?'}</b>${a.paginasNaSessao?` (${a.paginasNaSessao} páginas)`:''}.`]);
+    if(bz&&ass.length)h+=cmdH(2,'Tenha atenção aos seguintes tópicos:')+assUl+cmdH(3,'Releia o bizu destas páginas (aba Bizu) e tente explicar cada tópico com suas palavras.',{opt:true});
+    else h+=cmdH(2,'Marque os pontos que mais caem em prova e anote as dúvidas no próprio material.')+cmdH(3,'Se sobrar tempo, resolva algumas questões sobre o trecho lido no TEC.',{opt:true});
+  }else if(tipo==='Videoaula'){
+    h+=P(`Olá, aluno! Na atividade de hoje você avança em <b>${esc(a.matNome)}</b>.`)+P('Vamos nessa! 👊');
+    h+=cmdH(1,'TEORIA – assista aos vídeos indicados a seguir:')+cmdUl([`${mat.plataforma?esc(mat.plataforma)+' — ':''}<b>${esc(a.titulo)}</b>${a.sub?`<br><span class="cmd-sub">${esc(a.sub)}</span>`:''}`]);
+    h+=cmdH(2,'Anote os pontos principais e as dúvidas; revise as anotações ao terminar.');
+    const u=S.estadoMat&&S.estadoMat[a.matId]&&S.estadoMat[a.matId].ultimoVideo;if(u)h+=`<p class="cmd-sub">Último vídeo registrado por você: <em>${esc(u)}</em>.</p>`;
+  }else if(tipo==='Mapeamento'){
+    h+=P(`Olá, aluno querido! Agora vamos fazer o Mapeamento de <em>${nome}</em>. Este é um <b>primeiro contato exploratório</b>: o objetivo é ver como as bancas cobram o assunto, e não estudar a fundo.`)+P('Vamos nessa!');
+    h+=cmdH(1,`MAPEAMENTO – analise as questões comentadas do final do PDF <em>${nome}</em> (cerca de <b>1 hora</b>), buscando mapear como as bancas cobram os pontos abaixo:`);
+    h+=cmdUl(['Observe como o professor interpreta cada questão e em que trecho da teoria ela se apoia.','Anote os assuntos que aparecem e quais você ainda não domina.','Tente antecipar a resposta antes de ler a resolução. Se errar, entenda em que etapa do raciocínio surgiu a dificuldade.','Registre os padrões e as pegadinhas que se repetem.']);
+    h+=cmdH(2,'Se preferir, mapeie as questões direto pelo PDF, seguindo a ordem do material.',{opt:true});
+    h+=P('🎯 Analise tão somente a quantidade de questões que couber no tempo do turno, mesmo que isso signifique não mapear todas. Esse contato é apenas exploratório; as questões necessárias vêm no <b>Teste</b>, a próxima etapa deste PDF.');
+  }else if(tipo==='Revisão 1'||tipo==='Revisão 2'){
+    h+=P(`Olá, futuro aprovado! Vamos para mais uma atividade de revisão de <b>${esc(a.matNome)}</b>: <em>${nome}</em>.`)+P(esc(a.sub||''))+P('Vamos nessa!');
+    h+=cmdH(1,`REVISÃO – faça uma revisão das suas anotações sobre <em>${nome}</em>, atentando-se para:`)+(ass.length?assUl:cmdUl(['Os pontos que mais caem em prova e as exceções das regras.']));
+    h+=cmdH(2,'Releia os bizus deste PDF (aba Bizu).');
+    h+=cmdH(3,`Revise o Caderno de Erros de <b>${esc(a.matNome)}</b>.`);
+    h+=cmdH(4,'Resolva algumas questões do PDF no TEC.',{opt:true});
+  }else if(tipo==='Revisão 3'){
+    const salvo=tecSalvo(a);
+    h+=P(`Olá, futuro aprovado! Esta é a <b>revisão final</b> de <em>${nome}</em>. ${esc(a.sub||'')}`)+P('Vamos nessa!');
+    h+=cmdH(1,`REVISÃO – releia os bizus (aba Bizu) e as anotações sobre <em>${nome}</em>.`)+(ass.length?assUl:'');
+    h+=cmdH(2,`Faça a revisão completa do Caderno de Erros de <b>${esc(a.matNome)}</b>.`);
+    h+=cmdH(3,`QUESTÕES – refaça o caderno do TEC usado no Teste (veja a aba Questões)${salvo?`: <b>${esc(salvo)}</b>`:''}.`,{red:true});
+  }else if(tipo==='Teste'){
+    h+=P(`Olá, vamos testar se você realmente compreendeu os assuntos de <em>${nome}</em>!`)+P('Assim como na hora da sua prova, é possível que você não encontre todos os tópicos estudados no caderno de questões, mas sim os mais relevantes.');
+    h+=P(`Como é uma atividade de teste, tratamos como um momento de simulado: o ideal é que você <span class="cmd-red"><b>não consulte seus resumos ou anotações pessoais antes de resolver a bateria de questões</b></span> e também <span class="cmd-red"><b>não olhe a resposta ou o comentário de nenhuma questão enquanto não terminar toda a bateria</b></span>, para que realmente teste o que você aprendeu.`)+P('<b>Simbora!</b>');
+    h+=cmdH(1,`TESTE – resolva a bateria de questões indicada na aba “Questões” (até <b>${qn}</b> questões).`);
+    h+=cmdH(2,'Confira o comentário das questões que errou e, se necessário, aprimore seu material de revisão.');
+    h+=cmdH(3,'Registre o resultado ao finalizar. Com <b>70% ou mais</b>, o próximo PDF é liberado e as revisões entram no plano; abaixo disso, vem um reforço.');
+  }else if(tipo.indexOf('Reforço')===0){
+    h+=P(`Olá, aluno! Vamos reforçar <b>${esc(a.matNome)}</b> (<em>${nome}</em>). O nível desta atividade é <b>${esc(tipo.replace('Reforço ',''))}</b>.`)+P('Vamos nessa!');
+    h+=cmdH(1,'REFORÇO – siga o roteiro da aba “Reforço” para trabalhar seus pontos fracos.');
+    h+=cmdH(2,'QUESTÕES – resolva o novo caderno de questões indicado na aba “Questões”.',{red:true});
+    h+=cmdH(3,'Registre o resultado ao finalizar. Com <b>70% ou mais</b>, você volta ao Teste deste PDF.');
+  }else if(tipo==='Manutenção'){
+    h+=P(`Olá, futuro aprovado! Hoje é dia de manter <b>${esc(a.matNome)}</b> em dia.`)+P('Vamos nessa!');
+    h+=cmdH(1,'Releia os bizus e faça uma revisão rápida dos assuntos.',{opt:true});
+    h+=cmdH(2,'QUESTÕES – resolva a bateria de questões do TEC indicada na aba “Questões”.',{red:true});
+    h+=cmdH(3,'Confira o comentário das questões que errou e revise o Caderno de Erros.',{red:true});
+  }else{
+    h+=P(esc(a.sub||a.titulo||''));
   }
-  return `<h4>Como fazer</h4><ol class="cmd-list">${passos.map(p=>`<li class="${p.opt?'opt':''}"><div>${p.opt?'<span class="tag">Opcional</span>':''}${p.t}</div></li>`).join('')}</ol>`;
+  return `<h4>Comandos</h4><div class="cmd-txt">${h}</div>`;
 }
 function mat_plat(a){const m=(S.mats||[]).find(x=>x.id===a.matId);return m&&m.plataforma?` na plataforma <b>${esc(m.plataforma)}</b>`:'';}
 function tecSalvo(a){
@@ -1451,15 +1513,65 @@ function tecSalvo(a){
   Object.values(S.metas||{}).forEach(m=>(m.atividades||[]).forEach(x=>{if(!r&&x.matId===a.matId&&x.pdfNome&&x.pdfNome===a.pdfNome&&x.tecCaderno)r=x.tecCaderno;}));
   return r;
 }
+// ── Aba Reforço: roteiro do nível + diagnóstico com os motivos de erro do Caderno de Erros
+const MOTIVO_DICA={
+  desconhecimento:['Desconhecimento','estude o tópico de novo no material (ou na videoaula) antes de refazer as questões.'],
+  esquecimento:['Esquecimento','releia os bizus e repita a revisão em intervalos curtos; faça resumos ou cards com o que escapou.'],
+  confusao:['Confusão conceitual','monte um quadro comparando os conceitos que você troca (regra x exceção, um instituto x outro).'],
+  interpretacao:['Erro de interpretação','sublinhe o comando e as palavras de restrição (exceto, incorreta, somente) e leia o enunciado até o fim.'],
+  atencao:['Falta de atenção','leia todas as alternativas antes de marcar e revise cada resposta antes de confirmar.'],
+  tempo:['Falta de tempo','treine com cronômetro, use o tempo ideal da aba Questões e pule o que travar para voltar depois.']
+};
+function errosDaMateria(a,lista){return (lista||[]).filter(q=>q&&q.mat===a.matNome&&(q.status||'pendente')==='pendente');}
+function htmlDiagnosticoErros(a,lista){
+  const es=errosDaMateria(a,lista);
+  if(!es.length)return `<div class="ibox" style="margin-top:14px"><b>Seus erros em ${esc(a.matNome)}</b><br>Nenhum erro pendente no Caderno de Erros para esta matéria. Registre lá as questões que você errou no Teste, <b>com o motivo de cada erro</b>: assim este reforço passa a indicar o que fazer em cada caso.</div>`;
+  const por={};es.forEach(q=>{const k=MOTIVO_DICA[q.motivo]?q.motivo:'';por[k]=(por[k]||0)+1;});
+  const tops={};es.forEach(q=>{const t=(q.top||'').trim();if(t)tops[t]=(tops[t]||0)+1;});
+  const topl=Object.entries(tops).sort((x,y)=>y[1]-x[1]).slice(0,4);
+  let h=`<div class="ibox gold" style="margin-top:14px"><b>Seus erros em ${esc(a.matNome)}</b> (${es.length} pendente${es.length>1?'s':''} no Caderno de Erros)`;
+  if(topl.length)h+=`<div style="margin-top:6px">Assuntos com mais erros: ${topl.map(([t,n])=>`<b>${esc(t)}</b> (${n})`).join(', ')}.</div>`;
+  h+='<ul class="cmd-ul" style="margin-top:8px">';
+  Object.entries(por).sort((x,y)=>y[1]-x[1]).forEach(([k,n])=>{
+    if(k)h+=`<li><b>${MOTIVO_DICA[k][0]}</b> (${n}): ${MOTIVO_DICA[k][1]}</li>`;
+    else h+=`<li><b>Sem motivo informado</b> (${n}): abra o Caderno de Erros e marque o motivo de cada um para receber orientação específica.</li>`;
+  });
+  return h+'</ul></div>';
+}
+async function atualizarDiagnostico(a,token){
+  const el=document.getElementById('ref-erros');if(!el)return;
+  let lista=S.cadErros||[];
+  try{
+    if(currentUser){
+      const snap=await db.collection('usuarios').doc(currentUser.uid).collection('dados').doc('estado').get();
+      if(snap.exists&&Array.isArray(snap.data().cadErros))lista=snap.data().cadErros;
+    }
+  }catch(e){/* mantém a lista carregada com o app */}
+  const el2=document.getElementById('ref-erros');
+  if(el2&&el2.dataset.token===token)el2.innerHTML=htmlDiagnosticoErros(a,lista);
+}
+function buildReforco(a){
+  const grau=a.grauReforco||((a.tipo||'').replace('Reforço ','')||'Leve');
+  const passos={
+    Leve:['Refaça apenas as questões que você errou no Teste.','Para cada erro, localize no seu material o dispositivo ou o entendimento que foi cobrado e leia o trecho completo, com as exceções.','Anote no Caderno de Erros o motivo de cada erro.'],
+    'Médio':['Refaça as questões que você errou.','Para cada erro, localize no seu material o dispositivo ou o entendimento que foi cobrado e leia o trecho completo, com as exceções.','Releia os bizus dos assuntos em que você mais errou (página Bizus).','Agrupe os erros por assunto para ver onde eles se acumulam e veja se o tempo de prova influenciou o resultado.'],
+    Intenso:['Revise os bizus de todos os assuntos do PDF (página Bizus).','Assista às videoaulas dos seus pontos fracos.','Refaça as questões que você errou e, para cada erro, leia o trecho completo no material, com as exceções.','Agrupe os erros por assunto para ver onde eles se acumulam e veja se o tempo de prova influenciou o resultado.']
+  }[grau]||[];
+  const token=String(Date.now())+Math.random();
+  setTimeout(()=>atualizarDiagnostico(a,token),0);
+  return `<h4>Reforço ${esc(grau)}</h4><div class="ref-box"><ol class="ref-ol">${passos.map(p=>`<li>${p}</li>`).join('')}</ol><p class="cmd-sub">Nas próximas atividades, indique o motivo de todos os erros ao registrar o resultado: assim o reforço consegue sugerir o que fazer em cada tipo de erro.</p></div><div id="ref-erros" data-token="${token}">${htmlDiagnosticoErros(a,S.cadErros||[])}</div>`;
+}
+// ── Aba Questões: caderno do TEC, quantidade e tempos
+function tecUrlSegura(t){return /^https?:\/\/[^\s"'<>]+$/i.test(String(t||'').trim())?String(t).trim():'';}
 function buildQuestoes(a){
-  const mat=(S.mats||[]).find(m=>m.id===a.matId)||{};const bizu=buscarBizuBloco(a);
-  let ass=(bizu&&bizu.assuntos)||[];if(!ass.length&&mat.topicos)ass=String(mat.topicos).split(',').map(s=>s.trim()).filter(Boolean);
-  const usa=['Teste','Reforço Leve','Reforço Médio','Reforço Intenso','Revisão 1','Revisão 2','Revisão 3','Manutenção','Teoria'].includes(a.tipo);
-  const qn=S.qtecMeta||20;const salvo=tecSalvo(a);
-  let h='<h4>Roteiro no TEC Concursos</h4><div class="ibox">O TEC não tem integração com o FiscalPro: o caderno é criado por você, no site. Use este roteiro para montá-lo e guarde o nome abaixo para reaproveitar.</div>';
-  h+=`<dl class="kv"><dt>Disciplina</dt><dd>${esc(a.matNome)}</dd><dt>Assuntos</dt><dd>${ass.length?esc(ass.join('; ')):'<span style="color:var(--muted)">Defina pelo PDF '+esc(a.pdfNome||'')+'</span>'}</dd><dt>Quantidade</dt><dd>${a.tipo==='Teste'||a.tipo.includes('Reforço')?`até ${qn} questões`:'à sua escolha'}</dd><dt>Nome sugerido</dt><dd>${esc((a.codigo||'')+' — '+(a.pdfNome||a.matNome))}</dd></dl>`;
+  const qn=S.qtecMeta||20;const salvo=tecSalvo(a);const ass=assuntosDe(a);
+  const ideal=qn*2,maxi=Math.ceil(ideal*1.25);const url=tecUrlSegura(salvo);
+  let h='<h4>Questões</h4>';
+  h+=`<div class="q-head"><span class="q-chip"><b>Disciplina:</b> ${esc(a.matNome)}</span><span class="q-chip"><b>Questões:</b> ${a.tipo==='Revisão 3'?'as do Teste':'até '+qn}</span><span class="q-chip"><b>Tempo ideal:</b> ${ideal} min</span><span class="q-chip"><b>Tempo máximo:</b> ${maxi} min</span></div>`;
+  h+=`<div class="q-btns">${url?`<a class="btn btn-dk" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Abrir caderno no TEC</a>`:''}<a class="btn btn-o" href="https://www.tecconcursos.com.br/" target="_blank" rel="noopener noreferrer">Abrir o TEC Concursos</a></div>`;
+  h+='<div class="ibox">O TEC não tem integração com o FiscalPro: o caderno é criado por você, no site. Use o roteiro abaixo para montá-lo e guarde o nome ou o link para reaproveitar.</div>';
+  h+=`<dl class="kv"><dt>Assuntos</dt><dd>${ass.length?esc(ass.slice(0,12).join('; ')):'<span style="color:var(--muted)">Defina pelo PDF '+esc(a.pdfNome||'')+'</span>'}</dd><dt>Nome sugerido</dt><dd>${esc((a.codigo||'')+' — '+(a.pdfNome||a.matNome))}</dd></dl>`;
   if(a.tipo==='Revisão 3'&&salvo)h+=`<div class="hl">Reaproveite o caderno do Teste: <b>${esc(salvo)}</b></div>`;
-  if(!usa)h+='<div class="fhint">Esta atividade normalmente não envolve um caderno de questões.</div>';
   h+=`<div class="fg" style="margin-top:14px"><label class="flbl">Nome ou link do caderno no TEC</label><div style="display:flex;gap:8px"><input class="fi" id="pa-tec" maxlength="300" value="${esc(salvo)}" placeholder="Cole aqui o nome ou o link do caderno"><button class="btn btn-dk" onclick="salvarTec()">Salvar</button></div></div>`;
   return h;
 }
