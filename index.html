@@ -425,7 +425,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .app [style*="font-size:12px"]{font-size:14px!important}
 .app [style*="font-family:'Syne'"],.ov [style*="font-family:'Syne'"]{font-family:var(--f-t)!important}
 /* ===== MOBILE ===== */
-@media(max-width:1180px){.g32{grid-template-columns:1fr 1fr}.g32>.meta-big{grid-column:1/-1}}
+@media(max-width:1440px){.g32{grid-template-columns:1fr 1fr}.g32>.meta-big{grid-column:1/-1}}
 @media(max-width:900px){.g32{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.g32{grid-template-columns:1fr}}
 @media(max-width:768px){
@@ -447,8 +447,11 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
   .frow{flex-direction:column;gap:0}
   .cmsgs{padding:12px 14px}.cbar{padding:10px 14px}.msg{max-width:92%}
   .modo-sel{flex-direction:column}
-  .ativ-table th:nth-child(n+7),.ativ-table td:nth-child(n+7){display:none}
-  .ativ-table th:nth-child(5),.ativ-table td:nth-child(5){display:none}
+  .ativ-table:not(.ativ-fixed) th:nth-child(n+7),.ativ-table:not(.ativ-fixed) td:nth-child(n+7){display:none}
+  .ativ-table:not(.ativ-fixed) th:nth-child(5),.ativ-table:not(.ativ-fixed) td:nth-child(5){display:none}
+  .ativ-fixed{min-width:0;table-layout:auto}.ativ-fixed colgroup{display:none}
+  .ativ-fixed th:nth-child(n+6),.ativ-fixed td:nth-child(n+6),.ativ-fixed th:nth-child(4),.ativ-fixed td:nth-child(4){display:none}
+  .ativ-fixed td.c-dis{max-width:110px}.ativ-fixed td.c-tit{max-width:150px}
   .arq-sum{grid-template-columns:1fr}
   .cal-c{min-height:70px;padding:3px}.cal-it{font-size:10.5px;padding:2px 4px}
   .bar-row{grid-template-columns:100px 1fr 46px}
@@ -475,6 +478,23 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .q-chip{border:1px solid var(--bdr2);border-radius:10px;padding:7px 12px;font-size:13px;background:var(--sur)}
 .q-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .q-btns a.btn{text-decoration:none;display:inline-flex;align-items:center}
+/* painel: métricas em linha, página mais larga e tabela com linhas de altura única */
+#pg-dash .content>*{max-width:1600px}
+.met-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.met-row{container-type:inline-size}
+.met-row .sc-val{font-size:26px}
+.met-row .sc-ico svg.ic{width:30px;height:30px}
+@container (max-width:640px){.met-row .sc-ico{display:none}.met-row .sc-val{font-size:22px}.met-row .sc{padding:14px}}
+.ativ-fixed{table-layout:fixed;min-width:880px}
+.ativ-fixed col.k-dot{width:30px}.ativ-fixed col.k-num{width:52px}.ativ-fixed col.k-dis{width:190px}.ativ-fixed col.k-tip{width:132px}
+.ativ-fixed col.k-rel{width:104px}.ativ-fixed col.k-tmp{width:86px}.ativ-fixed col.k-dsp{width:112px}.ativ-fixed col.k-cod{width:150px}
+.ativ-fixed th,.ativ-fixed td{padding:0 10px;height:46px}
+.ativ-fixed td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ativ-fixed td.c-dis{font-weight:500}
+.ativ-fixed td.c-tit .tit-s{color:var(--muted);font-size:12.5px}
+.ativ-fixed .tipo-pill,.ativ-fixed .dp{white-space:nowrap}
+@media(max-width:1320px){.ativ-fixed col.k-cod,.ativ-fixed th:nth-child(9),.ativ-fixed td:nth-child(9){display:none}.ativ-fixed{min-width:740px}}
+@media(max-width:700px){.met-row{grid-template-columns:1fr 1fr}.met-row .sc-val{font-size:24px}}
 </style>
 </head>
 <body>
@@ -491,7 +511,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.8.1 — Jan 2027</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.8.2 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -515,7 +535,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.8.1 — Jan 2027</div>
+        <div class="sbver" id="sbver">v5.8.2 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -542,7 +562,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
               <div class="meta-count"><span id="meta-conc">0</span><small>/ <span id="meta-tot">0</span> atividades</small></div>
               <div class="meta-bar"><div class="meta-fill" id="meta-fill" style="width:0%"></div></div>
               <div class="meta-sum" id="meta-sum"></div>
-              <div id="metricas-box" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div id="metricas-box" class="met-row">
                 <div class="sc sc-blue"><div class="sc-label">Seu desempenho</div><div class="sc-val" id="sc-desemp">0%</div><div class="sc-ico"><i data-ic="star"></i></div></div>
                 <div class="sc sc-green"><div class="sc-label">Horas estudadas</div><div class="sc-val" id="sc-horas">0h00m</div><div class="sc-ico"><i data-ic="clock"></i></div></div>
                 <div class="sc sc-orange"><div class="sc-label">Média de acertos</div><div class="sc-val" id="sc-qq">—</div><div class="sc-ico"><i data-ic="check"></i></div></div>
@@ -849,7 +869,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js?v=5.7"></script>
 <script>
-const VERSAO='v5.8.1 — Jan 2027';
+const VERSAO='v5.8.2 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -1297,10 +1317,10 @@ function rDashTabela(){
   if(fStatus)lista=lista.filter(a=>a.status===fStatus);
   if(!lista.length){el.innerHTML='<div class="empty"><div class="et">Nenhuma atividade encontrada.</div></div>';return;}
   const pesoDe=a=>((S.mats||[]).find(m=>m.id===a.matId)||{}).peso||a.rel||3;
-  el.innerHTML=`<table class="ativ-table"><thead><tr><th></th><th>#</th><th>Disciplina</th><th>Tipo</th><th>Título</th><th>Relevância</th><th>Tempo</th><th>Desempenho</th><th>Código</th></tr></thead><tbody>${lista.map(a=>{
+  el.innerHTML=`<table class="ativ-table ativ-fixed"><colgroup><col class="k-dot"><col class="k-num"><col class="k-dis"><col class="k-tip"><col class="k-tit"><col class="k-rel"><col class="k-tmp"><col class="k-dsp"><col class="k-cod"></colgroup><thead><tr><th></th><th>#</th><th>Disciplina</th><th>Tipo</th><th>Título</th><th>Relevância</th><th>Tempo</th><th>Desempenho</th><th>Código</th></tr></thead><tbody>${lista.map(a=>{
     const dc=a.status==='concluida'?'concluida':a.status==='ignorada'?'ignorada':'pendente';
     const dp=a.desemp!==null&&a.desemp!==undefined?a.desemp:null;
-    return `<tr class="clk" onclick="abrirPopup(${metaNum},${a.idx})"><td><span class="ativ-dot ${dc}"></span></td><td><span class="num-box">${a.idx}</span></td><td style="white-space:nowrap;font-weight:500"><span class="mat-dot" style="background:${esc(a.matCor||'#999')}"></span>${esc(a.matNome)}</td><td>${tipoPill(a.tipo)}</td><td>${esc(a.titulo)}${a.sub?`<div class="sub-t">${esc(a.sub)}</div>`:''}</td><td>${estrelas(pesoDe(a))}</td><td style="white-space:nowrap">${tempoCell(a)}</td><td>${dpHtml(dp)}</td><td><span class="cod">${esc(a.codigo||'')}</span></td></tr>`;
+    return `<tr class="clk" onclick="abrirPopup(${metaNum},${a.idx})"><td><span class="ativ-dot ${dc}"></span></td><td><span class="num-box">${a.idx}</span></td><td class="c-dis" title="${esc(a.matNome)}"><span class="mat-dot" style="background:${esc(a.matCor||'#999')}"></span>${esc(a.matNome)}</td><td>${tipoPill(a.tipo)}</td><td class="c-tit" title="${esc(a.titulo+(a.sub?' — '+a.sub:''))}"><span class="tit-m">${esc(a.titulo)}</span>${a.sub?`<span class="tit-s"> · ${esc(a.sub)}</span>`:''}</td><td>${estrelas(pesoDe(a))}</td><td style="white-space:nowrap">${tempoCell(a)}</td><td>${dpHtml(dp)}</td><td class="c-cod" title="${esc(a.codigo||'')}"><span class="cod">${esc(a.codigo||'')}</span></td></tr>`;
   }).join('')}</tbody></table>`;
 }
 // ── Calendário
