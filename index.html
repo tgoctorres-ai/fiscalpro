@@ -127,7 +127,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .mb{margin-bottom:16px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.g32{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-bottom:16px;align-items:start}
+.g32{display:grid;grid-template-columns:minmax(0,1fr) 210px 270px;gap:16px;margin-bottom:16px;align-items:stretch}
 .col-stack{display:flex;flex-direction:column;gap:16px}
 .sc{border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;color:#fff;min-height:92px}
 .sc-blue{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
@@ -153,14 +153,22 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .meta-prox{text-align:center}
 .meta-prox .lock{width:44px;height:44px;border-radius:50%;background:var(--sur3);display:flex;align-items:center;justify-content:center;margin:10px auto;color:var(--muted)}
 .meta-prox .lock svg.ic{width:22px;height:22px}
-.seq-dots{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
-.seq-d{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:600}
-.seq-d i{width:30px;height:30px;border-radius:50%;background:var(--sur3);display:flex;align-items:center;justify-content:center;font-style:normal;color:transparent}
-.seq-d.on i{background:var(--lime);color:var(--limetxt)}
-.seq-d.hj i{outline:2px solid var(--gold);outline-offset:2px}
-.seq-d svg.ic{width:15px;height:15px;stroke-width:3}
-.seq-n{font-family:var(--f-t);font-size:30px;font-weight:700;display:flex;align-items:center;gap:8px}
-.seq-n svg.ic{color:var(--org);width:26px;height:26px}
+/* sequência de estudos */
+.seq-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.seq-flame{width:74px;height:74px;border-radius:50%;margin:14px 0 12px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#ffc48a,#ff7a1a);box-shadow:0 0 0 9px rgba(255,122,26,.13),0 0 0 19px rgba(255,122,26,.06)}
+.seq-flame svg.ic{width:34px;height:34px;color:#2a1405;stroke-width:1.8}
+.seq-flame.off{background:radial-gradient(circle at 50% 35%,var(--sur3),var(--bdr));box-shadow:0 0 0 9px rgba(128,128,128,.10),0 0 0 19px rgba(128,128,128,.05)}
+.seq-flame.off svg.ic{color:var(--muted)}
+.seq-num{font-family:var(--f-t);font-size:22px;font-weight:700;margin-top:10px}
+.seq-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.seq-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.seq-d{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--muted);font-weight:700}
+.seq-d i{width:20px;height:20px;border-radius:50%;background:var(--sur3);display:flex;align-items:center;justify-content:center;font-style:normal;color:transparent}
+.seq-d.on i{background:var(--txt);color:var(--sur)}
+.seq-d.hj i{box-shadow:0 0 0 2px var(--sur),0 0 0 3.5px var(--txt)}
+.seq-d.on.hj i{box-shadow:none}
+.seq-d svg.ic{width:12px;height:12px;stroke-width:3.4}
+.seq-rec{font-size:11.5px;color:var(--muted);margin-top:12px;min-height:14px}
 /* avisos */
 .aviso{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:12px;margin-bottom:10px;font-size:13.5px;line-height:1.5;border:1px solid}
 .aviso.warn{background:var(--orgdim);border-color:rgba(234,88,12,.3);color:var(--txt)}
@@ -417,7 +425,9 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .app [style*="font-size:12px"]{font-size:14px!important}
 .app [style*="font-family:'Syne'"],.ov [style*="font-family:'Syne'"]{font-family:var(--f-t)!important}
 /* ===== MOBILE ===== */
+@media(max-width:1180px){.g32{grid-template-columns:1fr 1fr}.g32>.meta-big{grid-column:1/-1}}
 @media(max-width:900px){.g32{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g32{grid-template-columns:1fr}}
 @media(max-width:768px){
   body{overflow:auto}
   .app-body{flex-direction:column;padding-bottom:62px}
@@ -465,7 +475,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
     </button>
     <div id="login-err" class="hidden" style="margin-top:12px;font-size:12.5px;color:var(--red);background:var(--reddim);border-radius:10px;padding:9px 12px;line-height:1.5"></div>
     <button id="login-redirect-btn" class="hidden btn btn-o" onclick="loginRedirect()" style="width:100%;margin-top:8px">Tentar via redirecionamento</button>
-    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.6 — Jan 2027</div>
+    <div id="login-ver" style="font-size:11.5px;color:var(--dim);margin-top:18px">v5.7 — Jan 2027</div>
   </div>
   <div id="login-loading" class="login-loading hidden"><div class="spin"></div><span id="loading-txt">Carregando...</span></div>
 </div>
@@ -489,7 +499,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
       </div>
       <nav class="nav" id="nav"></nav>
       <div class="sbfoot">
-        <div class="sbver" id="sbver">v5.6 — Jan 2027</div>
+        <div class="sbver" id="sbver">v5.7 — Jan 2027</div>
         <button class="logout-btn" onclick="logout()"><i data-ic="logout"></i><span>Sair</span></button>
       </div>
     </aside>
@@ -523,19 +533,20 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
                 <div class="sc sc-yellow"><div class="sc-label">Média por dia</div><div class="sc-val" id="sc-media">0h00m</div><div class="sc-ico"><i data-ic="calendar"></i></div></div>
               </div>
             </div>
-            <div class="col-stack">
-              <div class="card meta-prox">
-                <div class="slbl" style="text-transform:uppercase;letter-spacing:.6px">Próxima meta</div>
-                <div style="font-family:var(--f-t);font-size:22px;font-weight:700" id="prox-num">Meta 2</div>
-                <div class="lock"><i data-ic="lock"></i></div>
-                <div style="font-size:13px;color:var(--muted)">Libera em <b id="prox-data" style="color:var(--txt)">—</b></div>
-                <button class="btn btn-o btn-sm" style="margin-top:12px" onclick="abrirAdiarMeta()">Adiar meta</button>
-              </div>
-              <div class="card">
-                <div class="slbl" style="text-transform:uppercase;letter-spacing:.6px">Sequência de estudos</div>
-                <div class="seq-n"><i data-ic="flame"></i><span id="seq-n">0</span><span style="font-size:14px;font-family:var(--f-b);font-weight:500;color:var(--muted)" id="seq-lbl">dias</span></div>
-                <div class="seq-dots" id="seq-dots"></div>
-              </div>
+            <div class="card meta-prox">
+              <div class="slbl" style="text-transform:uppercase;letter-spacing:.6px">Próxima meta</div>
+              <div style="font-family:var(--f-t);font-size:22px;font-weight:700" id="prox-num">Meta 2</div>
+              <div class="lock"><i data-ic="lock"></i></div>
+              <div style="font-size:13px;color:var(--muted)">Libera em <b id="prox-data" style="color:var(--txt)">—</b></div>
+              <button class="btn btn-o btn-sm" style="margin-top:12px" onclick="abrirAdiarMeta()">Adiar meta</button>
+            </div>
+            <div class="card seq-card" id="seq-card">
+              <div class="slbl" style="text-transform:uppercase;letter-spacing:.6px;align-self:flex-start">Sequência de estudos</div>
+              <div class="seq-flame" id="seq-flame"><i data-ic="flame"></i></div>
+              <div class="seq-num"><span id="seq-n">0</span> <span id="seq-lbl">dias</span></div>
+              <div class="seq-sub" id="seq-sub">de estudo consecutivos</div>
+              <div class="seq-dots" id="seq-dots"></div>
+              <div class="seq-rec" id="seq-rec"></div>
             </div>
           </div>
           <div class="card">
@@ -629,7 +640,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
           <div class="set-row"><div><div class="t">Ocultar métricas</div><div class="d">Esconde os quatro cartões coloridos da tela inicial.</div></div><label class="switch"><input type="checkbox" id="cfg-ocultar" onchange="salvarOcultar(this.checked)"><i></i></label></div>
           <div style="padding-top:16px">
             <div class="frow"><div class="fg"><label class="flbl">Horas de estudo por dia</label><input type="number" class="fi" id="cfg-hs" min="0.5" max="16" step="0.5" value="2"></div><div class="fg"><label class="flbl">Dias por semana</label><input type="number" class="fi" id="cfg-dias" min="1" max="7" value="7"></div></div>
-            <div class="frow"><div class="fg"><label class="flbl">Atividades por dia</label><select class="fs" id="cfg-slots"><option value="1">1 atividade</option><option value="2">2 atividades</option><option value="3">3 atividades</option><option value="4">4 atividades</option></select><div class="fhint">O tempo do dia é dividido entre elas.</div></div><div class="fg"><label class="flbl">Páginas por hora (teoria)</label><input type="number" class="fi" id="cfg-pph" min="5" max="60" value="15"></div></div>
+            <div class="frow"><div class="fg"><label class="flbl">Atividades por dia</label><select class="fs" id="cfg-slots"><option value="0">Automático (1 a cada ~1 h)</option><option value="1">1 atividade</option><option value="2">2 atividades</option><option value="3">3 atividades</option><option value="4">4 atividades</option></select><div class="fhint">Define o tamanho da fila da semana (dias × atividades por dia). Automático: com 2 h por dia são 2 atividades, com 3 h são 3, e assim por diante (até 4).</div></div><div class="fg"><label class="flbl">Páginas por hora (teoria)</label><input type="number" class="fi" id="cfg-pph" min="5" max="60" value="15"></div></div>
             <div class="frow"><div class="fg"><label class="flbl">Questões por Teste (TEC)</label><input type="number" class="fi" id="cfg-qtec" min="5" max="50" step="5" value="20"></div><div class="fg"><label class="flbl">Seu nome</label><input type="text" class="fi" id="cfg-nm" placeholder="Ex.: Tiago"></div></div>
             <button class="btn btn-g btn-sm" onclick="salvarCfg()">Salvar preferências</button><span id="cfg-ok" class="hidden" style="font-size:13px;color:var(--grn);margin-left:10px;font-weight:600">✓ Salvo</span>
           </div>
@@ -822,7 +833,7 @@ svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="motor.js"></script>
 <script>
-const VERSAO='v5.6 — Jan 2027';
+const VERSAO='v5.7 — Jan 2027';
 // ══════════════════════════════════════════
 // ÍCONES (SVG de traço)
 // ══════════════════════════════════════════
@@ -1131,7 +1142,31 @@ function gerarPlano(){
   if(feitas>0&&!confirm(`Esta meta já tem ${feitas} atividade(s) concluída(s).\n\nGerar o plano de novo descarta a lista atual (o histórico de horas e questões é mantido). Continuar?`))return;
   if(!S.metas)S.metas={};delete S.metas[num];getMeta(num);save();rDash();showToast('Plano gerado!');
 }
-function seqAtual(){let n=0,d=td();if(!(S.sess&&S.sess[d]&&S.sess[d].horas>0))d=addDias(d,-1);while(S.sess&&S.sess[d]&&S.sess[d].horas>0&&n<4000){n++;d=addDias(d,-1);}return n;}
+function diasEstudados(){
+  const st=new Set();
+  Object.entries(S.sess||{}).forEach(([d,v])=>{if(v&&v.horas>0)st.add(d);});
+  Object.values(S.metas||{}).forEach(m=>(m.atividades||[]).forEach(a=>{if(a.status==='concluida'&&a.dataConclusao)st.add(a.dataConclusao);}));
+  (S.aprof||[]).forEach(x=>{if(x.status==='concluida'&&x.cumpridaEm)st.add(x.cumpridaEm);});
+  return st;
+}
+function seqInfo(){
+  const set=diasEstudados();const hoje=td();
+  let atual=0,d=set.has(hoje)?hoje:addDias(hoje,-1);
+  while(set.has(d)&&atual<4000){atual++;d=addDias(d,-1);}
+  let rec=0,run=0,prev=null;
+  [...set].sort().forEach(x=>{run=(prev&&addDias(prev,1)===x)?run+1:1;if(run>rec)rec=run;prev=x;});
+  return {set,atual,rec,hoje,estudouHoje:set.has(hoje)};
+}
+function seqAtual(){return seqInfo().atual;}
+function rSequencia(){
+  const q=seqInfo();const sq=q.atual;
+  setText('seq-n',sq);setText('seq-lbl',sq===1?'dia':'dias');
+  setText('seq-sub',sq===0?'Estude hoje para começar sua sequência':'de estudo consecutivos');
+  const fl=document.getElementById('seq-flame');if(fl)fl.classList.toggle('off',sq===0);
+  const dow=new Date(q.hoje+'T12:00:00').getDay();const seg=addDias(q.hoje,-((dow+6)%7));
+  document.getElementById('seq-dots').innerHTML=['S','T','Q','Q','S','S','D'].map((l,i)=>{const d=addDias(seg,i);const on=q.set.has(d);return `<div class="seq-d${on?' on':''}${d===q.hoje?' hj':''}"><i>${ico('check')}</i>${l}</div>`;}).join('');
+  setText('seq-rec',sq>0&&!q.estudouHoje?'Estude hoje para manter a sequência':(q.rec>0?`Maior sequência: ${q.rec} ${q.rec===1?'dia':'dias'}`:''));
+}
 function setText(id,t){const e=document.getElementById(id);if(e)e.textContent=t;}
 function avisosPDF(){
   const out=[];
@@ -1195,10 +1230,7 @@ function rDash(){
   setText('sc-desemp',desemp+'%');setText('sc-qq',sTot>0?Math.round(sAc/sTot*100)+'%':'—');
   setText('sc-horas',fmtH(horasMeta));setText('sc-media',fmtH(diasMeta>0?horasMeta/diasMeta:0));
   aplicarOcultar();
-  // sequência
-  const sq=seqAtual();setText('seq-n',sq);setText('seq-lbl',sq===1?'dia seguido':'dias seguidos');
-  const hoje=td();const dow=new Date(hoje+'T12:00:00').getDay();const seg=addDias(hoje,-((dow+6)%7));
-  document.getElementById('seq-dots').innerHTML=['S','T','Q','Q','S','S','D'].map((l,i)=>{const d=addDias(seg,i);const on=S.sess&&S.sess[d]&&S.sess[d].horas>0;return `<div class="seq-d${on?' on':''}${d===hoje?' hj':''}"><i>${ico('check')}</i>${l}</div>`;}).join('');
+  rSequencia();
   // avisos
   const av=avisosPDF();
   document.getElementById('dash-avisos').innerHTML=renderAvisos(av);
@@ -2194,7 +2226,7 @@ function rCfg(){
   document.getElementById('cfg-pph').value=S.pgPorHora||15;
   document.getElementById('cfg-qtec').value=S.qtecMeta||20;
   document.getElementById('cfg-nm').value=S.nome||'';
-  document.getElementById('cfg-slots').value=String(Motor.slotsPorDia(S));
+  document.getElementById('cfg-slots').value=String(parseInt(S.slotsPorDia)>0?parseInt(S.slotsPorDia):0);
   document.getElementById('cfg-ocultar').checked=!!S.ocultarMetricas;
   rTemaOpts();
   const FASE_LABELS={'teoria':'Teoria','mapeamento':'Mapeamento','teste':'Teste','reforco':'Reforço','aguardando':'Aguardando próximo PDF','manutencao':'Manutenção'};
@@ -2234,7 +2266,7 @@ function salvarCorrecoes(){
 function salvarCfg(){
   const num=(id,def,mn,mx)=>{const v=parseFloat(document.getElementById(id).value);return isNaN(v)?def:Math.min(mx,Math.max(mn,v));};
   S.horasDia=num('cfg-hs',2,0.5,16);S.diasSemana=Math.round(num('cfg-dias',7,1,7));S.pgPorHora=Math.round(num('cfg-pph',15,5,60));
-  S.qtecMeta=Math.round(num('cfg-qtec',20,5,50));S.slotsPorDia=Math.round(num('cfg-slots',2,1,4));
+  S.qtecMeta=Math.round(num('cfg-qtec',20,5,50));S.slotsPorDia=Math.round(num('cfg-slots',0,0,4));
   S.nome=document.getElementById('cfg-nm').value.trim().slice(0,60);
   save();const el=document.getElementById('cfg-ok');el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2000);
   showToast('Preferências salvas. Gere um novo plano para aplicar a nova carga.');rCfg();
@@ -2246,7 +2278,7 @@ function salvarCfg(){
 async function resetarProgresso(){
   if(!confirm('Resetar o progresso?\n\nVai APAGAR:\n• Sessões de estudo\n• Metas e atividades\n• Estado de progresso por matéria\n• Histórico do chat\n• Questões registradas e aprofundamentos\n\nVai MANTER:\n• Matérias e pesos\n• PDFs cadastrados\n• Bizus gerados\n• Preferências\n\nEsta ação não pode ser desfeita.'))return;
   if(currentUser)Motor.backup(S,currentUser.uid);
-  const keep={mats:S.mats||[],pdfs:S.pdfs||[],bizuPDFs:S.bizuPDFs||[],apiKey:S.apiKey||getKey()||'',nome:S.nome||'',horasDia:S.horasDia||2,diasSemana:S.diasSemana||7,pgPorHora:S.pgPorHora||15,qtecMeta:S.qtecMeta||20,slotsPorDia:Motor.slotsPorDia(S),tema:S.tema||'claro',ocultarMetricas:!!S.ocultarMetricas,cadErros:S.cadErros||[]};
+  const keep={mats:S.mats||[],pdfs:S.pdfs||[],bizuPDFs:S.bizuPDFs||[],apiKey:S.apiKey||getKey()||'',nome:S.nome||'',horasDia:S.horasDia||2,diasSemana:S.diasSemana||7,pgPorHora:S.pgPorHora||15,qtecMeta:S.qtecMeta||20,slotsPorDia:parseInt(S.slotsPorDia)>0?parseInt(S.slotsPorDia):0,_slotsAuto57:true,tema:S.tema||'claro',ocultarMetricas:!!S.ocultarMetricas,cadErros:S.cadErros||[]};
   S=Motor.getDefaultState();Object.assign(S,keep);S.estadoMat={};S.metaAtual=1;S.metas={};S.sess={};S.qs=[];S.chatH=[];S.aprof=[];
   Motor.validarEstado(S);await saveToFirestore();P('dash');showToast('Progresso resetado. PDFs, matérias e bizus foram mantidos.');
 }

@@ -187,7 +187,7 @@ function motorGetDefaultState() {
     diasSemana: 7,
     pgPorHora: 15,         // páginas de teoria por hora
     qtecMeta: 20,          // meta de questões TEC por sessão
-    slotsPorDia: 2,        // atividades por dia (plano semanal = diasSemana x slotsPorDia)
+    slotsPorDia: 0,        // atividades por dia; 0 = automático (1 atividade a cada ~1 h por dia). Fila semanal = diasSemana x slotsPorDia
     tema: 'claro',         // claro | escuro | sistema
     sessoesVideoAulaPorQuestao: 3, // a cada X videoaulas, 1 sessão de questões (Matemática)
 
@@ -236,8 +236,11 @@ function motorGetDefaultState() {
 function motorClone(o) { return JSON.parse(JSON.stringify(o)); }
 
 function motorSlotsPorDia(S) {
-  const n = parseInt(S.slotsPorDia) || 2;
-  return Math.max(1, Math.min(4, n));
+  const n = parseInt(S.slotsPorDia);
+  if (n >= 1) return Math.max(1, Math.min(4, n));
+  // Automático: uma sessão a cada ~1 h de estudo por dia
+  const h = parseFloat(S.horasDia) || 2;
+  return Math.max(1, Math.min(4, Math.round(h)));
 }
 
 // Tempo de uma sessão (horas) = horas por dia / atividades por dia
@@ -407,10 +410,178 @@ function motorSimAvancar(S, simEst, ativ, hoje, pgSessao) {
 
 // ─── MOTOR: GERAÇÃO DO PLANO ────────────────────────────────────────────────
 
+// ─── FILA SEMANAL ───────────────────────────────────────────────────────────
+// Tamanho da fila = dias x atividades por dia (as horas por dia definem as atividades por dia).
+// 1) Cada matéria ativa entra pelo menos 1 vez (se a fila comportar); as vagas extras vão pelo peso.
+// 2) Quem ficou com menos do que o peso pedia na semana anterior tem prioridade (rodízio dos extras).
+// 3) A ordem é intercalada: a mesma matéria não repete no mesmo dia nem no dia seguinte, se houver alternativa.
+
+function motorFilaPeso(m) { return Math.max(1, Math.min(5, parseInt(m.peso) || 3)); }
+
+// Crédito por matéria: soma de (ideal - obtido) nas últimas metas. Positivo = ficou devendo.
+function motorFilaCred(S, metaNum, mats) {
+  const cred = {};
+  mats.forEach(m => { cred[m.id] = 0; });
+  const metas = S.metas || {};
+  // semanas mais recentes pesam mais (metade a cada semana que passa)
+  let fator = 1;
+  for (let k = metaNum - 1; k >= Math.max(1, metaNum - 8); k--, fator /= 2) {
+    const fi = metas[k] && metas[k].filaInfo;
+    if (!fi || !fi.ideal) continue;
+    mats.forEach(m => {
+      if (fi.ideal[m.id] != null) cred[m.id] += fator * (fi.ideal[m.id] - ((fi.cont || {})[m.id] || 0));
+    });
+  }
+  mats.forEach(m => { cred[m.id] = Math.max(-3, Math.min(3, cred[m.id])); });
+  return cred;
+}
+
+// Quantas vezes cada matéria entra na fila
+function motorFilaContagens(mats, total, cred, maxPorMat) {
+  cred = cred || {};
+  const teto = (maxPorMat && maxPorMat * mats.length >= total) ? maxPorMat : Infinity;
+  const soma = mats.reduce((s, m) => s + motorFilaPeso(m), 0) || 1;
+  const alvo = {}, cont = {};
+  mats.forEach(m => { alvo[m.id] = total * motorFilaPeso(m) / soma; cont[m.id] = 0; });
+  let restante = total;
+  if (total >= mats.length) {
+    mats.forEach(m => { cont[m.id] = 1; });
+    restante = total - mats.length;
+  } else {
+    mats.map((m, i) => ({ m, i, s: (cred[m.id] || 0) + alvo[m.id] }))
+      .sort((a, b) => (b.s - a.s) || (motorFilaPeso(b.m) - motorFilaPeso(a.m)) || (a.i - b.i))
+      .slice(0, total).forEach(o => { cont[o.m.id] = 1; });
+    restante = 0;
+  }
+  while (restante > 0) {
+    let best = null;
+    mats.forEach((m, i) => {
+      if (cont[m.id] >= teto) return;
+      const d = alvo[m.id] + (cred[m.id] || 0) - cont[m.id];
+      if (!best || d > best.d + 1e-9 || (Math.abs(d - best.d) <= 1e-9 && motorFilaPeso(m) > motorFilaPeso(best.m))) best = { m, i, d };
+    });
+    cont[best.m.id]++;
+    restante--;
+  }
+  return { cont, alvo };
+}
+
+// Distância (em dias) mínima entre duas entradas da mesma matéria: 2 = nem no mesmo dia nem no seguinte
+function motorFilaNivel(dia, ultimo) {
+  if (ultimo == null) return 2;
+  const d = dia - ultimo;
+  return d >= 2 ? 2 : d >= 1 ? 1 : 0;
+}
+
+// Ordem intercalada da fila (lista de ids de matéria, uma por vaga).
+// Gera a ordem por "urgência" (espaçamento regular), melhora por trocas e, entre algumas variações
+// de desempate, fica com a de menor custo (determinístico).
+function motorFilaOrdem(mats, cont, total, diasSemana, metaNum, ultimoDiaAnterior) {
+  const n = mats.length;
+  const gerar = (desloc) => {
+    const colocadas = {}, ultimo = {};
+    mats.forEach(m => { colocadas[m.id] = 0; });
+    (ultimoDiaAnterior || []).forEach(id => { ultimo[id] = -1; });
+    const seq = [];
+    for (let t = 0; t < total; t++) {
+      const dia = Math.floor(t * diasSemana / total);
+      let best = null;
+      mats.forEach((m, i) => {
+        if (colocadas[m.id] >= (cont[m.id] || 0)) return;
+        const nivel = motorFilaNivel(dia, ultimo[m.id]);
+        const urg = (cont[m.id] || 0) * (t + 1) / total - colocadas[m.id];
+        const rot = (i + (metaNum || 1) + desloc) % n;
+        const c = { m, nivel, urg, rot };
+        if (!best) { best = c; return; }
+        if (c.nivel !== best.nivel) { if (c.nivel > best.nivel) best = c; return; }
+        if (Math.abs(c.urg - best.urg) > 1e-9) { if (c.urg > best.urg) best = c; return; }
+        if (motorFilaPeso(c.m) !== motorFilaPeso(best.m)) { if (motorFilaPeso(c.m) > motorFilaPeso(best.m)) best = c; return; }
+        if (c.rot < best.rot) best = c;
+      });
+      if (!best) break;
+      seq.push(best.m.id);
+      colocadas[best.m.id]++;
+      ultimo[best.m.id] = dia;
+    }
+    return motorFilaRefinar(seq, total, diasSemana, ultimoDiaAnterior);
+  };
+  let melhor = null, custoMelhor = Infinity;
+  for (let k = 0; k < Math.min(n, 8); k++) {
+    const seq = gerar(k);
+    const c = motorFilaCusto(seq, total, diasSemana, ultimoDiaAnterior);
+    if (c < custoMelhor) { melhor = seq; custoMelhor = c; }
+    if (custoMelhor === 0) break;
+  }
+  // Se ainda sobrou repetição próxima, tenta pontos de partida embaralhados (sequência pseudo-aleatória fixa)
+  if (custoMelhor > 0 && total > 1) {
+    const base = [];
+    mats.forEach(m => { for (let i = 0; i < (cont[m.id] || 0); i++) base.push(m.id); });
+    let seed = (((metaNum || 1) * 7919) + total * 104729 + n * 31) >>> 0;
+    const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+    for (let r = 0; r < 12 && custoMelhor > 0; r++) {
+      const arr = base.slice();
+      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp; }
+      const seq = motorFilaRefinar(arr, total, diasSemana, ultimoDiaAnterior);
+      const c = motorFilaCusto(seq, total, diasSemana, ultimoDiaAnterior);
+      if (c < custoMelhor) { melhor = seq; custoMelhor = c; }
+    }
+  }
+  return melhor || [];
+}
+
+// Custo de uma ordem: repetir a matéria no mesmo dia pesa muito, no dia seguinte pesa médio, com 1 dia de folga pesa pouco
+function motorFilaCusto(seq, total, diasSemana, ultimoDiaAnterior) {
+  const dias = {};
+  seq.forEach((id, t) => { (dias[id] = dias[id] || []).push(Math.floor(t * diasSemana / total)); });
+  let custo = 0;
+  Object.keys(dias).forEach(id => {
+    const l = dias[id];
+    for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) {
+      const d = l[j] - l[i];
+      custo += d === 0 ? 100 : d === 1 ? 10 : d === 2 ? 1 : 0;
+    }
+    // Último dia da meta anterior: a nova meta pode começar dias depois, então pesa bem menos
+    if ((ultimoDiaAnterior || []).some(x => String(x) === id) && l.length && l[0] === 0) custo += 2;
+  });
+  return custo;
+}
+
+// Melhora a ordem com trocas de pares e deslocamentos de uma posição para outra, enquanto reduzir o custo (determinístico)
+function motorFilaRefinar(seq, total, diasSemana, ultimoDiaAnterior) {
+  seq = seq.slice();
+  let atual = motorFilaCusto(seq, total, diasSemana, ultimoDiaAnterior);
+  for (let passo = 0; passo < 40 && atual > 0; passo++) {
+    let melhorou = false;
+    for (let i = 0; i < seq.length - 1; i++) {
+      for (let j = i + 1; j < seq.length; j++) {
+        if (seq[i] === seq[j]) continue;
+        [seq[i], seq[j]] = [seq[j], seq[i]];
+        const c = motorFilaCusto(seq, total, diasSemana, ultimoDiaAnterior);
+        if (c < atual) { atual = c; melhorou = true; }
+        else [seq[i], seq[j]] = [seq[j], seq[i]];
+      }
+    }
+    if (!melhorou) {
+      for (let i = 0; i < seq.length && !melhorou; i++) {
+        for (let j = 0; j < seq.length && !melhorou; j++) {
+          if (i === j) continue;
+          const t = seq.slice();
+          const [x] = t.splice(i, 1);
+          t.splice(j, 0, x);
+          const c = motorFilaCusto(t, total, diasSemana, ultimoDiaAnterior);
+          if (c < atual) { atual = c; seq = t; melhorou = true; }
+        }
+      }
+    }
+    if (!melhorou) break;
+  }
+  return seq;
+}
+
 /**
  * Gera o plano da semana (meta). Determinístico: o mesmo estado gera sempre o mesmo plano.
- * Sempre tenta preencher diasSemana x slotsPorDia atividades e não repete matéria no mesmo dia
- * (a menos que só exista uma matéria com atividade disponível).
+ * A meta é uma fila de diasSemana x atividades-por-dia atividades (ver FILA SEMANAL acima).
+ * O campo diaIdx só distribui a fila ao longo dos dias para o calendário.
  */
 function motorGerarMeta(S, metaNum) {
   const hoje = motorHoje();
@@ -431,41 +602,64 @@ function motorGerarMeta(S, metaNum) {
   mats.forEach(m => { if (!S.estadoMat[m.id]) S.estadoMat[m.id] = motorEstadoMateria(m); });
   motorMigrarEstados(S);
 
-  const quota = motorQuotas(mats, totalSlots);
+  const cred = motorFilaCred(S, metaNum, mats);
+  const { cont, alvo } = motorFilaContagens(mats, totalSlots, cred, diasSemana);
+
+  // Matérias que estudou no último dia da meta anterior (evita repetir logo no primeiro dia)
+  let ultimoDiaAnt = [];
+  const ant = S.metas && S.metas[metaNum - 1];
+  if (ant && (ant.atividades || []).length) {
+    const maxDia = Math.max(...ant.atividades.map(a => a.diaIdx || 0));
+    ultimoDiaAnt = [...new Set(ant.atividades.filter(a => (a.diaIdx || 0) === maxDia).map(a => a.matId))];
+  }
+  const seq = motorFilaOrdem(mats, cont, totalSlots, diasSemana, metaNum, ultimoDiaAnt);
+
   const sim = {};
   mats.forEach(m => { sim[m.id] = motorClone(S.estadoMat[m.id]); sim[m.id].matId = m.id; });
-  const esgotada = {};
+  const esgotada = {}, colocadas = {}, ultimo = {}, slotNoDia = {};
+  mats.forEach(m => { colocadas[m.id] = 0; });
+  ultimoDiaAnt.forEach(id => { ultimo[id] = -1; });
+  const porId = {}; mats.forEach((m, i) => { porId[m.id] = { m, i }; });
   let idx = 1;
 
-  for (let dia = 0; dia < diasSemana; dia++) {
-    const usadasHoje = new Set();
-    for (let slot = 0; slot < slotsDia; slot++) {
-      let escolhida = null;
-      // Três rodadas: (1) quota restante e matéria nova no dia, (2) qualquer matéria nova no dia, (3) qualquer uma
-      for (let rodada = 0; rodada < 3 && !escolhida; rodada++) {
-        const cands = mats
-          .map((m, i) => ({ m, i }))
-          .filter(({ m }) => !esgotada[m.id])
-          .filter(({ m }) => rodada === 0 ? (quota[m.id] > 0 && !usadasHoje.has(m.id))
-                          : rodada === 1 ? !usadasHoje.has(m.id) : true)
-          .sort((a, b) => ((quota[b.m.id] || 0) - (quota[a.m.id] || 0)) || ((b.m.peso || 0) - (a.m.peso || 0)) || (a.i - b.i));
-        for (const { m } of cands) {
-          const ativ = motorGerarAtividade(S, m, sim[m.id], pgSessao, metaNum, idx, dia);
-          if (!ativ) { esgotada[m.id] = true; continue; }
-          escolhida = { m, ativ };
-          break;
-        }
-      }
-      if (!escolhida) continue; // nada disponível (todas as matérias aguardando)
-      const { m, ativ } = escolhida;
-      ativ.slot = slot;
-      meta.atividades.push(ativ);
-      idx++;
-      usadasHoje.add(m.id);
-      if (quota[m.id] > 0) quota[m.id]--;
-      motorSimAvancar(S, sim[m.id], ativ, hoje, pgSessao);
+  for (let t = 0; t < totalSlots; t++) {
+    const dia = Math.floor(t * diasSemana / totalSlots);
+    const planejada = seq[t] != null ? porId[seq[t]].m : null;
+    // Candidatas: a planejada primeiro; se estiver esgotada, as demais pela maior dívida (alvo - colocadas)
+    const cands = [];
+    if (planejada && !esgotada[planejada.id]) cands.push(planejada);
+    mats.map((m, i) => ({ m, i }))
+      .filter(({ m }) => !esgotada[m.id] && (!planejada || m.id !== planejada.id))
+      .sort((a, b) =>
+        (motorFilaNivel(dia, ultimo[b.m.id]) - motorFilaNivel(dia, ultimo[a.m.id])) ||
+        (((alvo[b.m.id] + (cred[b.m.id] || 0)) - colocadas[b.m.id]) - ((alvo[a.m.id] + (cred[a.m.id] || 0)) - colocadas[a.m.id])) ||
+        (motorFilaPeso(b.m) - motorFilaPeso(a.m)) || (a.i - b.i))
+      .forEach(({ m }) => cands.push(m));
+    // Se a planejada cairia no mesmo dia de outra entrada dela (porque uma substituta ocupou a vaga antes), passa para o fim
+    if (planejada && cands[0] === planejada && motorFilaNivel(dia, ultimo[planejada.id]) === 0 && cands.length > 1) {
+      cands.push(cands.shift());
     }
+    let escolhida = null;
+    for (const m of cands) {
+      const ativ = motorGerarAtividade(S, m, sim[m.id], pgSessao, metaNum, idx, dia);
+      if (!ativ) { esgotada[m.id] = true; continue; }
+      escolhida = { m, ativ };
+      break;
+    }
+    if (!escolhida) continue; // nada disponível (todas as matérias aguardando)
+    const { m, ativ } = escolhida;
+    slotNoDia[dia] = (slotNoDia[dia] || 0) + 1;
+    ativ.slot = slotNoDia[dia] - 1;
+    meta.atividades.push(ativ);
+    idx++;
+    colocadas[m.id]++;
+    ultimo[m.id] = dia;
+    motorSimAvancar(S, sim[m.id], ativ, hoje, pgSessao);
   }
+
+  // Guarda o que foi entregue para o rodízio das próximas semanas
+  meta.filaInfo = { total: totalSlots, ideal: {}, cont: {} };
+  mats.forEach(m => { meta.filaInfo.ideal[m.id] = Math.round(alvo[m.id] * 1000) / 1000; meta.filaInfo.cont[m.id] = colocadas[m.id]; });
   return meta;
 }
 
@@ -1070,7 +1264,9 @@ function motorValidarEstado(S) {
   if (!Array.isArray(S.bizuPDFs)) S.bizuPDFs = [];
   if (!S.sess || typeof S.sess !== 'object') S.sess = {};
   if (!Array.isArray(S.aprof)) S.aprof = [];
-  if (!S.slotsPorDia) S.slotsPorDia = 2;
+  // v5.7: 'atividades por dia' passa a ser automático (0) por padrão; quem já tinha o valor antigo migra uma vez
+  if (!S._slotsAuto57) { S.slotsPorDia = 0; S._slotsAuto57 = true; }
+  else if (!(parseInt(S.slotsPorDia) >= 0)) S.slotsPorDia = 0;
   motorMigrarEstados(S);
   return true;
 }
@@ -1180,6 +1376,9 @@ window.Motor = {
   getDefaultState:       motorGetDefaultState,
   estadoMateria:         motorEstadoMateria,
   gerarMeta:             motorGerarMeta,
+  filaContagens:         motorFilaContagens,
+  filaOrdem:             motorFilaOrdem,
+  filaCred:              motorFilaCred,
   finalizarAtividade:    motorFinalizarAtividade,
   pgRealRange:           motorPgRealRange,
   avancarPDF:            motorAvancarPDF,
